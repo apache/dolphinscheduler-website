@@ -1,5 +1,5 @@
 {
-  "__html": "<h1 id=\"monitor\">Monitor</h1>\n<h2 id=\"service-management\">Service Management</h2>\n<ul>\n<li>Service management is mainly to monitor and display the health status and basic information of each service in the system.</li>\n</ul>\n<h3 id=\"master-server\">Master Server</h3>\n<ul>\n<li>Mainly related to master information.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/monitor/master.png\" alt=\"master\"></p>\n<h3 id=\"worker-server\">Worker Server</h3>\n<ul>\n<li>Mainly related to worker information.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/monitor/worker.png\" alt=\"worker\"></p>\n<h3 id=\"alert-server\">Alert Server</h3>\n<ul>\n<li>Mainly related to alert server information.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/monitor/alert-server.png\" alt=\"alert-server\"></p>\n<h3 id=\"database\">Database</h3>\n<ul>\n<li>Mainly the health status of the DB.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/monitor/db.png\" alt=\"db\"></p>\n<h2 id=\"statistics-management\">Statistics Management</h2>\n<h3 id=\"statistics\">Statistics</h3>\n<p><img src=\"/img/new_ui/dev/monitor/command-list.png\" alt=\"Command Statistics List\"></p>\n<p>Shows the command list in the system. Data is from the <code>t_ds_command</code> table.</p>\n<p><img src=\"/img/new_ui/dev/monitor/failure-command-list.png\" alt=\"Failure Command Statistics List\"></p>\n<p>Shows the failure command list in the system. Data is from the <code>t_ds_error_command</code> table.</p>\n<h3 id=\"audit-log\">Audit Log</h3>\n<p>The audit log provides information about who accesses the system and the operations made to the system and record related\ntime, which strengthen the security of the system and maintenance.</p>\n<p><img src=\"/img/new_ui/dev/monitor/audit-log.png\" alt=\"audit-log\"></p>\n",
+  "__html": "<h1 id=\"monitor\">Monitor</h1>\n<h2 id=\"service-management\">Service Management</h2>\n<ul>\n<li>Service management is mainly to monitor and display the health status and basic information of each service in the system.</li>\n</ul>\n<h3 id=\"cluster-overview\">Cluster Overview</h3>\n<p>The cluster overview replaces the separate Master and Worker pages. It discovers registered API, Master, Worker, and Alert Server instances and queries their current metadata through the monitoring API. API, Master, and Worker appear from top to bottom. Worker groups can be expanded to inspect individual nodes. Connections describe logical architecture, not observed network traffic.</p>\n<p>Worker groups combine configured membership with UI-created groups visible to the current user. The <code>default</code> group includes all registered Workers, and matching group names merge their members. A Worker can belong to several groups while the instance total and node list count it once. Empty groups show no registered Workers; failed group queries display a warning and retain the previous memberships.</p>\n<p>The node list includes CPU and memory utilization. Failed metadata queries leave the registered instance visible with unavailable metrics; they do not mark it offline. Alert Server Active/Standby roles are displayed separately from node health. Refresh queries current membership and metadata again. A partial request failure is shown explicitly, and previously loaded nodes for that role are retained with unavailable metrics.</p>\n<p>Administrators can open running workflows and running tasks on a Master, or running tasks on a Worker, from node details or list actions. Workflow-instance links open the corresponding project instance page. Failed runtime queries show an error and a retry action rather than an empty list.</p>\n<p>API instances register stable identity under <code>/nodes/api</code> and serve metadata on <code>api.rpc-port</code> (default <code>12346</code>). Allow API instances to reach each other's metadata RPC ports over the internal network. The listener uses the existing <code>rpc.authentication.*</code> settings. API HTTP ports are reported separately and remain unchanged. API instances must be upgraded to appear in discovery; this page does not infer unregistered instances.</p>\n<p>The former Master, Worker, and DB URLs redirect to the cluster overview. The standalone DB page entry has been removed; the Alert Server page remains available.</p>\n<h3 id=\"alert-server\">Alert Server</h3>\n<ul>\n<li>Mainly related to alert server information.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/monitor/alert-server.png\" alt=\"alert-server\"></p>\n<h2 id=\"statistics-management\">Statistics Management</h2>\n<h3 id=\"statistics\">Statistics</h3>\n<p><img src=\"/img/new_ui/dev/monitor/command-list.png\" alt=\"Command Statistics List\"></p>\n<p>Shows the command list in the system. Data is from the <code>t_ds_command</code> table.</p>\n<p><img src=\"/img/new_ui/dev/monitor/failure-command-list.png\" alt=\"Failure Command Statistics List\"></p>\n<p>Shows the failure command list in the system. Data is from the <code>t_ds_error_command</code> table.</p>\n<h3 id=\"audit-log\">Audit Log</h3>\n<p>The audit log provides information about who accesses the system and the operations made to the system and record related\ntime, which strengthen the security of the system and maintenance.</p>\n<p><img src=\"/img/new_ui/dev/monitor/audit-log.png\" alt=\"audit-log\"></p>\n",
   "location": [
     "Introduction to Functions",
     "Monitor"
@@ -9,24 +9,14 @@
       "title": "Service Management",
       "children": [
         {
-          "title": "Master Server",
+          "title": "Cluster Overview",
           "children": [],
-          "anchor": "master-server"
-        },
-        {
-          "title": "Worker Server",
-          "children": [],
-          "anchor": "worker-server"
+          "anchor": "cluster-overview"
         },
         {
           "title": "Alert Server",
           "children": [],
           "anchor": "alert-server"
-        },
-        {
-          "title": "Database",
-          "children": [],
-          "anchor": "database"
         },
         {
           "title": "Statistics",
@@ -45,24 +35,14 @@
       "title": "Statistics Management",
       "children": [
         {
-          "title": "Master Server",
+          "title": "Cluster Overview",
           "children": [],
-          "anchor": "master-server"
-        },
-        {
-          "title": "Worker Server",
-          "children": [],
-          "anchor": "worker-server"
+          "anchor": "cluster-overview"
         },
         {
           "title": "Alert Server",
           "children": [],
           "anchor": "alert-server"
-        },
-        {
-          "title": "Database",
-          "children": [],
-          "anchor": "database"
         },
         {
           "title": "Statistics",
