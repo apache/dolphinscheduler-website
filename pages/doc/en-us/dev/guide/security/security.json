@@ -1,5 +1,5 @@
 {
-  "__html": "<h1 id=\"security-(authorization-system)\">Security (Authorization System)</h1>\n<p>Only the administrator account in the security center has permission to operate, which includes queue management, tenant management, user management, alarm group management, worker group management, token management and other functions. In the user management module, you can authorize resources, data sources, projects, etc.</p>\n<p>Administrator login, default username/password: admin/dolphinscheduler123</p>\n<h2 id=\"create-queue\">Create Queue</h2>\n<ul>\n<li>The queue is used when executing programs such as spark and mapreduce, and the &quot;queue&quot; parameter needs to be used.</li>\n<li>The administrator enters the <code>Security Center-&gt;Queue Management</code> page and clicks the &quot;Create Queue&quot; button to create a new queue.</li>\n</ul>\n<blockquote>\n<p>Note: Currently, only admin users can modify queues.</p>\n</blockquote>\n<p><img src=\"/img/new_ui/dev/security/create-queue.png\" alt=\"create-queue\"></p>\n<h2 id=\"add-tenant\">Add Tenant</h2>\n<ul>\n<li>The tenant corresponds to the Linux user, which is used by the worker to submit the job. If linux does not have this user, it will cause the task to fail. You can automatically create a linux user when the user does not exist by modifying the parameters in the <code>worker.properties</code> configuration file. The parameter will require that the worker can run the command <code>worker.tenant.auto.create = true; worker.tenant.auto.create = truesudo</code></li>\n<li>Tenant Code: <strong>The tenant code is the user on Linux, unique and cannot be repeated</strong></li>\n<li>The administrator enters the <code>Security Center-&gt;Tenant Management</code> page, and clicks the <code>Create Tenant</code> button to create a tenant.</li>\n</ul>\n<blockquote>\n<p>Note:</p>\n<ol>\n<li>Currently, only admin users can modify tenant.</li>\n<li>If you create a tenant manually in the Linux, you need to add the manually created tenant to the dolphinscheduler bootstrap user's group, so that the tenant will have enough working directory permissions.</li>\n</ol>\n</blockquote>\n<p><img src=\"/img/new_ui/dev/security/create-tenant.png\" alt=\"create-tenant\"></p>\n<h2 id=\"create-normal-user\">Create Normal User</h2>\n<p>Users are divided into <strong>administrator users</strong> and <strong>ordinary users</strong></p>\n<ul>\n<li>Administrators have permissions such as authorization and user management, but do not have permissions to create projects and actions defined by workflows.</li>\n<li>Ordinary users can create projects and create, edit, and execute workflow definitions.</li>\n<li><strong>Note</strong>: If the user switches tenants, all resources under the tenant to which the user belongs will be copied to the new tenant that is switched.</li>\n</ul>\n<p>Go to the <code>Security Center -&gt; User Management</code> page and click the <code>Create User</code> button to create a user, administrator only.</p>\n<p><img src=\"/img/new_ui/dev/security/create-user.png\" alt=\"create-user\"></p>\n<h3 id=\"edit-user-information\">Edit user information</h3>\n<p>The administrator enters the <code>Security Center-&gt;User Management</code> page and clicks the <code>Edit</code> button to edit user information.</p>\n<p>After logging in as an ordinary user, click the user information in the drop-down box of the user name to enter the user information page, and click the <code>Edit</code> button to edit the user information.</p>\n<h3 id=\"modify-user-password\">Modify user password</h3>\n<p>The administrator enters the <code>Security Center -&gt; User Management</code> page and clicks the <code>Edit</code> button. When editing user information, enter the new password to modify the user password.</p>\n<p>After logging in as an ordinary user, click the user information in the user name drop-down box to enter the password modification page, enter the password and confirm the password and click the <code>Edit</code> button, then the password modification is successful.</p>\n<h2 id=\"create-alarm-group\">Create Alarm Group</h2>\n<p>The alarm group is a parameter set at startup. After the process ends, the status of the process and other information will be sent to the alarm group by email.</p>\n<p>The administrator enters the <code>Security Center -&gt; Alarm Group Management</code> page and clicks the <code>Create Alarm Group</code> button to create an alarm group.</p>\n<p><img src=\"/img/new_ui/dev/security/create-alarmInstance.png\" alt=\"create-alarmInstance\"></p>\n<h2 id=\"token-management\">Token Management</h2>\n<p>Since the back-end interface has a login check, token management provides a way to perform various operations on the system by calling the interface.</p>\n<p>The administrator enters the <code>Security Center -&gt; Token Management page</code>, clicks the <code>Create Token</code> button, selects the expiration time and user, clicks the <code>Generate Token</code> button, and clicks the <code>Submit</code> button, then create the selected user's token successfully.</p>\n<p><img src=\"/img/new_ui/dev/security/create-token.png\" alt=\"create-token\"></p>\n<p>After a normal user logs in, click the user information in the username drop-down box, enter the token management page, select the expiration time, click the <code>Generate Token</code> button, and click the <code>Submit</code> button, then the user creates a token successfully.</p>\n<p>Example of calling:</p>\n<pre><code class=\"language-java\"><span class=\"hljs-comment\">/**\n * test token\n */</span>\n<span class=\"hljs-keyword\">public</span>  <span class=\"hljs-keyword\">void</span> <span class=\"hljs-title function_\">doPOSTParam</span><span class=\"hljs-params\">()</span><span class=\"hljs-keyword\">throws</span> Exception{\n    <span class=\"hljs-comment\">// create HttpClient</span>\n    <span class=\"hljs-type\">CloseableHttpClient</span> <span class=\"hljs-variable\">httpclient</span> <span class=\"hljs-operator\">=</span> HttpClients.createDefault();\n    <span class=\"hljs-comment\">// create http post request</span>\n    <span class=\"hljs-type\">HttpPost</span> <span class=\"hljs-variable\">httpPost</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">HttpPost</span>(<span class=\"hljs-string\">&quot;http://127.0.0.1:12345/escheduler/projects/create&quot;</span>);\n    httpPost.setHeader(<span class=\"hljs-string\">&quot;token&quot;</span>, <span class=\"hljs-string\">&quot;123&quot;</span>);\n    <span class=\"hljs-comment\">// set parameters</span>\n    List&lt;NameValuePair&gt; parameters = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">ArrayList</span>&lt;NameValuePair&gt;();\n    parameters.add(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">BasicNameValuePair</span>(<span class=\"hljs-string\">&quot;projectName&quot;</span>, <span class=\"hljs-string\">&quot;qzw&quot;</span>));\n    parameters.add(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">BasicNameValuePair</span>(<span class=\"hljs-string\">&quot;desc&quot;</span>, <span class=\"hljs-string\">&quot;qzw&quot;</span>));\n    <span class=\"hljs-type\">UrlEncodedFormEntity</span> <span class=\"hljs-variable\">formEntity</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">UrlEncodedFormEntity</span>(parameters);\n    httpPost.setEntity(formEntity);\n    <span class=\"hljs-type\">CloseableHttpResponse</span> <span class=\"hljs-variable\">response</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-literal\">null</span>;\n    <span class=\"hljs-keyword\">try</span> {\n        <span class=\"hljs-comment\">// execute</span>\n        response = httpclient.execute(httpPost);\n        <span class=\"hljs-comment\">// response status code 200</span>\n        <span class=\"hljs-keyword\">if</span> (response.getStatusLine().getStatusCode() == <span class=\"hljs-number\">200</span>) {\n            <span class=\"hljs-type\">String</span> <span class=\"hljs-variable\">content</span> <span class=\"hljs-operator\">=</span> EntityUtils.toString(response.getEntity(), <span class=\"hljs-string\">&quot;UTF-8&quot;</span>);\n            System.out.println(content);\n        }\n    } <span class=\"hljs-keyword\">finally</span> {\n        <span class=\"hljs-keyword\">if</span> (response != <span class=\"hljs-literal\">null</span>) {\n            response.close();\n        }\n        httpclient.close();\n    }\n}\n</code></pre>\n<h2 id=\"granted-permissions\">Granted Permissions</h2>\n<ul>\n<li>Granted permissions include project permissions, resource permissions, data source permissions.</li>\n<li>Administrators can authorize projects, resources, data sources that ordinary users do not create. Because the authorization methods of projects, resources, data sources are all the same, the project authorization is used as an example to introduce.</li>\n<li>Note: For projects created by the user, the user has all permissions. Therefore, permission changes to projects created by users themselves are not valid.</li>\n</ul>\n<ul>\n<li>The administrator enters the <code>Security Center -&gt; User Management</code> page, and clicks the &quot;Authorize&quot; button of the user to be authorized, as shown in the following figure:</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/security/project-authroize-step-1.png\" alt=\"project-authroize-step-1\"></p>\n<ul>\n<li>Select one or more projects and click the button above to authorize the project. The upper buttons from left to right correspond to <code>revoke all permissions</code>, <code>grant read permissions</code>, and <code>grant all permissions</code> (which including both read and write permissions).</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/security/project-authroize-step-2.png\" alt=\"project-authroize-step-2\"></p>\n<ul>\n<li>If a user has only the read permission but not the write permission for a project, and the user is trying to do something like delete or update the project, an error message is displayed indicating that the user has no write permission and cannot complete the operation.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/security/no-permission-error.png\" alt=\"no-permission-error\"></p>\n<ul>\n<li>Resources, data sources authorization are the same as project authorization.</li>\n</ul>\n<h2 id=\"worker-grouping\">Worker Grouping</h2>\n<p>Each worker node belongs to some worker groups, and the default group is <code>default</code>.</p>\n<p>When DolphinScheduler executes a task, it will assign the task to the configured worker group and the worker nodes in the group will execute the task.</p>\n<h3 id=\"add-or-update-worker-groups\">Add or Update Worker Groups</h3>\n<ul>\n<li>Open the <code>worker-server/conf/application.yaml</code> on the worker node where you want to configure the groups and modify the <code>groups</code> parameter in <code>worker</code> section.</li>\n<li>The values of the <code>groups</code> parameter are the names of the groups where the worker node belong. The default value is <code>default</code>.</li>\n<li>If the worker node belongs to multiple groups, list them with hyphens, e.g.</li>\n</ul>\n<pre><code class=\"language-conf\">worker:\n......\n  groups:\n    - default\n    - group-1\n    - group-2\n......\n</code></pre>\n<ul>\n<li>You can add new worker groups for the workers during runtime regardless of the configurations in <code>application.yaml</code> as below:\n<code>Security Center</code> -&gt; <code>Worker Group Manage</code> -&gt; <code>Create Worker Group</code> -&gt; fill in <code>Group Name</code> and <code>Worker Addresses</code> -&gt; click <code>confirm</code>.</li>\n</ul>\n<h2 id=\"environmental-management\">Environmental Management</h2>\n<ul>\n<li>Configure the worker running environment online, a worker can specify multiple environments, each environment is equivalent to the <code>dolphinscheduler_env.sh</code> file.</li>\n<li>The default environment is the <code>dolphinscheduler_env.sh</code> file.</li>\n<li>When the task is executed, the task can be assigned to the specified worker group, and the corresponding environment can be selected according to the worker group, and finally the worker node in the group executes the environment and then executes the task.</li>\n</ul>\n<h3 id=\"add-or-update-environment\">Add or update environment</h3>\n<p>The environment configuration is equivalent to the configuration in the <code>dolphinscheduler_env.sh</code> file.</p>\n<p><img src=\"/img/new_ui/dev/security/create-environment.png\" alt=\"create-environment\"></p>\n<h3 id=\"usage-environment\">Usage environment</h3>\n<p>Create a task node in the workflow definition, select the worker group and the environment corresponding to the worker group. When executing the task, the Worker will execute the environment first before executing the task.</p>\n<p><img src=\"/img/new_ui/dev/security/use-environment.png\" alt=\"use-environment\"></p>\n<blockquote>\n<p>NOTE: Please make sure you have associated the <code>Environments</code> with your <code>worker groups</code> if you can not select the <code>Environment Name</code> in workflow definition page or when triggering workflows.</p>\n</blockquote>\n<h2 id=\"cluster-management\">Cluster Management</h2>\n<blockquote>\n<p>Add or update cluster</p>\n<ul>\n<li>Each process can be related to zero or several clusters to support multiple environment, now just support k8s.</li>\n</ul>\n<p>Usage cluster</p>\n<ul>\n<li>After creation and authorization, k8s namespaces and processes will associate clusters. Each cluster will have separate workflows and task instances running independently.</li>\n</ul>\n</blockquote>\n<p><img src=\"/img/new_ui/dev/security/create-cluster.png\" alt=\"create-cluster\"></p>\n<h2 id=\"namespace-management\">Namespace Management</h2>\n<blockquote>\n<p>Add or update k8s cluster</p>\n</blockquote>\n<ul>\n<li>First enter the configuration of the k8s cluster connection into the table <code>t_ds_k8s</code> in the database for batch job and will removed later, the creation of the namespace now selects the cluster by drop-down options.</li>\n</ul>\n<blockquote>\n<p>Add or update namespace</p>\n</blockquote>\n<ul>\n<li>After creation and authorization, you can select it from the namespace drop down list when edit k8s task, If the k8s cluster name is <code>ds_null_k8s</code> means test mode which will not operate the cluster actually.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/security/create-namespace.png\" alt=\"create-environment\"></p>\n",
+  "__html": "<h1 id=\"security-(authorization-system)\">Security (Authorization System)</h1>\n<p>System administrators use the Security Center to manage queues, tenants, users, alert groups, worker groups, tokens and other global settings. Project member permissions and project resource-use grants are configured in Project Management; their boundaries are described under Granted Permissions below.</p>\n<p>Administrator login, default username/password: admin/dolphinscheduler123</p>\n<h2 id=\"create-queue\">Create Queue</h2>\n<ul>\n<li>The queue is used when executing programs such as spark and mapreduce, and the &quot;queue&quot; parameter needs to be used.</li>\n<li>The administrator enters the <code>Security Center-&gt;Queue Management</code> page and clicks the &quot;Create Queue&quot; button to create a new queue.</li>\n</ul>\n<blockquote>\n<p>Note: Currently, only admin users can modify queues.</p>\n</blockquote>\n<p><img src=\"/img/new_ui/dev/security/create-queue.png\" alt=\"create-queue\"></p>\n<h2 id=\"add-tenant\">Add Tenant</h2>\n<ul>\n<li>The tenant corresponds to the Linux user, which is used by the worker to submit the job. If linux does not have this user, it will cause the task to fail. You can automatically create a linux user when the user does not exist by modifying the parameters in the <code>worker.properties</code> configuration file. The parameter will require that the worker can run the command <code>worker.tenant.auto.create = true; worker.tenant.auto.create = truesudo</code></li>\n<li>Tenant Code: <strong>The tenant code is the user on Linux, unique and cannot be repeated</strong></li>\n<li>The administrator enters the <code>Security Center-&gt;Tenant Management</code> page, and clicks the <code>Create Tenant</code> button to create a tenant.</li>\n</ul>\n<blockquote>\n<p>Note:</p>\n<ol>\n<li>Currently, only admin users can modify tenant.</li>\n<li>If you create a tenant manually in the Linux, you need to add the manually created tenant to the dolphinscheduler bootstrap user's group, so that the tenant will have enough working directory permissions.</li>\n</ol>\n</blockquote>\n<p><img src=\"/img/new_ui/dev/security/create-tenant.png\" alt=\"create-tenant\"></p>\n<h2 id=\"create-normal-user\">Create Normal User</h2>\n<p>Users are divided into <strong>administrator users</strong> and <strong>ordinary users</strong></p>\n<ul>\n<li>System administrators manage global settings and pass project operation checks; using project resources still requires the corresponding project grants.</li>\n<li>Ordinary users can create projects and view, develop, publish or execute workflows according to their explicitly assigned project permissions.</li>\n<li><strong>Note</strong>: If the user switches tenants, all resources under the tenant to which the user belongs will be copied to the new tenant that is switched.</li>\n</ul>\n<p>Go to the <code>Security Center -&gt; User Management</code> page and click the <code>Create User</code> button to create a user, administrator only.</p>\n<p><img src=\"/img/new_ui/dev/security/create-user.png\" alt=\"create-user\"></p>\n<h3 id=\"edit-user-information\">Edit user information</h3>\n<p>The administrator enters the <code>Security Center-&gt;User Management</code> page and clicks the <code>Edit</code> button to edit user information.</p>\n<p>After logging in as an ordinary user, click the user information in the drop-down box of the user name to enter the user information page, and click the <code>Edit</code> button to edit the user information.</p>\n<h3 id=\"modify-user-password\">Modify user password</h3>\n<p>The administrator enters the <code>Security Center -&gt; User Management</code> page and clicks the <code>Edit</code> button. When editing user information, enter the new password to modify the user password.</p>\n<p>After logging in as an ordinary user, click the user information in the user name drop-down box to enter the password modification page, enter the password and confirm the password and click the <code>Edit</code> button, then the password modification is successful.</p>\n<h2 id=\"create-alarm-group\">Create Alarm Group</h2>\n<p>The alarm group is a parameter set at startup. After the process ends, the status of the process and other information will be sent to the alarm group by email.</p>\n<p>The administrator enters the <code>Security Center -&gt; Alarm Group Management</code> page and clicks the <code>Create Alarm Group</code> button to create an alarm group.</p>\n<p><img src=\"/img/new_ui/dev/security/create-alarmInstance.png\" alt=\"create-alarmInstance\"></p>\n<h2 id=\"token-management\">Token Management</h2>\n<p>Since the back-end interface has a login check, token management provides a way to perform various operations on the system by calling the interface.</p>\n<p>The administrator enters the <code>Security Center -&gt; Token Management page</code>, clicks the <code>Create Token</code> button, selects the expiration time and user, clicks the <code>Generate Token</code> button, and clicks the <code>Submit</code> button, then create the selected user's token successfully.</p>\n<p><img src=\"/img/new_ui/dev/security/create-token.png\" alt=\"create-token\"></p>\n<p>After a normal user logs in, click the user information in the username drop-down box, enter the token management page, select the expiration time, click the <code>Generate Token</code> button, and click the <code>Submit</code> button, then the user creates a token successfully.</p>\n<p>Example of calling:</p>\n<pre><code class=\"language-java\"><span class=\"hljs-comment\">/**\n * test token\n */</span>\n<span class=\"hljs-keyword\">public</span>  <span class=\"hljs-keyword\">void</span> <span class=\"hljs-title function_\">doPOSTParam</span><span class=\"hljs-params\">()</span><span class=\"hljs-keyword\">throws</span> Exception{\n    <span class=\"hljs-comment\">// create HttpClient</span>\n    <span class=\"hljs-type\">CloseableHttpClient</span> <span class=\"hljs-variable\">httpclient</span> <span class=\"hljs-operator\">=</span> HttpClients.createDefault();\n    <span class=\"hljs-comment\">// create http post request</span>\n    <span class=\"hljs-type\">HttpPost</span> <span class=\"hljs-variable\">httpPost</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">HttpPost</span>(<span class=\"hljs-string\">&quot;http://127.0.0.1:12345/escheduler/projects/create&quot;</span>);\n    httpPost.setHeader(<span class=\"hljs-string\">&quot;token&quot;</span>, <span class=\"hljs-string\">&quot;123&quot;</span>);\n    <span class=\"hljs-comment\">// set parameters</span>\n    List&lt;NameValuePair&gt; parameters = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">ArrayList</span>&lt;NameValuePair&gt;();\n    parameters.add(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">BasicNameValuePair</span>(<span class=\"hljs-string\">&quot;projectName&quot;</span>, <span class=\"hljs-string\">&quot;qzw&quot;</span>));\n    parameters.add(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">BasicNameValuePair</span>(<span class=\"hljs-string\">&quot;desc&quot;</span>, <span class=\"hljs-string\">&quot;qzw&quot;</span>));\n    <span class=\"hljs-type\">UrlEncodedFormEntity</span> <span class=\"hljs-variable\">formEntity</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">UrlEncodedFormEntity</span>(parameters);\n    httpPost.setEntity(formEntity);\n    <span class=\"hljs-type\">CloseableHttpResponse</span> <span class=\"hljs-variable\">response</span> <span class=\"hljs-operator\">=</span> <span class=\"hljs-literal\">null</span>;\n    <span class=\"hljs-keyword\">try</span> {\n        <span class=\"hljs-comment\">// execute</span>\n        response = httpclient.execute(httpPost);\n        <span class=\"hljs-comment\">// response status code 200</span>\n        <span class=\"hljs-keyword\">if</span> (response.getStatusLine().getStatusCode() == <span class=\"hljs-number\">200</span>) {\n            <span class=\"hljs-type\">String</span> <span class=\"hljs-variable\">content</span> <span class=\"hljs-operator\">=</span> EntityUtils.toString(response.getEntity(), <span class=\"hljs-string\">&quot;UTF-8&quot;</span>);\n            System.out.println(content);\n        }\n    } <span class=\"hljs-keyword\">finally</span> {\n        <span class=\"hljs-keyword\">if</span> (response != <span class=\"hljs-literal\">null</span>) {\n            response.close();\n        }\n        httpclient.close();\n    }\n}\n</code></pre>\n<h2 id=\"granted-permissions\">Granted Permissions</h2>\n<p>The following rules apply to project authorization introduced in 3.5.0. Authorization has two dimensions: <strong>what a user can do in a project</strong>, and <strong>which resources that project can use</strong>. Operations that use resources require both the relevant project operation permission and the project resource grants.</p>\n<h3 id=\"user-permissions-within-a-project\">User permissions within a project</h3>\n<table>\n<thead>\n<tr>\n<th>Permission</th>\n<th>Operations</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>VIEW</code></td>\n<td>View projects, definitions, instances, logs and authorized project resource selectors</td>\n</tr>\n<tr>\n<td><code>DEVELOP</code></td>\n<td>Create, edit, delete, import, copy definitions, switch versions, and take workflow/task definitions online or offline</td>\n</tr>\n<tr>\n<td><code>EXECUTE</code></td>\n<td>Manually run, backfill, rerun, recover, pause or stop instances, and create, update, enable, disable or delete schedules</td>\n</tr>\n<tr>\n<td><code>MANAGE_MEMBERS</code></td>\n<td>Assign or revoke the above permissions within the project</td>\n</tr>\n</tbody>\n</table>\n<p>Permissions are independent. For example, <code>DEVELOP</code> does not include <code>EXECUTE</code>. Granting an operation permission does not automatically add <code>VIEW</code>; using the project through the UI generally also requires an explicit <code>VIEW</code> grant.</p>\n<p>Taking a workflow definition offline also requires <code>EXECUTE</code> when it disables an online schedule. Deleting a workflow definition also requires <code>EXECUTE</code> when it deletes an associated offline schedule. When no schedule is changed, these definition operations require only <code>DEVELOP</code>. The dependency checks inside workflow deletion and task removal use the authorization for the enclosing operation. A standalone lineage query requires <code>VIEW</code>.</p>\n<p>These four capabilities are operation permissions assigned directly to project members, not separate roles. This change does not introduce role entities or custom role management.</p>\n<p>A project creator receives all four explicit permissions at project creation, and these can subsequently be revoked. Ordinary users cannot bypass project operation checks through creator status, legacy authorization records or resource ownership. <strong>Project metadata updates and project deletion are separate lifecycle operations restricted to system administrators or the recorded project creator</strong>, subject to business constraints such as whether the project can be deleted. Neither <code>DEVELOP</code> nor <code>MANAGE_MEMBERS</code> grants these operations. Revoking a creator's member permissions does not change the recorded creator, and editing project metadata does not transfer ownership.</p>\n<p>System administrators pass project operation permission checks. However, when saving, taking definitions online or executing workflows, the project must still hold the required resource grants.</p>\n<h3 id=\"project-resource-use-grants\">Project resource-use grants</h3>\n<p>System administrators can grant projects access to seven resource types: datasources, worker groups, tenants, environments, alert groups, Kubernetes namespaces and task groups. Grants belong to the project and are used by members within their operation permissions; individual resource grants for each member are not required.</p>\n<p>Resource-use grants <strong>do not grant permission to modify, delete or re-grant resources</strong>. <code>MANAGE_MEMBERS</code> only manages member operation permissions within the current project. It cannot grant or revoke project resources or promote a user to system administrator. Only system administrators can grant or revoke project resources or query global resource catalogs without project context.</p>\n<p>Project resource selectors require <code>projectCode</code> and filter results by the user's <code>VIEW</code> permission and the project's resource grants. Datasource selections omit connection parameters; environment selections omit environment configuration. Resource files are outside these seven types and retain their existing authorization mechanism.</p>\n<p>Default resources also require explicit grants, including the <code>default</code> worker group and built-in <code>default</code> tenant when used. The built-in tenant already has a database record; do not create another one. Grants for optional resources such as environments and alert groups are required when a concrete resource is selected.</p>\n<p>Datasource management is restricted to system administrators, including creation, global listing, details and sensitive configuration access, modification, connection testing and deletion. Ordinary users cannot perform these management operations even if they created the datasource. A project resource-use grant allows members to configure or execute tasks within their project operation permissions, and to query selectable granted datasources in projects where they hold <code>VIEW</code>.</p>\n<p>Queues are outside project resource-use authorization. Legacy queue management and tenant queue associations are retained for compatibility; they do not select the task submission queue. Task-level <code>yarnQueue</code> and queue options in <code>others</code> are not checked against project resource grants. Queue access is governed by the target cluster's policy. Legacy queue-management deprecation is tracked in <a href=\"https://github.com/apache/dolphinscheduler/issues/18784\">#18784</a>.</p>\n<h3 id=\"checks-for-each-operation\">Checks for each operation</h3>\n<table>\n<thead>\n<tr>\n<th>Operation</th>\n<th>User project permission</th>\n<th>Project resource checks</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Create, update or import workflow/task definitions</td>\n<td><code>DEVELOP</code></td>\n<td>Check resources referenced by the tasks being saved</td>\n</tr>\n<tr>\n<td>Copy a workflow to another project</td>\n<td>Source project <code>VIEW</code> and destination project <code>DEVELOP</code></td>\n<td>Task resources are checked against destination project grants</td>\n</tr>\n<tr>\n<td>Take a workflow or task definition online</td>\n<td><code>DEVELOP</code></td>\n<td>Check resources referenced by tasks in that version</td>\n</tr>\n<tr>\n<td>Manually start, backfill, rerun or execute tasks within instances</td>\n<td><code>EXECUTE</code></td>\n<td>Check the executed task version, execution settings and new subworkflow resources</td>\n</tr>\n<tr>\n<td>Recover failed or suspended instances</td>\n<td><code>EXECUTE</code></td>\n<td>Check the parent instance's historical task version and original execution settings, and recursively validate current child definitions</td>\n</tr>\n<tr>\n<td>Create, update or enable schedules</td>\n<td><code>EXECUTE</code></td>\n<td>Check task resources and resources used by the schedule's execution settings</td>\n</tr>\n<tr>\n<td>Take a workflow or task definition offline</td>\n<td><code>DEVELOP</code></td>\n<td>Does not require restoring revoked resource grants</td>\n</tr>\n<tr>\n<td>Disable or delete schedules</td>\n<td><code>EXECUTE</code></td>\n<td>Does not require restoring revoked resource grants</td>\n</tr>\n<tr>\n<td>Pause or stop existing instances</td>\n<td><code>EXECUTE</code></td>\n<td>Does not require restoring revoked resource grants</td>\n</tr>\n</tbody>\n</table>\n<p>Execution settings include the worker group, tenant, and selected environment and alert group. Rerunning or recovering an existing instance checks the parent instance's recorded workflow version and execution settings. Rerunning and failed/suspended recovery recursively validate each referenced subworkflow using its current definition version and owning project, including EXECUTE permission, resource grants and inherited execution settings. This API authorization policy does not change the versions of bound child instances at runtime. Changes to child definitions or revoked grants can therefore reject recovery of historical instances.</p>\n<p><strong>The executing user does not need <code>DEVELOP</code> or personal grants for the workflow's resources of the seven types above, including datasources. Their project <code>EXECUTE</code> permission cannot replace the project's resource grants.</strong> For example, an administrator grants datasource R to project P. Developer A, with P's <code>VIEW</code> and <code>DEVELOP</code>, can save a workflow using R. Operator B, with P's <code>VIEW</code> and <code>EXECUTE</code>, can manually execute it without a personal grant for R. This does not allow B to edit the workflow or modify R.</p>\n<h3 id=\"cross-project-operations-and-subworkflows\">Cross-project operations and subworkflows</h3>\n<p><code>DEPENDENT</code> tasks require <code>VIEW</code> on each target workflow's actual project, including dependencies inside referenced subworkflows. The submitted project and workflow codes must match. For references to another workflow, a positive task code must belong to the target workflow's current version and project. References within the same workflow are checked against the task set used by the operation. Saving a definition or editing an instance uses the submitted tasks, switching versions uses the version being restored, and rerunning, recovering or executing tasks in an instance uses the version recorded on that instance. Task code <code>0</code> denotes the workflow and <code>-1</code> denotes all tasks. Dependencies read execution status and may pass <code>OUT</code> variables; they do not require target-project <code>EXECUTE</code>, resource grants or an online target definition. These references are checked during definition mutations and publishing, manual execution/recovery and schedule configuration/enabling. Revoking target-project <code>VIEW</code> blocks subsequent manual operations, while existing background schedule triggers and automatic retries retain the revocation behavior described below.</p>\n<p>Editing an instance requires <code>DEVELOP</code> and resource grants in its persisted project. The instance, current workflow definition and recorded definition version must belong to the same project, including when <code>syncDefine=false</code>. Definition edits and version switches reject tasks, relations or historical versions belonging to another project before writing changes. Request payloads cannot override persisted task ownership.</p>\n<p>Definition and instance checks use their actual owning project; resource-use checks use the grants of the project performing the operation. Permission on another project in the request path cannot replace these checks. Batch workflow-task queries only return workflows in projects where an ordinary user has <code>VIEW</code>. Legacy association records do not restore visibility. Cross-project parent/child instance detail queries also require <code>VIEW</code> on the corresponding projects.</p>\n<p>Lineage queries preserve the complete relationship graph. A user with <code>VIEW</code> on the entry project and the requested root workflow's actual project can see related workflow nodes, edges and lineage summaries (names, release states and schedule timing), without <code>VIEW</code> on every related project. Revoking <code>VIEW</code> on a related project does not hide this lineage information. Opening a related workflow's details or operating on it still requires permission on its actual project.</p>\n<p>Saving or taking a definition online when it references a subworkflow additionally requires <code>EXECUTE</code> on that subworkflow's project. New starts, backfills, reruns and schedule configuration or enabling check subworkflows recursively: the user needs <code>EXECUTE</code> on every child project, and each child's task resources are checked against that child's own project grants. Inherited tenant, worker group, environment and alert-group settings are also checked against each child project. Parent project grants cannot replace child project grants.</p>\n<p>Manual starts, backfills, reruns, failed/suspended recovery and schedule enabling additionally require every recursively referenced current child definition to be <code>ONLINE</code>. Offline schedule creation and updates still check child-project permissions, resource grants and inherited execution settings recursively, but may reference offline child definitions.</p>\n<p>Switching a workflow version requires both the workflow and its schedule to be offline and does not implicitly change the schedule state. Viewing instance details, including the Gantt chart, requires <code>VIEW</code> in the instance's persisted project. Viewing and editing both require the recorded definition version log to exist in that project.</p>\n<p>Cross-project workflow moves are rejected by the backend. Use cross-project copying to create a new definition and new task codes in the destination project; the source definition and its instances remain unchanged. Existing data from earlier moves is not migrated; operations reject inconsistent project ownership.</p>\n<p>Workflow copying, within or across projects, copies definitions and tasks without schedules. Create schedules separately with the destination project's <code>EXECUTE</code> permission and the required resource grants.</p>\n<p>Deleting a workflow instance or a definition that cascades to instances requires <code>DEVELOP</code> in every affected instance project, including cross-project subworkflow instances. All instances must be terminal. Deletion checks project ownership against the recorded definition version log. If that log is missing, deletion uses the instance's persisted project for authorization and checks ownership against the current definition if it exists. The entire instance tree must pass the permission, state and ownership checks before deletion begins.</p>\n<p>Deleting a user removes that user's explicit permissions from all projects in the same transaction.</p>\n<p>Deleting a resource removes all project use grants for that resource in the same transaction. Worker groups use their names as grant keys; renaming is rejected while tasks, schedules or environments reference the old name. An allowed rename revokes old-name grants; an administrator must explicitly grant the new name.</p>\n<h3 id=\"when-revocation-takes-effect\">When revocation takes effect</h3>\n<ul>\n<li>After a user's project operation permission is revoked, subsequent requests requiring it are rejected. Permissions are revoked independently: revoking only <code>VIEW</code> does not revoke other operation permissions. Revoking <code>VIEW</code> removes access through project lists, batch task queries and other project views. The creator's separate lifecycle permissions are described above.</li>\n<li>After a project resource grant is revoked, subsequent saves, taking definitions online, manual starts, backfills, reruns and recoveries, as well as schedule creation, updates and enabling, check the current grants. In the example above, after P loses access to R, B cannot manually start a workflow using R even if B still has <code>EXECUTE</code>.</li>\n<li><strong>Revocation does not retroactively stop running or queued instances, disable existing schedules, or recheck these project authorizations on subsequent background triggers of existing schedules or automatic retries.</strong> Revoking permission alone therefore does not ensure existing workloads stop. Disable schedules separately to stop future scheduled triggers, and request instance stops separately to stop existing instances; these actions still require their corresponding permissions.</li>\n</ul>\n<p>Project authorization controls DolphinScheduler operations and resource selection. Tasks still run on Workers using the configured tenants and resource credentials. Access to files, networks and database objects also depends on the operating system, deployment environment and datasource credentials. Project authorization does not sandbox task code or provide database table-level authorization.</p>\n<p>Global existence checks for datasource names, tenants, queues, environments, namespaces and alert groups are administrator-only. Member-permission replacement and project resource grant/revoke operations write to the existing audit table, recording the operator, project, target user or resource, and before/after state without credentials or resource configuration. Authorization changes and audit records share the same transaction; rollback leaves no successful audit.</p>\n<h3 id=\"configuration-and-upgrades\">Configuration and upgrades</h3>\n<p>In Project Management, system administrators or users with <code>MANAGE_MEMBERS</code> use the member-permissions action to select and save permissions for a member. Saving replaces that member's permission set in the current project; an empty set revokes all member permissions. System administrators use resource authorization to select a resource type and resource, then grant or revoke project access. Member managers can assign all four project permissions to themselves or other users, including <code>MANAGE_MEMBERS</code>, so choose trusted member managers with that scope in mind.</p>\n<p>Upgrades retain legacy authorization tables and data without automatic migration or fallback. Administrators must reassign project member permissions and project resource grants, including default resources that are used. See the <a href=\"../upgrade/incompatible.md#350\">incompatible changes</a>.</p>\n<p>The following screenshots show personal authorization before 3.5.0, for upgrade comparison only. Their read/write permissions and personal datasource grants do not replace the project member permissions and project resource grants described above.</p>\n<p><img src=\"/img/new_ui/dev/security/project-authroize-step-1.png\" alt=\"project-authroize-step-1\"></p>\n<p><img src=\"/img/new_ui/dev/security/project-authroize-step-2.png\" alt=\"project-authroize-step-2\"></p>\n<p><img src=\"/img/new_ui/dev/security/no-permission-error.png\" alt=\"no-permission-error\"></p>\n<h2 id=\"worker-grouping\">Worker Grouping</h2>\n<p>Each worker node belongs to some worker groups, and the default group is <code>default</code>.</p>\n<p>When DolphinScheduler executes a task, it will assign the task to the configured worker group and the worker nodes in the group will execute the task.</p>\n<h3 id=\"add-or-update-worker-groups\">Add or Update Worker Groups</h3>\n<ul>\n<li>Open the <code>worker-server/conf/application.yaml</code> on the worker node where you want to configure the groups and modify the <code>groups</code> parameter in <code>worker</code> section.</li>\n<li>The values of the <code>groups</code> parameter are the names of the groups where the worker node belong. The default value is <code>default</code>.</li>\n<li>If the worker node belongs to multiple groups, list them with hyphens, e.g.</li>\n</ul>\n<pre><code class=\"language-conf\">worker:\n......\n  groups:\n    - default\n    - group-1\n    - group-2\n......\n</code></pre>\n<ul>\n<li>You can add new worker groups for the workers during runtime regardless of the configurations in <code>application.yaml</code> as below:\n<code>Security Center</code> -&gt; <code>Worker Group Manage</code> -&gt; <code>Create Worker Group</code> -&gt; fill in <code>Group Name</code> and <code>Worker Addresses</code> -&gt; click <code>confirm</code>.</li>\n</ul>\n<h2 id=\"environmental-management\">Environmental Management</h2>\n<ul>\n<li>Configure the worker running environment online, a worker can specify multiple environments, each environment is equivalent to the <code>dolphinscheduler_env.sh</code> file.</li>\n<li>The default environment is the <code>dolphinscheduler_env.sh</code> file.</li>\n<li>When the task is executed, the task can be assigned to the specified worker group, and the corresponding environment can be selected according to the worker group, and finally the worker node in the group executes the environment and then executes the task.</li>\n</ul>\n<h3 id=\"add-or-update-environment\">Add or update environment</h3>\n<p>The environment configuration is equivalent to the configuration in the <code>dolphinscheduler_env.sh</code> file.</p>\n<p><img src=\"/img/new_ui/dev/security/create-environment.png\" alt=\"create-environment\"></p>\n<h3 id=\"usage-environment\">Usage environment</h3>\n<p>Create a task node in the workflow definition, select the worker group and the environment corresponding to the worker group. When executing the task, the Worker will execute the environment first before executing the task.</p>\n<p><img src=\"/img/new_ui/dev/security/use-environment.png\" alt=\"use-environment\"></p>\n<blockquote>\n<p>NOTE: If you cannot select an environment in a workflow definition or when triggering workflows, check that it is associated with the selected worker group and that the project has resource-use grants for both the environment and the worker group.</p>\n</blockquote>\n<h2 id=\"cluster-management\">Cluster Management</h2>\n<blockquote>\n<p>Add or update cluster</p>\n<ul>\n<li>Each process can be related to zero or several clusters to support multiple environment, now just support k8s.</li>\n</ul>\n<p>Usage cluster</p>\n<ul>\n<li>After creation and authorization, k8s namespaces and processes will associate clusters. Each cluster will have separate workflows and task instances running independently.</li>\n</ul>\n</blockquote>\n<p><img src=\"/img/new_ui/dev/security/create-cluster.png\" alt=\"create-cluster\"></p>\n<h2 id=\"namespace-management\">Namespace Management</h2>\n<blockquote>\n<p>Add or update k8s cluster</p>\n</blockquote>\n<ul>\n<li>First enter the configuration of the k8s cluster connection into the table <code>t_ds_k8s</code> in the database for batch job and will removed later, the creation of the namespace now selects the cluster by drop-down options.</li>\n</ul>\n<blockquote>\n<p>Add or update namespace</p>\n</blockquote>\n<ul>\n<li>After creation and authorization, you can select it from the namespace drop down list when edit k8s task, If the k8s cluster name is <code>ds_null_k8s</code> means test mode which will not operate the cluster actually.</li>\n</ul>\n<p><img src=\"/img/new_ui/dev/security/create-namespace.png\" alt=\"create-environment\"></p>\n",
   "location": [
     "Introduction to Functions",
     "Security",
@@ -18,6 +18,36 @@
           "title": "Modify user password",
           "children": [],
           "anchor": "modify-user-password"
+        },
+        {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
         },
         {
           "title": "Add or Update Worker Groups",
@@ -51,6 +81,36 @@
           "anchor": "modify-user-password"
         },
         {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
+        },
+        {
           "title": "Add or Update Worker Groups",
           "children": [],
           "anchor": "add-or-update-worker-groups"
@@ -80,6 +140,36 @@
           "title": "Modify user password",
           "children": [],
           "anchor": "modify-user-password"
+        },
+        {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
         },
         {
           "title": "Add or Update Worker Groups",
@@ -113,6 +203,36 @@
           "anchor": "modify-user-password"
         },
         {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
+        },
+        {
           "title": "Add or Update Worker Groups",
           "children": [],
           "anchor": "add-or-update-worker-groups"
@@ -142,6 +262,36 @@
           "title": "Modify user password",
           "children": [],
           "anchor": "modify-user-password"
+        },
+        {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
         },
         {
           "title": "Add or Update Worker Groups",
@@ -175,6 +325,36 @@
           "anchor": "modify-user-password"
         },
         {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
+        },
+        {
           "title": "Add or Update Worker Groups",
           "children": [],
           "anchor": "add-or-update-worker-groups"
@@ -204,6 +384,36 @@
           "title": "Modify user password",
           "children": [],
           "anchor": "modify-user-password"
+        },
+        {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
         },
         {
           "title": "Add or Update Worker Groups",
@@ -237,6 +447,36 @@
           "anchor": "modify-user-password"
         },
         {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
+        },
+        {
           "title": "Add or Update Worker Groups",
           "children": [],
           "anchor": "add-or-update-worker-groups"
@@ -268,6 +508,36 @@
           "anchor": "modify-user-password"
         },
         {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
+        },
+        {
           "title": "Add or Update Worker Groups",
           "children": [],
           "anchor": "add-or-update-worker-groups"
@@ -297,6 +567,36 @@
           "title": "Modify user password",
           "children": [],
           "anchor": "modify-user-password"
+        },
+        {
+          "title": "User permissions within a project",
+          "children": [],
+          "anchor": "user-permissions-within-a-project"
+        },
+        {
+          "title": "Project resource-use grants",
+          "children": [],
+          "anchor": "project-resource-use-grants"
+        },
+        {
+          "title": "Checks for each operation",
+          "children": [],
+          "anchor": "checks-for-each-operation"
+        },
+        {
+          "title": "Cross-project operations and subworkflows",
+          "children": [],
+          "anchor": "cross-project-operations-and-subworkflows"
+        },
+        {
+          "title": "When revocation takes effect",
+          "children": [],
+          "anchor": "when-revocation-takes-effect"
+        },
+        {
+          "title": "Configuration and upgrades",
+          "children": [],
+          "anchor": "configuration-and-upgrades"
         },
         {
           "title": "Add or Update Worker Groups",
