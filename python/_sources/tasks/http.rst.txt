@@ -21,6 +21,16 @@ HTTP
 .. automodule:: pydolphinscheduler.tasks.http
 
 
+HTTP parameters
+---------------
+
+In Python and YAML, ``http_params`` accepts a dictionary or an ordered list of
+entries. Use the list form to repeat a name or specify where each value goes.
+Each entry has a ``prop`` (name), a ``value`` and an ``httpParametersType``:
+``PARAMETER`` for a request parameter, ``BODY`` for a JSON body field, or
+``HEADERS`` for a request header. The previous example's spelling ``header``
+is also accepted and serialized as ``HEADERS``.
+
 YAML file example
 -----------------
 

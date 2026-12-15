@@ -102,8 +102,6 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.parameter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">ParameterHelper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.task</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchTask</span>
@@ -150,7 +148,7 @@
 <span class="sd">        :param name: The name or identifier for the HTTP task.</span>
 <span class="sd">        :param url: The URL endpoint for the HTTP request.</span>
 <span class="sd">        :param http_method: The HTTP method for the request (GET, POST, etc.). Defaults to HttpMethod.GET.</span>
-<span class="sd">        :param http_params: Parameters for the HTTP request. Defaults to None.</span>
+<span class="sd">        :param http_params: A dictionary or a list of typed HTTP parameters. Defaults to None.</span>
 <span class="sd">        :param http_check_condition: Condition for checking the HTTP response status.</span>
 <span class="sd">            Defaults to HttpCheckCondition.STATUS_CODE_DEFAULT.</span>
 <span class="sd">        :param condition: Additional condition to evaluate if `http_check_condition` is not STATUS_CODE_DEFAULT.</span>
@@ -185,7 +183,7 @@
         <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">http_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">HttpMethod</span><span class="o">.</span><span class="n">GET</span><span class="p">,</span>
-        <span class="n">http_params</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">http_params</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">http_check_condition</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">HttpCheckCondition</span><span class="o">.</span><span class="n">STATUS_CODE_DEFAULT</span><span class="p">,</span>
         <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">connect_timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">60000</span><span class="p">,</span>
@@ -198,12 +196,6 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">HttpMethod</span><span class="p">,</span> <span class="n">http_method</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
                 <span class="s2">"Parameter http_method </span><span class="si">%s</span><span class="s2"> not support."</span><span class="p">,</span> <span class="n">http_method</span>
-            <span class="p">)</span>
-
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">http_params</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">"The `http_params` parameter currently accepts a dictionary instead of a list. Your parameter is being ignored."</span><span class="p">,</span>
-                <span class="ne">DeprecationWarning</span><span class="p">,</span>
             <span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">http_method</span> <span class="o">=</span> <span class="n">http_method</span>
@@ -226,13 +218,32 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">socket_timeout</span> <span class="o">=</span> <span class="n">socket_timeout</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">http_params</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Property to convert http_params using ParameterHelper when accessed."""</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="n">ParameterHelper</span><span class="o">.</span><span class="n">convert_params</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_http_params</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">IN</span><span class="p">)</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_http_params</span>
-            <span class="k">else</span> <span class="p">[]</span>
-        <span class="p">)</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">http_params</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Keep typed HTTP entries separate from the dictionary shorthand."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_http_params</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">ParameterHelper</span><span class="o">.</span><span class="n">convert_params</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_http_params</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">IN</span>
+            <span class="p">)</span>
+
+        <span class="n">params</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_http_params</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">{</span><span class="s2">"prop"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"http_params[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">] must be a mapping with prop and value"</span>
+                <span class="p">)</span>
+
+            <span class="n">kind</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"httpParametersType"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">kind</span> <span class="o">=</span> <span class="n">kind</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+            <span class="c1"># The original YAML example used singular "header".</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"HEADER"</span><span class="p">:</span>
+                <span class="n">kind</span> <span class="o">=</span> <span class="s2">"HEADERS"</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"PARAMETER"</span><span class="p">,</span> <span class="s2">"BODY"</span><span class="p">,</span> <span class="s2">"HEADERS"</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"http_params[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">].httpParametersType must be PARAMETER, BODY or HEADERS"</span>
+                <span class="p">)</span>
+            <span class="n">params</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">entry</span><span class="p">,</span> <span class="s2">"httpParametersType"</span><span class="p">:</span> <span class="n">kind</span><span class="p">})</span>
+        <span class="k">return</span> <span class="n">params</span></div>
 
 </pre></div>
 
