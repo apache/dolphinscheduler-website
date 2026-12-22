@@ -26,6 +26,7 @@ In this section
    func_wrap
    shell
    sql
+   hive_cli
    python
    http
    sub_workflow

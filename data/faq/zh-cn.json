@@ -121,8 +121,8 @@
   },
   {
     "version": "dev",
-    "q": "<h2>Q：DolphinScheduler 中的队列怎么用，用户队列和租户队列是什么意思</h2>",
-    "a": "\n<p>A ： DolphinScheduler 中的队列可以在用户或者租户上指定队列，<strong>用户指定的队列优先级是高于租户队列的优先级的。</strong>，例如：对 MR 任务指定队列，是通过 mapreduce.job.queuename 来指定队列的。</p>\n<p>注意：MR 在用以上方法指定队列的时候，传递参数请使用如下方式：</p>\n<pre><code>Configuration conf = new Configuration();\n   GenericOptionsParser optionParser = new GenericOptionsParser(conf, args);\n   String[] remainingArgs = optionParser.getRemainingArgs();\n</code></pre>\n<p>如果是 Spark 任务 --queue 方式指定队列</p>\n"
+    "q": "<h2>Q：如何指定任务的 YARN 队列？</h2>",
+    "a": "\n<p>Spark、MapReduce、Flink 和 Flink Stream 通过任务参数 <code>yarnQueue</code> 或 <code>others</code> 中的引擎选项指定队列。队列访问由目标 YARN 集群控制，DolphinScheduler 不对这些参数校验项目资源授权。例如，在 <code>others</code> 中，Spark 可填写 <code>--queue analytics</code>，MapReduce 可填写 <code>-Dmapreduce.job.queuename=analytics</code>。</p>\n"
   },
   {
     "version": "dev",
