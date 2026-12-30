@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HTTP &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>HTTP &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,9 +15,9 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -47,23 +47,29 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Tasks</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="shell.html">Shell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sql.html">SQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hive_cli.html">Hive CLI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="python.html">Python</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">HTTP</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http"><code class="docutils literal notranslate"><span class="pre">Http</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http._downstream_task_codes"><code class="docutils literal notranslate"><span class="pre">Http._downstream_task_codes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http._task_custom_attr"><code class="docutils literal notranslate"><span class="pre">Http._task_custom_attr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http._task_relation"><code class="docutils literal notranslate"><span class="pre">Http._task_relation</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http._timeout"><code class="docutils literal notranslate"><span class="pre">Http._timeout</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http._upstream_task_codes"><code class="docutils literal notranslate"><span class="pre">Http._upstream_task_codes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.Http.http_params"><code class="docutils literal notranslate"><span class="pre">Http.http_params</span></code></a></li>
 </ul>
 </li>
@@ -82,8 +88,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.http.HttpMethod.PUT"><code class="docutils literal notranslate"><span class="pre">HttpMethod.PUT</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#http-parameters">HTTP parameters</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#yaml-file-example">YAML file example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#http-parameters">HTTP Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yaml-configuration">YAML Configuration</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="sub_workflow.html">Sub Workflow</a></li>
@@ -92,22 +98,31 @@
 <li class="toctree-l2"><a class="reference internal" href="dependent.html">Dependent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="spark.html">Spark</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flink.html">Flink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">Map Reduce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">MapReduce</a></li>
 <li class="toctree-l2"><a class="reference internal" href="procedure.html">Procedure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datax.html">Datax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datax.html">DataX</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sagemaker.html">SageMaker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mlflow.html">MLflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="openmldb.html">OpenMLDB</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pytorch.html">Pytorch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dvc.html">DVC</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -135,12 +150,13 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="module-pydolphinscheduler.tasks.http">
-<span id="http"></span><h1>HTTP<a class="headerlink" href="#module-pydolphinscheduler.tasks.http" title="Link to this heading"></a></h1>
-<p>Task shell.</p>
+  <section id="http">
+<h1>HTTP<a class="headerlink" href="#http" title="Link to this heading"></a></h1>
+<p>Sends HTTP/HTTPS requests and validates response status codes or body content.</p>
+<p id="module-pydolphinscheduler.tasks.http">Task shell.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.http.</span></span><span class="sig-name descname"><span class="pre">Http</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'GET'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_check_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'STATUS_CODE_DEFAULT'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connect_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">socket_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60000</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/http.html#Http"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.http.</span></span><span class="sig-name descname"><span class="pre">Http</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'GET'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_check_condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'STATUS_CODE_DEFAULT'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connect_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">socket_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60000</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/http.html#Http"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BatchTask</span></code></p>
 <p>Task HTTP object, declare behavior for HTTP task to dolphinscheduler.</p>
 <blockquote>
@@ -185,33 +201,13 @@ http_task = Http(name=”http_task”, url=”<a class="reference external" href
 </dd>
 </dl>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http._downstream_task_codes">
-<span class="sig-name descname"><span class="pre">_downstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http._downstream_task_codes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http._task_custom_attr">
-<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'condition',</span> <span class="pre">'connect_timeout',</span> <span class="pre">'http_check_condition',</span> <span class="pre">'http_method',</span> <span class="pre">'http_params',</span> <span class="pre">'socket_timeout',</span> <span class="pre">'url'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http._task_custom_attr" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http._task_relation">
-<span class="sig-name descname"><span class="pre">_task_relation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">TaskRelation</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http._task_relation" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http._timeout">
-<span class="sig-name descname"><span class="pre">_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">timedelta</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http._timeout" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http._upstream_task_codes">
-<span class="sig-name descname"><span class="pre">_upstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http._upstream_task_codes" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'condition',</span> <span class="pre">'connect_timeout',</span> <span class="pre">'http_check_condition',</span> <span class="pre">'http_method',</span> <span class="pre">'http_params',</span> <span class="pre">'socket_timeout',</span> <span class="pre">'url'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http._task_custom_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.Http.http_params">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">http_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http.http_params" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">http_params</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.Http.http_params" title="Link to this definition"></a></dt>
 <dd><p>Keep typed HTTP entries separate from the dictionary shorthand.</p>
 </dd></dl>
 
@@ -219,7 +215,7 @@ http_task = Http(name=”http_task”, url=”<a class="reference external" href
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpCheckCondition">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.http.</span></span><span class="sig-name descname"><span class="pre">HttpCheckCondition</span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/http.html#HttpCheckCondition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.http.</span></span><span class="sig-name descname"><span class="pre">HttpCheckCondition</span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/http.html#HttpCheckCondition"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Constant of HTTP check condition.</p>
 <p>For now it contain four value:
@@ -229,69 +225,71 @@ http_task = Http(name=”http_task”, url=”<a class="reference external" href
 - BODY_NOT_CONTAINS: when http response body do not contain text user define, mark as success.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpCheckCondition.BODY_CONTAINS">
-<span class="sig-name descname"><span class="pre">BODY_CONTAINS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BODY_CONTAINS'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.BODY_CONTAINS" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">BODY_CONTAINS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BODY_CONTAINS'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.BODY_CONTAINS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpCheckCondition.BODY_NOT_CONTAINS">
-<span class="sig-name descname"><span class="pre">BODY_NOT_CONTAINS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BODY_NOT_CONTAINS'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.BODY_NOT_CONTAINS" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">BODY_NOT_CONTAINS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'BODY_NOT_CONTAINS'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.BODY_NOT_CONTAINS" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpCheckCondition.STATUS_CODE_CUSTOM">
-<span class="sig-name descname"><span class="pre">STATUS_CODE_CUSTOM</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'STATUS_CODE_CUSTOM'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.STATUS_CODE_CUSTOM" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">STATUS_CODE_CUSTOM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'STATUS_CODE_CUSTOM'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.STATUS_CODE_CUSTOM" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpCheckCondition.STATUS_CODE_DEFAULT">
-<span class="sig-name descname"><span class="pre">STATUS_CODE_DEFAULT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'STATUS_CODE_DEFAULT'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.STATUS_CODE_DEFAULT" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">STATUS_CODE_DEFAULT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'STATUS_CODE_DEFAULT'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpCheckCondition.STATUS_CODE_DEFAULT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpMethod">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.http.</span></span><span class="sig-name descname"><span class="pre">HttpMethod</span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/http.html#HttpMethod"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.http.</span></span><span class="sig-name descname"><span class="pre">HttpMethod</span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/http.html#HttpMethod"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Constant of HTTP method.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpMethod.DELETE">
-<span class="sig-name descname"><span class="pre">DELETE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DELETE'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.DELETE" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">DELETE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'DELETE'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.DELETE" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpMethod.GET">
-<span class="sig-name descname"><span class="pre">GET</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'GET'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.GET" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">GET</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'GET'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.GET" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpMethod.HEAD">
-<span class="sig-name descname"><span class="pre">HEAD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'HEAD'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.HEAD" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">HEAD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'HEAD'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.HEAD" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpMethod.POST">
-<span class="sig-name descname"><span class="pre">POST</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'POST'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.POST" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">POST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'POST'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.POST" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.http.HttpMethod.PUT">
-<span class="sig-name descname"><span class="pre">PUT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PUT'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.PUT" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">PUT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PUT'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.http.HttpMethod.PUT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <section id="http-parameters">
-<h2>HTTP parameters<a class="headerlink" href="#http-parameters" title="Link to this heading"></a></h2>
-<p>In Python and YAML, <code class="docutils literal notranslate"><span class="pre">http_params</span></code> accepts a dictionary or an ordered list of
-entries. Use the list form to repeat a name or specify where each value goes.
-Each entry has a <code class="docutils literal notranslate"><span class="pre">prop</span></code> (name), a <code class="docutils literal notranslate"><span class="pre">value</span></code> and an <code class="docutils literal notranslate"><span class="pre">httpParametersType</span></code>:
-<code class="docutils literal notranslate"><span class="pre">PARAMETER</span></code> for a request parameter, <code class="docutils literal notranslate"><span class="pre">BODY</span></code> for a JSON body field, or
-<code class="docutils literal notranslate"><span class="pre">HEADERS</span></code> for a request header. The previous example’s spelling <code class="docutils literal notranslate"><span class="pre">header</span></code>
-is also accepted and serialized as <code class="docutils literal notranslate"><span class="pre">HEADERS</span></code>.</p>
+<h2>HTTP Parameters<a class="headerlink" href="#http-parameters" title="Link to this heading"></a></h2>
+<p>In both Python and YAML, <code class="docutils literal notranslate"><span class="pre">http_params</span></code> accepts either a dictionary or an ordered list of
+entries. Use the list form when you need repeated parameter names or explicit placement. Each
+entry specifies <code class="docutils literal notranslate"><span class="pre">prop</span></code> (name), <code class="docutils literal notranslate"><span class="pre">value</span></code>, and <code class="docutils literal notranslate"><span class="pre">httpParametersType</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PARAMETER</span></code> — Query/request parameter</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BODY</span></code> — JSON body field</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HEADERS</span></code> — Request header (<code class="docutils literal notranslate"><span class="pre">header</span></code> is also accepted and normalized to <code class="docutils literal notranslate"><span class="pre">HEADERS</span></code>)</p></li>
+</ul>
 </section>
-<section id="yaml-file-example">
-<h2>YAML file example<a class="headerlink" href="#yaml-file-example" title="Link to this heading"></a></h2>
+<section id="yaml-configuration">
+<h2>YAML Configuration<a class="headerlink" href="#yaml-configuration" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define the workflow</span>
 <span class="nt">workflow</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Http"</span>
@@ -328,7 +326,7 @@ is also accepted and serialized as <code class="docutils literal notranslate"><s
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

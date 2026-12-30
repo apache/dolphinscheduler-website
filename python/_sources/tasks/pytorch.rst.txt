@@ -15,11 +15,10 @@
    specific language governing permissions and limitations
    under the License.
 
-Pytorch
+PyTorch
 =======
 
-
-A Pytorch task type's example and dive into information of **PyDolphinScheduler**.
+Runs PyTorch training and inference jobs on DolphinScheduler workers.
 
 Example
 -------
@@ -28,25 +27,22 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-
 Resource Limit Example
 ----------------------
 
-We can add resource limit like CPU quota and max memory by passing parameters when declaring tasks.
+Specify CPU and memory quotas using ``cpu_quota`` and ``memory_max``:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_pytorch_example.py
    :start-after: [start resource_limit]
    :end-before: [end resource_limit]
 
-
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.pytorch
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Pytorch.yaml
    :start-after: # under the License.

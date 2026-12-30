@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Procedure &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>Procedure &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,9 +15,9 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Kubernetes" href="kubernetes.html" />
-    <link rel="prev" title="Map Reduce" href="map_reduce.html" /> 
+    <link rel="prev" title="MapReduce" href="map_reduce.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,12 +47,22 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Tasks</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="shell.html">Shell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sql.html">SQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hive_cli.html">Hive CLI</a></li>
@@ -64,35 +74,40 @@
 <li class="toctree-l2"><a class="reference internal" href="dependent.html">Dependent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="spark.html">Spark</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flink.html">Flink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">Map Reduce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">MapReduce</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Procedure</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure"><code class="docutils literal notranslate"><span class="pre">Procedure</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure._downstream_task_codes"><code class="docutils literal notranslate"><span class="pre">Procedure._downstream_task_codes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure._task_custom_attr"><code class="docutils literal notranslate"><span class="pre">Procedure._task_custom_attr</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure._task_relation"><code class="docutils literal notranslate"><span class="pre">Procedure._task_relation</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure._timeout"><code class="docutils literal notranslate"><span class="pre">Procedure._timeout</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure._upstream_task_codes"><code class="docutils literal notranslate"><span class="pre">Procedure._upstream_task_codes</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure.datasource"><code class="docutils literal notranslate"><span class="pre">Procedure.datasource</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.procedure.Procedure.task_params"><code class="docutils literal notranslate"><span class="pre">Procedure.task_params</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#yaml-file-example">YAML file example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yaml-configuration">YAML Configuration</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datax.html">Datax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datax.html">DataX</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sagemaker.html">SageMaker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mlflow.html">MLflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="openmldb.html">OpenMLDB</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pytorch.html">Pytorch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dvc.html">DVC</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -120,12 +135,13 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="module-pydolphinscheduler.tasks.procedure">
-<span id="procedure"></span><h1>Procedure<a class="headerlink" href="#module-pydolphinscheduler.tasks.procedure" title="Link to this heading"></a></h1>
-<p>Task procedure.</p>
+  <section id="procedure">
+<h1>Procedure<a class="headerlink" href="#procedure" title="Link to this heading"></a></h1>
+<p>Invokes stored procedures on a configured DolphinScheduler database datasource.</p>
+<p id="module-pydolphinscheduler.tasks.procedure">Task procedure.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.procedure.</span></span><span class="sig-name descname"><span class="pre">Procedure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasource_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasource_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/procedure.html#Procedure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.procedure.</span></span><span class="sig-name descname"><span class="pre">Procedure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasource_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datasource_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/procedure.html#Procedure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BatchTask</span></code></p>
 <p>Task Procedure object, declare behavior for Procedure task to dolphinscheduler.</p>
 <p>It should run database procedure job in multiply sql lik engine, such as:
@@ -140,39 +156,19 @@
 You provider datasource_name contain connection information, it decisions which
 database type and database instance would run this sql.</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure._downstream_task_codes">
-<span class="sig-name descname"><span class="pre">_downstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure._downstream_task_codes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure._task_custom_attr">
-<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'method'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure._task_custom_attr" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure._task_relation">
-<span class="sig-name descname"><span class="pre">_task_relation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">TaskRelation</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure._task_relation" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure._timeout">
-<span class="sig-name descname"><span class="pre">_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">timedelta</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure._timeout" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure._upstream_task_codes">
-<span class="sig-name descname"><span class="pre">_upstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure._upstream_task_codes" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'method'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure._task_custom_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure.datasource">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">datasource</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure.datasource" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">datasource</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure.datasource" title="Link to this definition"></a></dt>
 <dd><p>Get datasource for procedure task.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.procedure.Procedure.task_params">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">task_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure.task_params" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">task_params</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.procedure.Procedure.task_params" title="Link to this definition"></a></dt>
 <dd><p>Override Task.task_params for produce task.</p>
 <p>produce task have some specials attribute for task_params, and is odd if we
 directly set as python property, so we Override Task.task_params here.</p>
@@ -180,8 +176,8 @@ directly set as python property, so we Override Task.task_params here.</p>
 
 </dd></dl>
 
-<section id="yaml-file-example">
-<h2>YAML file example<a class="headerlink" href="#yaml-file-example" title="Link to this heading"></a></h2>
+<section id="yaml-configuration">
+<h2>YAML Configuration<a class="headerlink" href="#yaml-configuration" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define the workflow</span>
 <span class="nt">workflow</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Procedure"</span>
@@ -201,14 +197,14 @@ directly set as python property, so we Override Task.task_params here.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="map_reduce.html" class="btn btn-neutral float-left" title="Map Reduce" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="map_reduce.html" class="btn btn-neutral float-left" title="MapReduce" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="kubernetes.html" class="btn btn-neutral float-right" title="Kubernetes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

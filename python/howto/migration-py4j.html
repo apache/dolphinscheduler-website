@@ -1,0 +1,225 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migrating from Py4J (4.0.x) to REST API (4.1+) &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/tabs.js?v=3ee01567"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Configuration" href="../config.html" />
+    <link rel="prev" title="Upload and Use Multiple Resources" href="multi-resources.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            apache-dolphinscheduler
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tasks/index.html">Tasks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How-To Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="remote-submit.html">Submit Workflows to a Remote Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-resources.html">Upload and Use Multiple Resources</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Migrating from Py4J (4.0.x) to REST API (4.1+)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-changed">What Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-mapping">Configuration Mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#migration-checklist">Migration Checklist</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">apache-dolphinscheduler</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">How-To Guides</a></li>
+      <li class="breadcrumb-item active">Migrating from Py4J (4.0.x) to REST API (4.1+)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/howto/migration-py4j.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="migrating-from-py4j-4-0-x-to-rest-api-4-1">
+<h1>Migrating from Py4J (4.0.x) to REST API (4.1+)<a class="headerlink" href="#migrating-from-py4j-4-0-x-to-rest-api-4-1" title="Link to this heading"></a></h1>
+<p>Starting in <strong>4.1+</strong>, PyDolphinScheduler replaced the legacy Py4J <code class="docutils literal notranslate"><span class="pre">PythonGateway</span></code> bridge with a
+pure-Python REST API client (<a class="reference internal" href="../api.html#pydolphinscheduler.client.DolphinClient" title="pydolphinscheduler.client.DolphinClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.client.DolphinClient</span></code></a> over <code class="docutils literal notranslate"><span class="pre">httpx</span></code>).</p>
+<section id="what-changed">
+<h2>What Changed<a class="headerlink" href="#what-changed" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>No Py4J or JVM Gateway</strong>: The <code class="docutils literal notranslate"><span class="pre">py4j</span></code> dependency, <code class="docutils literal notranslate"><span class="pre">pydolphinscheduler.java_gateway</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">pydolphinscheduler.models.meta.ModelMeta</span></code> have been removed.</p></li>
+<li><p><strong>New ``api.*`` Configuration</strong>: The <code class="docutils literal notranslate"><span class="pre">java_gateway.*</span></code> config section and
+<code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_*</span></code> environment variables have been replaced by <code class="docutils literal notranslate"><span class="pre">api.*</span></code> and <code class="docutils literal notranslate"><span class="pre">PYDS_API_*</span></code>.</p></li>
+<li><p><strong>Explicit Users &amp; Tenants</strong>: <code class="docutils literal notranslate"><span class="pre">Workflow.submit()</span></code> no longer implicitly creates <code class="docutils literal notranslate"><span class="pre">User</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Tenant</span></code> records on the server. Obsolete <code class="docutils literal notranslate"><span class="pre">default.user.*</span></code>, <code class="docutils literal notranslate"><span class="pre">workflow.user</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">workflow.queue</span></code> configuration keys were removed.</p></li>
+<li><p><strong>Automatic v3/v4 Dialect</strong>: <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> automatically supports both DolphinScheduler 3.2/3.3
+(<code class="docutils literal notranslate"><span class="pre">v3</span></code>) and 3.4+/dev (<code class="docutils literal notranslate"><span class="pre">v4</span></code>) REST endpoints.</p></li>
+</ul>
+</section>
+<section id="configuration-mapping">
+<h2>Configuration Mapping<a class="headerlink" href="#configuration-mapping" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Legacy Setting (4.0.x)</p></th>
+<th class="head"><p>New Setting (4.1+)</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">java_gateway.address</span></code> /
+<code class="docutils literal notranslate"><span class="pre">java_gateway.port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api.url</span></code> / <code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code></p></td>
+<td><p>Full base URL, e.g.
+<code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:12345/dolphinscheduler</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_ADDRESS</span></code> /
+<code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_PORT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code></p></td>
+<td><p>Combine host, port, and context path</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auth_token</span></code> / <code class="docutils literal notranslate"><span class="pre">PYDS_AUTH_TOKEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api.token</span></code> / <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code></p></td>
+<td><p>Recommended for production</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">default.user.name</span></code> /
+<code class="docutils literal notranslate"><span class="pre">default.user.password</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api.username</span></code> / <code class="docutils literal notranslate"><span class="pre">api.password</span></code></p></td>
+<td><p>Used only for <code class="docutils literal notranslate"><span class="pre">/login</span></code> when no token is
+configured</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default.user.tenant</span></code></p></td>
+<td><p><em>(Removed)</em></p></td>
+<td><p>Configure tenant on the user/project in
+DolphinScheduler Web UI</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="migration-checklist">
+<h2>Migration Checklist<a class="headerlink" href="#migration-checklist" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p><strong>Upgrade the package</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>apache-dolphinscheduler
+</pre></div>
+</div>
+</li>
+<li><p><strong>Generate an Access Token</strong>: In the DolphinScheduler Web UI, open <strong>Security -&gt; Token manage</strong>
+and create a token for your user.</p></li>
+<li><p><strong>Update configuration</strong>: Replace any <code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_*</span></code> environment variables with
+<code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code> (or regenerate <code class="docutils literal notranslate"><span class="pre">~/pydolphinscheduler/config.yaml</span></code> with
+<code class="docutils literal notranslate"><span class="pre">pydolphinscheduler</span> <span class="pre">config</span> <span class="pre">--init</span></code>).</p></li>
+<li><p><strong>Clean up workflow code</strong>: Remove any <code class="docutils literal notranslate"><span class="pre">tenant</span></code> argument on <code class="docutils literal notranslate"><span class="pre">Workflow(...)</span></code> (deprecated in
+4.0) and verify that your target project and tenant exist in DolphinScheduler.</p></li>
+<li><p><strong>Test submission</strong>: Run a workflow script with <code class="docutils literal notranslate"><span class="pre">workflow.submit()</span></code> and confirm it appears in
+the DolphinScheduler Web UI.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="multi-resources.html" class="btn btn-neutral float-left" title="Upload and Use Multiple Resources" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../config.html" class="btn btn-neutral float-right" title="Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

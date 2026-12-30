@@ -18,203 +18,143 @@
 Configuration
 =============
 
-pydolphinscheduler has a built-in module setting necessary configuration to start and run your workflow code.
-You could directly use them if you only want to run a quick start or for a simple job like POC. But if you
-want to deep use pydolphinscheduler and even use it in production. You should probably need to modify and
-change the built-in configuration.
+**PyDolphinScheduler** ships with sensible built-in defaults so you can run local examples out of
+the box. For remote servers or production deployments, you can override settings using either
+**environment variables** or a **YAML configuration file**.
 
-We have two ways to modify the configuration:
+Configuration Priority
+----------------------
 
-- `Using Environment Variables`_: The more lightweight way to modify the configuration. it is useful in
-  containerization scenarios, like docker and k8s, or when you like to temporarily override configs in the
-  configuration file.
-- `Using Configuration File`_: The more general way to modify the configuration. It is useful when you want
-  to persist and manage configuration files in one single file.
+Settings are resolved in the following order (highest precedence first):
+
+``Environment Variables > Configuration File (~/pydolphinscheduler/config.yaml) > Built-in Defaults``
+
+This allows you to keep global defaults in ``config.yaml`` while temporarily overriding values in
+Docker containers, Kubernetes pods, or CI pipelines via environment variables.
 
 Using Environment Variables
 ---------------------------
 
-You could change the configuration by adding or modifying the operating system's environment variables. No
-matter what way you used, as long as you can successfully modify the environment variables. We use two common
-ways, `Bash <by bash>`_ and `Python OS Module <by python os module>`_, as examples:
+You can set environment variables in your shell or directly in Python before importing/running
+workflows.
 
-By Bash
-^^^^^^^
+.. tab:: Bash
 
-Setting environment variables via `Bash` is the most straightforward and easiest way. We give some examples about
-how to change them by Bash.
+   .. code-block:: bash
 
-.. code-block:: bash
+      # Set DolphinScheduler REST API URL and Access Token
+      export PYDS_API_URL="http://192.168.1.1:12345/dolphinscheduler"
+      export PYDS_API_TOKEN="<YOUR-ACCESS-TOKEN>"
 
-   # Modify Java Gateway Address
-   export PYDS_JAVA_GATEWAY_ADDRESS="192.168.1.1"
+      # Set default workflow project
+      export PYDS_WORKFLOW_PROJECT="custom-project"
 
-   # Modify Workflow Default User
-   export PYDS_WORKFLOW_USER="custom-user"
+.. tab:: Python
 
-After executing the commands above, both ``PYDS_JAVA_GATEWAY_ADDRESS`` and ``PYDS_WORKFLOW_USER`` will be changed.
-The next time you execute and submit your workflow, it will submit to host `192.168.1.1`, and with workflow's user
-named `custom-user`.
+   .. code-block:: python
 
-By Python OS Module
-^^^^^^^^^^^^^^^^^^^
+      import os
 
-pydolphinscheduler is a Python API for Apache DolphinScheduler, and you could modify or add system environment
-variables via Python ``os`` module. In this example, we change variables as the same value as we change in
-`Bash <by bash>`_. It will take effect the next time you run your workflow, and call workflow ``run`` or ``submit``
-method next to ``os.environ`` statement.
+      os.environ["PYDS_API_URL"] = "http://192.168.1.1:12345/dolphinscheduler"
+      os.environ["PYDS_API_TOKEN"] = "<YOUR-ACCESS-TOKEN>"
+      os.environ["PYDS_WORKFLOW_PROJECT"] = "custom-project"
 
-.. code-block:: python
-
-   import os
-   # Modify Java Gateway Address
-   os.environ["PYDS_JAVA_GATEWAY_ADDRESS"] = "192.168.1.1"
-
-   # Modify Workflow Default User
-   os.environ["PYDS_WORKFLOW_USER"] = "custom-user"
-
-All Configurations in Environment Variables
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-All environment variables as below, and you could modify their value via `Bash <by bash>`_ or `Python OS Module <by python os module>`_
+Supported Environment Variables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 +------------------+------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-| Variable Section | Variable Name                      | description                                                                                                         |
+| Section          | Variable Name                      | Description                                                                                                         |
 +==================+====================================+=====================================================================================================================+
-|                  | ``PYDS_JAVA_GATEWAY_AUTH_TOKEN``   | Default Java gateway auth token, should changed to custom value when deploy in public network or in production.     |
+|                  | ``PYDS_API_URL``                   | Base URL of the DolphinScheduler REST API server (default ``http://127.0.0.1:12345/dolphinscheduler``).             |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_JAVA_GATEWAY_ADDRESS``      | Default Java gateway address, will use its value when it is set.                                                    |
+|                  | ``PYDS_API_TOKEN``                 | Access token generated in the DolphinScheduler Web UI (recommended for production).                                 |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|   Java Gateway   | ``PYDS_JAVA_GATEWAY_PORT``         | Default Java gateway port, will use its value when it is set.                                                       |
+|                  | ``PYDS_API_USERNAME``              | Username for ``/login`` session authentication when ``PYDS_API_TOKEN`` is not set.                                  |
++   REST API       +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
+|                  | ``PYDS_API_PASSWORD``              | Password for ``/login`` session authentication when ``PYDS_API_TOKEN`` is not set.                                  |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_JAVA_GATEWAY_AUTO_CONVERT`` | Default boolean Java gateway auto convert, will use its value when it is set.                                       |
+|                  | ``PYDS_API_TIMEOUT``               | HTTP request timeout in seconds (default ``30``).                                                                   |
++                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
+|                  | ``PYDS_API_VERIFY_SSL``            | Whether to verify TLS/SSL certificates (default ``true``).                                                          |
++                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
+|                  | ``PYDS_API_DIALECT``               | API dialect: ``auto`` (default), ``v4`` (3.4+/dev), or ``v3`` (3.2/3.3).                                            |
 +------------------+------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_USER_NAME``                 | Default user name, will use when user's ``name`` when does not specify.                                             |
+|                  | ``PYDS_WORKFLOW_PROJECT``          | Default project name used when ``Workflow(project=...)`` is not specified.                                          |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_USER_PASSWORD``             | Default user password, will use when user's ``password`` when does not specify.                                     |
+| Default Workflow | ``PYDS_WORKFLOW_WORKER_GROUP``     | Default worker group used when ``Workflow(worker_group=...)`` is not specified.                                     |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|   Default User   | ``PYDS_USER_EMAIL``                | Default user email, will use when user's ``email`` when does not specify.                                           |
+|                  | ``PYDS_WORKFLOW_RELEASE_STATE``    | Default release state (``online`` or ``offline``) when ``Workflow(release_state=...)`` is not specified.            |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_USER_PHONE``                | Default user phone, will use when user's ``phone`` when does not specify.                                           |
+|                  | ``PYDS_WORKFLOW_TIME_ZONE``        | Default time zone used when ``Workflow(timezone=...)`` is not specified (default ``Asia/Shanghai``).                |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_USER_STATE``                | Default user state, will use when user's ``state`` when does not specify.                                           |
-+------------------+------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_PROJECT``          | Default workflow project name, will use its value when workflow does not specify the attribute ``project``.         |
+|                  | ``PYDS_WORKFLOW_WARNING_TYPE``     | Default alert trigger (``NONE``, ``SUCCESS``, ``FAILURE``, ``ALL``) when ``warning_type`` is not specified.         |
 +                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-| Default Workflow | ``PYDS_WORKFLOW_USER``             | Default workflow user, will use its value when workflow does not specify the attribute ``user``.                    |
-+                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_QUEUE``            | Default workflow queue, will use its value when workflow does not specify the attribute ``queue``.                  |
-+                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_WORKER_GROUP``     | Default workflow worker group, will use its value when workflow does not specify the attribute ``worker_group``.    |
-+                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_RELEASE_STATE``    | Default workflow release state, will use its value when workflow does not specify the attribute ``release_state``.  |
-+                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_TIME_ZONE``        | Default workflow worker group, will use its value when workflow does not specify the attribute ``timezone``.        |
-+                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_WARNING_TYPE``     | Default workflow warning type, will use its value when workflow does not specify the attribute ``warning_type``.    |
-+                  +------------------------------------+---------------------------------------------------------------------------------------------------------------------+
-|                  | ``PYDS_WORKFLOW_EXECUTION_TYPE``   | Default workflow execution type, will use its value when workflow does not specify the attribute ``execution_type``.|
+|                  | ``PYDS_WORKFLOW_EXECUTION_TYPE``   | Default execution type (``parallel``, ``SERIAL_WAIT``, ``SERIAL_DISCARD``, ``SERIAL_PRIORITY``).                    |
 +------------------+------------------------------------+---------------------------------------------------------------------------------------------------------------------+
 
 .. note::
 
-   The scope of setting configuration via environment variable is in the workflow, and it will not change the
-   value of the configuration file. The :doc:`CLI <cli>` command ``config --get`` and ``config --set`` operate
-   the value of the configuration file, so the command ``config --get`` may return a different value from what
-   you set in the environment variable, and command ``config --get`` will never change your environment variable.
+   Environment variables apply only at runtime and do not modify ``config.yaml``. Consequently,
+   ``pydolphinscheduler config --get`` reads from ``config.yaml`` and will not reflect runtime
+   environment variable overrides.
 
-Using Configuration File
-------------------------
+Using a Configuration File
+--------------------------
 
-If you want to persist and manage configuration in a file instead of environment variables, or maybe you want
-want to save your configuration file to a version control system, like Git or SVN, and the way to change
-configuration by file is the best choice.
+If you prefer persisting settings in a file (or storing them in version control), export the
+built-in configuration template and edit it locally.
 
-Export Configuration File
-^^^^^^^^^^^^^^^^^^^^^^^^^
-
-pydolphinscheduler allows you to change the built-in configurations via CLI or editor you like. pydolphinscheduler
-integrated built-in configurations in its package, but you could also export it locally by CLI
+Initialize the Configuration File
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
    pydolphinscheduler config --init
 
-And it will create a new YAML file in the path `~/pydolphinscheduler/config.yaml` by default. If you want to export
-it to another path, you should set `PYDS_HOME` before you run command :code:`pydolphinscheduler config --init`.
+By default, this creates ``~/pydolphinscheduler/config.yaml``. To store the file in a custom
+directory, set ``PYDS_HOME`` before running ``--init``:
 
 .. code-block:: bash
 
-    export PYDS_HOME=<CUSTOM_PATH>
-    pydolphinscheduler config --init
+   export PYDS_HOME=/path/to/custom/dir
+   pydolphinscheduler config --init
 
-After that, your configuration file will export into `<CUSTOM_PATH>/config.yaml` instead of the default path.
+This writes the configuration to ``/path/to/custom/dir/config.yaml``.
 
-Change Configuration
-^^^^^^^^^^^^^^^^^^^^
+Read and Update Settings
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-In section `export configuration file`_ you export the configuration file locally, and as a local file, you could
-edit it with any editor you like. After you save your change in your editor, the latest configuration will work
-when you run your workflow code.
-
-You could also query or change the configuration via CLI :code:`config --get <config>` or :code:`config --get <config> <val>`.
-Both `--get` and `--set` could be called one or more times in single command, and you could only set the leaf
-node of the configuration but could get the parent configuration, there are simple examples below:
+You can edit ``config.yaml`` directly in any text editor or manage leaf keys via the :doc:`cli`
+using ``--get`` and ``--set``:
 
 .. code-block:: bash
 
-   # Get single configuration in the leaf node,
-   # The output look like below:
-   # java_gateway.address = 127.0.0.1
-   pydolphinscheduler config --get java_gateway.address
+   # Read a single leaf key
+   pydolphinscheduler config --get api.url
+   # api.url = http://127.0.0.1:12345/dolphinscheduler
 
-   # Get multiple configuration in the leaf node,
-   # The output look like below:
-   # java_gateway.address = 127.0.0.1
-   # java_gateway.port = 25333
-   pydolphinscheduler config --get java_gateway.address --get java_gateway.port
+   # Read multiple keys
+   pydolphinscheduler config --get api.url --get api.timeout
 
+   # Read an entire section
+   pydolphinscheduler config --get api
 
-   # Get parent configuration which contain multiple leaf nodes,
-   # The output look like below:
-   # java_gateway = ordereddict([('address', '127.0.0.1'), ('port', 25333), ('auto_convert', True)])
-   pydolphinscheduler config --get java_gateway
+   # Update a single leaf key
+   pydolphinscheduler config --set api.url http://192.168.1.1:12345/dolphinscheduler
 
-   # Set single configuration,
-   # The output look like below:
-   # Set configuration done.
-   pydolphinscheduler config --set java_gateway.address 192.168.1.1
+   # Update multiple leaf keys in one command
+   pydolphinscheduler config --set api.url http://192.168.1.1:12345/dolphinscheduler --set api.timeout 60
 
-   # Set multiple configuration
-   # The output look like below:
-   # Set configuration done.
-   pydolphinscheduler config --set java_gateway.address 192.168.1.1 --set java_gateway.port 25334
+.. note::
 
-   # Set configuration not in leaf node will fail
-   # The output look like below:
-   # Raise error.
-   pydolphinscheduler config --set java_gateway 192.168.1.1,25334,True
+   ``config --set`` only accepts leaf keys (e.g., ``api.url``). Passing a parent section such as
+   ``api`` will raise an error.
 
-For more information about our CLI, you could see document :doc:`cli`.
+Default Configuration Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All Configurations in File
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Here are all our configurations for pydolphinscheduler.
+Below is the complete built-in ``default_config.yaml``:
 
 .. literalinclude:: ../../src/pydolphinscheduler/default_config.yaml
    :language: yaml
    :lines: 18-
-
-Priority
---------
-
-We have two ways to modify the configuration and there is a built-in config in pydolphinscheduler too. It is
-very important to understand the priority of the configuration when you use them. The overview of configuration
-priority is.
-
-``Environment Variables > Configurations File > Built-in Configurations``
-
-This means that your setting in environment variables or configurations file will overwrite the built-in one.
-And you could temporarily modify configurations by setting environment variables without modifying the global
-config in the configuration file.

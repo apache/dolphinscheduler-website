@@ -18,11 +18,12 @@
 Upload and Use Multiple Resources
 =================================
 
-Resource center help us manager resources in a centralized way, easy to change and distribute them to all the workers.
-for more detail you can see :ref:`resources files <concept:resource files>`.
+The DolphinScheduler Resource Center lets you manage scripts and dependencies centrally and
+distribute them automatically to workers at runtime. For single-file basics, see
+:ref:`concept:resource files`.
 
-In this section we will show you how to upload and use multiple resources which is more common in production environment
-and in the real word.
+This guide shows how to upload multiple Python files to the Resource Center and use them together
+in a single task—a common pattern in production pipelines.
 
 Overview
 --------
@@ -32,44 +33,40 @@ Overview
    :start-after: [start workflow]
    :end-before: [end workflow]
 
-In this example, we will upload two python files to resource center and use them in one single task, the python
-files are named ``dependence.py`` and ``main.py``. And ``main.py`` use ``dependence.py`` as a dependency which
-will use a variable ``now`` declared in ``dependence.py``. So in task shell could call :code:`python main.py`
-to get all things done.
+In this example, we upload two Python files—``dependence.py`` and ``main.py``—to the Resource Center.
+``main.py`` imports ``now`` from ``dependence.py`` and prints it when the task executes
+``python main.py``.
 
 Upload Resources
 ----------------
 
-The module ``Resource`` need to be import firstly.
+First, import ``Resource``:
 
 .. code-block:: python
 
-    from pydolphinscheduler.core.resource import Resource
+   from pydolphinscheduler.core.resource import Resource
 
-Then we need to create two resources object and assign them to ``resource_list`` of the workflow. All content of
-resources should assign to ``content`` attribute of the resource object. Please know that we import variable
-:code:`now` from ``dependence.py`` in ``main.py``.
+Next, create ``Resource`` objects with their ``name`` and ``content``, and pass them to the
+workflow's ``resource_list`` parameter:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/multi_resources_example.py
    :dedent: 0
    :start-after: [start create_new_resources]
    :end-before: [end create_new_resources]
 
-Use Resources
--------------
+Use Resources in a Task
+-----------------------
 
-Same as :ref:`using single resource <concept:resource files>`, all we need is to assign them to ``resource_list``
-attribute of the task and then call the main file to run our task. In this example, we call :code:`python main.py`
-which will use ``dependence.py`` as a dependency.
+Attach the same file names to the task's ``resource_list`` parameter so DolphinScheduler downloads
+both files into the task's runtime working directory before executing ``python main.py``:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/multi_resources_example.py
    :dedent: 0
    :start-after: [start use_exists_resources]
    :end-before: [end use_exists_resources]
 
-After run the workflow, will execute main.py and print the current datetime. You can see the result like this:
+When the workflow runs, ``main.py`` imports ``dependence.py`` and outputs the current timestamp:
 
 .. code-block:: text
 
-    2022-11-29 16:16:51.952742
-
+   2022-11-29 16:16:51.952742

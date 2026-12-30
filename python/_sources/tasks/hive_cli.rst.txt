@@ -18,7 +18,7 @@
 Hive CLI
 ========
 
-A example for Hive CLI task, including how to use it and the detail of its parameters.
+Executes Apache Hive queries or scripts through the Hive CLI on a DolphinScheduler worker.
 
 Example
 -------
@@ -27,13 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.hive_cli
 
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/HiveCli.yaml
    :start-after: # under the License.

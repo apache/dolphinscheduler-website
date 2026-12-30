@@ -18,7 +18,7 @@
 Flink
 =====
 
-A flink task type's example and dive into information of **PyDolphinScheduler**.
+Submits Apache Flink streaming or batch jobs (JARs or Flink SQL) to a Flink cluster.
 
 Example
 -------
@@ -27,13 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.flink
 
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Flink.yaml
    :start-after: # under the License.

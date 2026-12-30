@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Command Line Interface &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>Command Line Interface &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
@@ -15,17 +15,17 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=c0b14783"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/tabs.js?v=3ee01567"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Configuration" href="config.html" />
-    <link rel="prev" title="Upload and Use Multiple Resources" href="howto/multi-resources.html" /> 
+    <link rel="next" title="API Reference" href="api.html" />
+    <link rel="prev" title="Configuration" href="config.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,15 +47,36 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="howto/index.html">HOWTOs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Command Line Interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#prepare">Prepare</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#usage">Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#common-commands">Common Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cli-reference">CLI Reference</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pydolphinscheduler">pydolphinscheduler</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler-config">config</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler-version">version</a></li>
@@ -66,9 +87,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -97,15 +116,28 @@
              
   <section id="command-line-interface">
 <h1>Command Line Interface<a class="headerlink" href="#command-line-interface" title="Link to this heading"></a></h1>
-<p><em>PyDolphinScheduler</em> have mechanism call CLI(command line interface) to help user control it in Shell.</p>
-<section id="prepare">
-<h2>Prepare<a class="headerlink" href="#prepare" title="Link to this heading"></a></h2>
-<p>You have to <a class="reference internal" href="start.html#installing-pydolphinscheduler"><span class="std std-ref">install PyDolphinScheduler</span></a> first before you using
-its CLI</p>
+<p><strong>PyDolphinScheduler</strong> provides the <code class="docutils literal notranslate"><span class="pre">pydolphinscheduler</span></code> CLI for inspecting your SDK version,
+managing configuration files, and deploying YAML workflows from the terminal.</p>
+<p>Make sure you have <a class="reference internal" href="start.html#installing-pydolphinscheduler"><span class="std std-ref">installed PyDolphinScheduler</span></a> before
+running these commands.</p>
+<section id="common-commands">
+<h2>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print the installed SDK version</span>
+pydolphinscheduler<span class="w"> </span>version
+
+<span class="c1"># Initialize ~/pydolphinscheduler/config.yaml</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--init
+
+<span class="c1"># Configure a remote server URL and Access Token</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>api.url<span class="w"> </span>http://192.168.1.1:12345/dolphinscheduler<span class="w"> </span>--set<span class="w"> </span>api.token<span class="w"> </span>&lt;YOUR-TOKEN&gt;
+
+<span class="c1"># Deploy a workflow defined in YAML</span>
+pydolphinscheduler<span class="w"> </span>yaml<span class="w"> </span>-f<span class="w"> </span>tutorial.yaml
+</pre></div>
+</div>
 </section>
-<section id="usage">
-<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
-<p>Here is basic usage about the command line of <em>PyDolphinScheduler</em></p>
+<section id="cli-reference">
+<h2>CLI Reference<a class="headerlink" href="#cli-reference" title="Link to this heading"></a></h2>
 <section id="pydolphinscheduler">
 <h3>pydolphinscheduler<a class="headerlink" href="#pydolphinscheduler" title="Link to this heading"></a></h3>
 <p>Apache DolphinScheduler Python API’s command line interface.</p>
@@ -183,14 +215,14 @@ its CLI</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="howto/multi-resources.html" class="btn btn-neutral float-left" title="Upload and Use Multiple Resources" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="config.html" class="btn btn-neutral float-right" title="Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="config.html" class="btn btn-neutral float-left" title="Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

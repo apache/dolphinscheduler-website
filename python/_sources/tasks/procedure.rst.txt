@@ -18,11 +18,12 @@
 Procedure
 =========
 
+Invokes stored procedures on a configured DolphinScheduler database datasource.
+
 .. automodule:: pydolphinscheduler.tasks.procedure
 
-
-YAML file example
------------------
+YAML Configuration
+------------------
 
 .. literalinclude:: ../../../examples/yaml_define/Procedure.yaml
    :start-after: # under the License.

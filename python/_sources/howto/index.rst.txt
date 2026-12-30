@@ -15,17 +15,14 @@
    specific language governing permissions and limitations
    under the License.
 
-HOWTOs
-======
+How-To Guides
+=============
 
-pydolphinscheduler HOWTOs are documents that cover a single, specific topic, and attempt to cover it fairly
-completely. This collection is an effort to foster documentation that is more detailed than the :doc:`../concept`
-and :doc:`../tutorial`.
-
-Currently, the HOWTOs are:
+Focused, task-oriented guides for common production setups and migration scenarios.
 
 .. toctree::
    :maxdepth: 2
-   
+
    remote-submit
    multi-resources
+   migration-py4j

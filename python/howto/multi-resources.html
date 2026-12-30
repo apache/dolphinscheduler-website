@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upload and Use Multiple Resources &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>Upload and Use Multiple Resources &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,17 +15,17 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Command Line Interface" href="../cli.html" />
-    <link rel="prev" title="Submit Your Code from Different machine" href="remote-submit.html" /> 
+    <link rel="next" title="Migrating from Py4J (4.0.x) to REST API (4.1+)" href="migration-py4j.html" />
+    <link rel="prev" title="Submit Workflows to a Remote Server" href="remote-submit.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,25 +47,45 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../tasks/index.html">Tasks</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">HOWTOs</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="remote-submit.html">Submit Your Code from Different machine</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How-To Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="remote-submit.html">Submit Workflows to a Remote Server</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Upload and Use Multiple Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#upload-resources">Upload Resources</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#use-resources">Use Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-resources-in-a-task">Use Resources in a Task</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="migration-py4j.html">Migrating from Py4J (4.0.x) to REST API (4.1+)</a></li>
 </ul>
 </li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -82,7 +102,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">HOWTOs</a></li>
+          <li class="breadcrumb-item"><a href="index.html">How-To Guides</a></li>
       <li class="breadcrumb-item active">Upload and Use Multiple Resources</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/howto/multi-resources.rst.txt" rel="nofollow"> View page source</a>
@@ -95,10 +115,11 @@
              
   <section id="upload-and-use-multiple-resources">
 <h1>Upload and Use Multiple Resources<a class="headerlink" href="#upload-and-use-multiple-resources" title="Link to this heading"></a></h1>
-<p>Resource center help us manager resources in a centralized way, easy to change and distribute them to all the workers.
-for more detail you can see <a class="reference internal" href="../concept.html#resource-files"><span class="std std-ref">resources files</span></a>.</p>
-<p>In this section we will show you how to upload and use multiple resources which is more common in production environment
-and in the real word.</p>
+<p>The DolphinScheduler Resource Center lets you manage scripts and dependencies centrally and
+distribute them automatically to workers at runtime. For single-file basics, see
+<a class="reference internal" href="../concept.html#resource-files"><span class="std std-ref">Resource Files</span></a>.</p>
+<p>This guide shows how to upload multiple Python files to the Resource Center and use them together
+in a single task—a common pattern in production pipelines.</p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Workflow</span>
@@ -134,20 +155,18 @@ and in the real word.</p>
     <span class="n">workflow</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>In this example, we will upload two python files to resource center and use them in one single task, the python
-files are named <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> and <code class="docutils literal notranslate"><span class="pre">main.py</span></code>. And <code class="docutils literal notranslate"><span class="pre">main.py</span></code> use <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> as a dependency which
-will use a variable <code class="docutils literal notranslate"><span class="pre">now</span></code> declared in <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code>. So in task shell could call <code class="code docutils literal notranslate"><span class="pre">python</span> <span class="pre">main.py</span></code>
-to get all things done.</p>
+<p>In this example, we upload two Python files—<code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> and <code class="docutils literal notranslate"><span class="pre">main.py</span></code>—to the Resource Center.
+<code class="docutils literal notranslate"><span class="pre">main.py</span></code> imports <code class="docutils literal notranslate"><span class="pre">now</span></code> from <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> and prints it when the task executes
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">main.py</span></code>.</p>
 </section>
 <section id="upload-resources">
 <h2>Upload Resources<a class="headerlink" href="#upload-resources" title="Link to this heading"></a></h2>
-<p>The module <code class="docutils literal notranslate"><span class="pre">Resource</span></code> need to be import firstly.</p>
+<p>First, import <code class="docutils literal notranslate"><span class="pre">Resource</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.resource</span><span class="w"> </span><span class="kn">import</span> <span class="n">Resource</span>
 </pre></div>
 </div>
-<p>Then we need to create two resources object and assign them to <code class="docutils literal notranslate"><span class="pre">resource_list</span></code> of the workflow. All content of
-resources should assign to <code class="docutils literal notranslate"><span class="pre">content</span></code> attribute of the resource object. Please know that we import variable
-<code class="code docutils literal notranslate"><span class="pre">now</span></code> from <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> in <code class="docutils literal notranslate"><span class="pre">main.py</span></code>.</p>
+<p>Next, create <code class="docutils literal notranslate"><span class="pre">Resource</span></code> objects with their <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">content</span></code>, and pass them to the
+workflow’s <code class="docutils literal notranslate"><span class="pre">resource_list</span></code> parameter:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">resource_list</span><span class="o">=</span><span class="p">[</span>
         <span class="n">Resource</span><span class="p">(</span>
             <span class="n">name</span><span class="o">=</span><span class="n">dependence</span><span class="p">,</span>
@@ -158,11 +177,10 @@ resources should assign to <code class="docutils literal notranslate"><span clas
 </pre></div>
 </div>
 </section>
-<section id="use-resources">
-<h2>Use Resources<a class="headerlink" href="#use-resources" title="Link to this heading"></a></h2>
-<p>Same as <a class="reference internal" href="../concept.html#resource-files"><span class="std std-ref">using single resource</span></a>, all we need is to assign them to <code class="docutils literal notranslate"><span class="pre">resource_list</span></code>
-attribute of the task and then call the main file to run our task. In this example, we call <code class="code docutils literal notranslate"><span class="pre">python</span> <span class="pre">main.py</span></code>
-which will use <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> as a dependency.</p>
+<section id="use-resources-in-a-task">
+<h2>Use Resources in a Task<a class="headerlink" href="#use-resources-in-a-task" title="Link to this heading"></a></h2>
+<p>Attach the same file names to the task’s <code class="docutils literal notranslate"><span class="pre">resource_list</span></code> parameter so DolphinScheduler downloads
+both files into the task’s runtime working directory before executing <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">main.py</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">task_use_resource</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"use-resource"</span><span class="p">,</span>
         <span class="n">command</span><span class="o">=</span><span class="sa">f</span><span class="s2">"python </span><span class="si">{</span><span class="n">main</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
@@ -173,7 +191,7 @@ which will use <code class="docutils literal notranslate"><span class="pre">depe
     <span class="p">)</span>
 </pre></div>
 </div>
-<p>After run the workflow, will execute main.py and print the current datetime. You can see the result like this:</p>
+<p>When the workflow runs, <code class="docutils literal notranslate"><span class="pre">main.py</span></code> imports <code class="docutils literal notranslate"><span class="pre">dependence.py</span></code> and outputs the current timestamp:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>2022-11-29 16:16:51.952742
 </pre></div>
 </div>
@@ -184,14 +202,14 @@ which will use <code class="docutils literal notranslate"><span class="pre">depe
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="remote-submit.html" class="btn btn-neutral float-left" title="Submit Your Code from Different machine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../cli.html" class="btn btn-neutral float-right" title="Command Line Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="remote-submit.html" class="btn btn-neutral float-left" title="Submit Workflows to a Remote Server" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="migration-py4j.html" class="btn btn-neutral float-right" title="Migrating from Py4J (4.0.x) to REST API (4.1+)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

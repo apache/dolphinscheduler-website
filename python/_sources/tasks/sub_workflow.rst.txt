@@ -18,59 +18,50 @@
 Sub Workflow
 ============
 
-Task trigger exists workflow run, should make sure workflow exists in current project when you create
-sub workflow task.
+Triggers another workflow in the same project as a child task. The target workflow must already
+exist in DolphinScheduler before you submit the parent workflow.
 
 Example
 -------
 
-we have a simple example about how to use sub workflow task, when we want to create a sub workflow task,
-we should makeh sure in already exists in current project. So the first thing we do is to create a workflow
-will be used as sub workflow task.
+First, create (or reference) the child workflow that will be invoked as a sub-workflow:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sub_workflow_example.py
    :start-after: [start sub_workflow_declare]
    :end-before: [end sub_workflow_declare]
 
-workflow with name ``sub_workflow_upstream`` would be create after we exists ``submit`` method.
-
-Then we create a main workflow, and the sub workflow task will connect to workflow we created before.
+After ``submit()`` completes, ``sub_workflow_upstream`` exists in the project. Next, define the
+``SubWorkflow`` task referencing that workflow name:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sub_workflow_example.py
    :start-after: [start sub_workflow_task_declare]
    :end-before: [end sub_workflow_task_declare]
 
-Finish we can submit or run sub workflow task by ``submit`` or ``run`` method. And you can also use workflow
-already exists in current project instead of create a new one.
+Finally, submit or run the parent workflow. You can also reference any pre-existing workflow in the
+same project by name without recreating it.
 
 .. note::
 
-    We could only run the workflow contains sub workflow task, and the sub workflow task will trigger the
-    sub workflow run.
-
+   Running the parent workflow automatically triggers execution of the referenced sub-workflow.
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sub_workflow_example.py
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.sub_workflow
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/SubWorkflow.yaml
    :start-after: # under the License.
    :language: yaml
 
-
-
-example_sub_workflow.yaml:
+``example_sub_workflow.yaml``:
 
 .. literalinclude:: ../../../examples/yaml_define/example_sub_workflow.yaml
    :start-after: # under the License.
    :language: yaml
-

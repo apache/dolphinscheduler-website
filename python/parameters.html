@@ -1,0 +1,379 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parameters &amp; Variables &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/tabs.js?v=3ee01567"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="YAML Workflows" href="yaml_workflow.html" />
+    <link rel="prev" title="Core Concepts" href="concept.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            apache-dolphinscheduler
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">Core Concepts</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Parameters &amp; Variables</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#local-task-parameters">Local Task Parameters</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ways-to-define-local-parameters">Ways to Define Local Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#complete-example">Complete Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-date-time-variables">Built-in Date &amp; Time Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workflow-global-parameters">Workflow Global Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">apache-dolphinscheduler</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Parameters &amp; Variables</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters-variables">
+<h1>Parameters &amp; Variables<a class="headerlink" href="#parameters-variables" title="Link to this heading"></a></h1>
+<p>DolphinScheduler supports passing parameters at both the <strong>task</strong> and <strong>workflow</strong> levels, as well
+as referencing built-in date/time macros at runtime.</p>
+<section id="local-task-parameters">
+<h2>Local Task Parameters<a class="headerlink" href="#local-task-parameters" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">params</span></code> on any task to define key-value parameters that are injected into the task’s
+execution environment (for example, as <code class="docutils literal notranslate"><span class="pre">${var_name}</span></code> in a Shell task).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="c1"># define a parameter "a", and use it in Shell task</span>
+    <span class="n">example1_input_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"example1_input_params"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"echo $</span><span class="si">{a}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">input_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"a"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># define a parameter "random_value", and pass it to the downstream tasks</span>
+    <span class="n">example2_output_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"example2_output_params"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        val=$(echo $RANDOM)</span>
+<span class="s2">        echo "#{setValue(random_value=$</span><span class="si">{val}</span><span class="s2">)}"</span>
+<span class="s2">        echo $val</span>
+<span class="s2">        """</span><span class="p">,</span>
+        <span class="n">output_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"random_value"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># use the parameter "random_value", from upstream tasks</span>
+    <span class="c1"># we don't need to define input_params again if the parameter is from upstram tasks</span>
+    <span class="n">example2_input_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"example2_input_params"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s2">"""echo $</span><span class="si">{random_value}</span><span class="s2">"""</span>
+    <span class="p">)</span>
+
+    <span class="n">example2_output_params</span> <span class="o">&gt;&gt;</span> <span class="n">example2_input_params</span>
+</pre></div>
+</div>
+<section id="ways-to-define-local-parameters">
+<h3>Ways to Define Local Parameters<a class="headerlink" href="#ways-to-define-local-parameters" title="Link to this heading"></a></h3>
+<p>PyDolphinScheduler supports two forms for defining local parameters:</p>
+<ul class="simple">
+<li><p><strong>Simple dictionary</strong>: Pass <code class="docutils literal notranslate"><span class="pre">{&quot;name&quot;:</span> <span class="pre">value}</span></code> directly—<code class="docutils literal notranslate"><span class="pre">ParameterHelper</span></code> infers the parameter
+type and direction (<code class="docutils literal notranslate"><span class="pre">IN</span></code> by default).</p></li>
+<li><p><strong>Explicit parameter objects</strong>: Use <code class="docutils literal notranslate"><span class="pre">ParameterHelper</span></code> or typed parameter dictionaries when you
+need explicit types (<code class="docutils literal notranslate"><span class="pre">VARCHAR</span></code>, <code class="docutils literal notranslate"><span class="pre">INTEGER</span></code>, <code class="docutils literal notranslate"><span class="pre">LONG</span></code>, <code class="docutils literal notranslate"><span class="pre">FLOAT</span></code>, <code class="docutils literal notranslate"><span class="pre">DOUBLE</span></code>, <code class="docutils literal notranslate"><span class="pre">DATE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TIME</span></code>, <code class="docutils literal notranslate"><span class="pre">TIMESTAMP</span></code>, <code class="docutils literal notranslate"><span class="pre">BOOLEAN</span></code>, <code class="docutils literal notranslate"><span class="pre">LIST</span></code>) or <code class="docutils literal notranslate"><span class="pre">OUT</span></code> parameters.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="c1"># Add parameter via task arguments</span>
+    <span class="n">task_1</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"task_1"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"echo hello pydolphinscheduler"</span><span class="p">,</span>
+        <span class="n">input_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"value_VARCHAR"</span><span class="p">:</span> <span class="s2">"abc"</span><span class="p">,</span>
+            <span class="s2">"value_INTEGER"</span><span class="p">:</span> <span class="mi">123</span><span class="p">,</span>
+            <span class="s2">"value_FLOAT"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="s2">"value_BOOLEAN"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">output_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"value_EMPTY"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Add parameter via task instance's method</span>
+    <span class="n">task_2</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"task_2"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s2">"echo hello pydolphinscheduler"</span><span class="p">)</span>
+
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_VARCHAR"</span><span class="p">,</span> <span class="s2">"abc"</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_INTEGER"</span><span class="p">,</span> <span class="mi">123</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_FLOAT"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_BOOLEAN"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_out</span><span class="p">(</span><span class="s2">"value_EMPTY"</span><span class="p">)</span>
+
+    <span class="c1"># Task 1 is the same as task 2</span>
+
+    <span class="c1"># Others parameter types which cannot be converted automatically, must declare type explicitly</span>
+    <span class="n">task_3</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"task_3"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"echo '123' &gt;&gt; test.txt"</span><span class="p">,</span>
+        <span class="n">input_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"value_LONG"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">LONG</span><span class="p">(</span><span class="s2">"1000000"</span><span class="p">),</span>
+            <span class="s2">"value_DATE"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">DATE</span><span class="p">(</span><span class="s2">"2022-01-02"</span><span class="p">),</span>
+            <span class="s2">"value_TIME"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">TIME</span><span class="p">(</span><span class="s2">"2022-01-01"</span><span class="p">),</span>
+            <span class="s2">"value_TIMESTAMP"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">TIMESTAMP</span><span class="p">(</span><span class="mi">123123124125</span><span class="p">),</span>
+            <span class="s2">"value_LIST"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">LIST</span><span class="p">(</span><span class="s2">"123123"</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">output_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"output_INTEGER"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span>
+            <span class="s2">"output_LIST"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">LIST</span><span class="p">(),</span>
+            <span class="s2">"output_FILE"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">FILE</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">),</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">workflow</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="complete-example">
+<h3>Complete Example<a class="headerlink" href="#complete-example" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">A tutorial example set local parameter in pydolphinscheduler.</span>
+
+<span class="sd">Method 1:</span>
+<span class="sd">    task = Shell(..., input_params={"input":"a"}, output_params={"output": "b"})</span>
+
+<span class="sd">Method 2:</span>
+<span class="sd">    task = Shell(...)</span>
+<span class="sd">    task.add_in("input", "a")</span>
+<span class="sd">    task.add_out("output", "b")</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.parameter</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParameterType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">Workflow</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.tasks.shell</span><span class="w"> </span><span class="kn">import</span> <span class="n">Shell</span>
+
+<span class="k">with</span> <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"local_parameter_example"</span><span class="p">,</span> <span class="n">release_state</span><span class="o">=</span><span class="s2">"offline"</span><span class="p">)</span> <span class="k">as</span> <span class="n">workflow</span><span class="p">:</span>
+    <span class="c1"># [start parameter example]</span>
+    <span class="c1"># define a parameter "a", and use it in Shell task</span>
+    <span class="n">example1_input_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"example1_input_params"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"echo $</span><span class="si">{a}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">input_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"a"</span><span class="p">:</span> <span class="s2">"123"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># define a parameter "random_value", and pass it to the downstream tasks</span>
+    <span class="n">example2_output_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"example2_output_params"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        val=$(echo $RANDOM)</span>
+<span class="s2">        echo "#{setValue(random_value=$</span><span class="si">{val}</span><span class="s2">)}"</span>
+<span class="s2">        echo $val</span>
+<span class="s2">        """</span><span class="p">,</span>
+        <span class="n">output_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"random_value"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># use the parameter "random_value", from upstream tasks</span>
+    <span class="c1"># we don't need to define input_params again if the parameter is from upstram tasks</span>
+    <span class="n">example2_input_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"example2_input_params"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s2">"""echo $</span><span class="si">{random_value}</span><span class="s2">"""</span>
+    <span class="p">)</span>
+
+    <span class="n">example2_output_params</span> <span class="o">&gt;&gt;</span> <span class="n">example2_input_params</span>
+    <span class="c1"># [end parameter example]</span>
+
+    <span class="c1"># [start parameter define]</span>
+    <span class="c1"># Add parameter via task arguments</span>
+    <span class="n">task_1</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"task_1"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"echo hello pydolphinscheduler"</span><span class="p">,</span>
+        <span class="n">input_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"value_VARCHAR"</span><span class="p">:</span> <span class="s2">"abc"</span><span class="p">,</span>
+            <span class="s2">"value_INTEGER"</span><span class="p">:</span> <span class="mi">123</span><span class="p">,</span>
+            <span class="s2">"value_FLOAT"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="s2">"value_BOOLEAN"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">output_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"value_EMPTY"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Add parameter via task instance's method</span>
+    <span class="n">task_2</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"task_2"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s2">"echo hello pydolphinscheduler"</span><span class="p">)</span>
+
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_VARCHAR"</span><span class="p">,</span> <span class="s2">"abc"</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_INTEGER"</span><span class="p">,</span> <span class="mi">123</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_FLOAT"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_in</span><span class="p">(</span><span class="s2">"value_BOOLEAN"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">task_2</span><span class="o">.</span><span class="n">add_out</span><span class="p">(</span><span class="s2">"value_EMPTY"</span><span class="p">)</span>
+
+    <span class="c1"># Task 1 is the same as task 2</span>
+
+    <span class="c1"># Others parameter types which cannot be converted automatically, must declare type explicitly</span>
+    <span class="n">task_3</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"task_3"</span><span class="p">,</span>
+        <span class="n">command</span><span class="o">=</span><span class="s2">"echo '123' &gt;&gt; test.txt"</span><span class="p">,</span>
+        <span class="n">input_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"value_LONG"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">LONG</span><span class="p">(</span><span class="s2">"1000000"</span><span class="p">),</span>
+            <span class="s2">"value_DATE"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">DATE</span><span class="p">(</span><span class="s2">"2022-01-02"</span><span class="p">),</span>
+            <span class="s2">"value_TIME"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">TIME</span><span class="p">(</span><span class="s2">"2022-01-01"</span><span class="p">),</span>
+            <span class="s2">"value_TIMESTAMP"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">TIMESTAMP</span><span class="p">(</span><span class="mi">123123124125</span><span class="p">),</span>
+            <span class="s2">"value_LIST"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">LIST</span><span class="p">(</span><span class="s2">"123123"</span><span class="p">),</span>
+        <span class="p">},</span>
+        <span class="n">output_params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"output_INTEGER"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span>
+            <span class="s2">"output_LIST"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">LIST</span><span class="p">(),</span>
+            <span class="s2">"output_FILE"</span><span class="p">:</span> <span class="n">ParameterType</span><span class="o">.</span><span class="n">FILE</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">),</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+
+    <span class="n">workflow</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>
+    <span class="c1"># [end parameter define]</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="built-in-date-time-variables">
+<h2>Built-in Date &amp; Time Variables<a class="headerlink" href="#built-in-date-time-variables" title="Link to this heading"></a></h2>
+<p>DolphinScheduler provides built-in time macros that evaluate relative to the workflow instance’s
+scheduled execution time (<code class="docutils literal notranslate"><span class="pre">schedule_time</span></code>). Pass them as parameter values or reference them in
+scripts:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$[yyyy-MM-dd]</span></code> — Current business date (e.g., <code class="docutils literal notranslate"><span class="pre">2026-01-15</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$[yyyyMMdd]</span></code> — Compact date (e.g., <code class="docutils literal notranslate"><span class="pre">20260115</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$[yyyy-MM-dd</span> <span class="pre">HH:mm:ss]</span></code> — Full timestamp</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$[yyyy-MM-dd-1]</span></code> — Previous day (offset by <code class="docutils literal notranslate"><span class="pre">-1</span></code> day)</p></li>
+</ul>
+<p>For example, in <a class="reference internal" href="tutorial.html"><span class="doc">Tutorial</span></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Shell</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"daily_report"</span><span class="p">,</span>
+    <span class="n">command</span><span class="o">=</span><span class="s2">"echo Running for date $</span><span class="si">{biz_date}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"biz_date"</span><span class="p">:</span> <span class="s2">"$[yyyy-MM-dd]"</span><span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="workflow-global-parameters">
+<h2>Workflow Global Parameters<a class="headerlink" href="#workflow-global-parameters" title="Link to this heading"></a></h2>
+<p>To share parameters across all tasks in a workflow, pass <code class="docutils literal notranslate"><span class="pre">param</span></code> (a dictionary of global
+parameters) when declaring <a class="reference internal" href="api.html#pydolphinscheduler.core.Workflow" title="pydolphinscheduler.core.workflow.Workflow"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.core.workflow.Workflow</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Workflow</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"global_param_demo"</span><span class="p">,</span>
+    <span class="n">param</span><span class="o">=</span><span class="p">{</span><span class="s2">"env"</span><span class="p">:</span> <span class="s2">"production"</span><span class="p">,</span> <span class="s2">"region"</span><span class="p">:</span> <span class="s2">"us-east"</span><span class="p">},</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">workflow</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"print_env"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="s2">"echo $</span><span class="si">{env}</span><span class="s2"> $</span><span class="si">{region}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">workflow</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="concept.html" class="btn btn-neutral float-left" title="Core Concepts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="yaml_workflow.html" class="btn btn-neutral float-right" title="YAML Workflows" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pydolphinscheduler.core.workflow &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>pydolphinscheduler.core.workflow &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
@@ -14,9 +14,9 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/tabs.js?v=3ee01567"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=f281be69"></script>
@@ -44,16 +44,35 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../tasks/index.html">Tasks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -107,11 +126,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler</span><span class="w"> </span><span class="kn">import</span> <span class="n">configuration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">DolphinClient</span><span class="p">,</span> <span class="n">get_default_client</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">Symbol</span><span class="p">,</span> <span class="n">TaskType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.resource</span><span class="w"> </span><span class="kn">import</span> <span class="n">Resource</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.resource_plugin</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourcePlugin</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDSParamException</span><span class="p">,</span> <span class="n">PyDSTaskNoFoundException</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.java_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="n">gateway</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Base</span><span class="p">,</span> <span class="n">Project</span><span class="p">,</span> <span class="n">User</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.utils.date</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">MAX_DATETIME</span><span class="p">,</span>
@@ -218,7 +237,7 @@
         <span class="n">start_time</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">end_time</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">timezone</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="n">WORKFLOW_TIME_ZONE</span><span class="p">,</span>
-        <span class="n">user</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="n">WORKFLOW_USER</span><span class="p">,</span>
+        <span class="n">user</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="n">API_USERNAME</span><span class="p">,</span>
         <span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="n">WORKFLOW_PROJECT</span><span class="p">,</span>
         <span class="n">worker_group</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="n">WORKFLOW_WORKER_GROUP</span><span class="p">,</span>
         <span class="n">warning_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">configuration</span><span class="o">.</span><span class="n">WORKFLOW_WARNING_TYPE</span><span class="p">,</span>
@@ -229,15 +248,13 @@
         <span class="n">param</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">resource_plugin</span><span class="p">:</span> <span class="n">ResourcePlugin</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">resource_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Resource</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">client</span><span class="p">:</span> <span class="n">DolphinClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">schedule</span> <span class="o">=</span> <span class="n">schedule</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">schedule</span> <span class="k">else</span> <span class="n">schedule</span>
-        <span class="k">if</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">schedule</span>
-            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">schedule</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">Symbol</span><span class="o">.</span><span class="n">BLANK</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_EXPECT_SCHEDULE_CHAR_NUM</span> <span class="o">-</span> <span class="mi">1</span>
-        <span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">schedule</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">schedule</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">Symbol</span><span class="o">.</span><span class="n">BLANK</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_EXPECT_SCHEDULE_CHAR_NUM</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
                 <span class="s2">"Invlaid parameter schedule, expect crontab char is </span><span class="si">%d</span><span class="s2"> but get </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_EXPECT_SCHEDULE_CHAR_NUM</span><span class="p">,</span>
@@ -257,9 +274,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">worker_group</span> <span class="o">=</span> <span class="n">worker_group</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">warning_type</span> <span class="o">=</span> <span class="n">warning_type</span>
         <span class="k">if</span> <span class="n">warning_type</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"FAILURE"</span><span class="p">,</span> <span class="s2">"SUCCESS"</span><span class="p">,</span> <span class="s2">"ALL"</span><span class="p">,</span> <span class="s2">"NONE"</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
-                <span class="s2">"Parameter `warning_type` with unexpect value `</span><span class="si">%s</span><span class="s2">`"</span><span class="p">,</span> <span class="n">warning_type</span>
-            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span><span class="s2">"Parameter `warning_type` with unexpect value `</span><span class="si">%s</span><span class="s2">`"</span><span class="p">,</span> <span class="n">warning_type</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">warning_type</span> <span class="o">=</span> <span class="n">warning_type</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">warning_group_id</span> <span class="o">=</span> <span class="n">warning_group_id</span>
@@ -269,9 +284,7 @@
             <span class="s2">"SERIAL_DISCARD"</span><span class="p">,</span>
             <span class="s2">"SERIAL_PRIORITY"</span><span class="p">,</span>
         <span class="p">):</span>
-            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
-                <span class="s2">"Parameter `execution_type` with unexpect value `</span><span class="si">%s</span><span class="s2">`"</span><span class="p">,</span> <span class="n">execution_type</span>
-            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span><span class="s2">"Parameter `execution_type` with unexpect value `</span><span class="si">%s</span><span class="s2">`"</span><span class="p">,</span> <span class="n">execution_type</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_execution_type</span> <span class="o">=</span> <span class="n">execution_type</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_timeout</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">timeout</span>
@@ -283,6 +296,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_task_relations</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">TaskRelation</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># noqa: F821</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_workflow_code</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">resource_list</span> <span class="o">=</span> <span class="n">resource_list</span> <span class="ow">or</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="o">=</span> <span class="n">client</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Workflow</span><span class="p">:</span>
         <span class="n">WorkflowContext</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -292,9 +306,14 @@
         <span class="n">WorkflowContext</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
 
     <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DolphinClient</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get DolphinClient instance for this workflow."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="ow">or</span> <span class="n">get_default_client</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Project</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Get attribute project."""</span>
-        <span class="k">return</span> <span class="n">Project</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Project</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">,</span> <span class="n">client</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">)</span>
 
     <span class="nd">@project</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">project</span><span class="p">:</span> <span class="n">Project</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -303,10 +322,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">user</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">User</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Get user object.</span>
-
-<span class="sd">        For now we just get from python models but not from java gateway models, so it may not correct.</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Get user object."""</span>
         <span class="k">return</span> <span class="n">User</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_user</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Workflow._parse_datetime">
@@ -414,16 +430,12 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">schedule_json</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Get schedule parameter json object. This is requests from java gateway interface."""</span>
+<span class="w">        </span><span class="sd">"""Get schedule parameter json object for the REST API."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">schedule</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">start_time</span> <span class="o">=</span> <span class="n">conv_to_schedule</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span> <span class="k">else</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
-            <span class="p">)</span>
-            <span class="n">end_time</span> <span class="o">=</span> <span class="n">conv_to_schedule</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">end_time</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_time</span> <span class="k">else</span> <span class="n">MAX_DATETIME</span>
-            <span class="p">)</span>
+            <span class="n">start_time</span> <span class="o">=</span> <span class="n">conv_to_schedule</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_time</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span> <span class="k">else</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">())</span>
+            <span class="n">end_time</span> <span class="o">=</span> <span class="n">conv_to_schedule</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end_time</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_time</span> <span class="k">else</span> <span class="n">MAX_DATETIME</span><span class="p">)</span>
             <span class="k">return</span> <span class="p">{</span>
                 <span class="s2">"startTime"</span><span class="p">:</span> <span class="n">start_time</span><span class="p">,</span>
                 <span class="s2">"endTime"</span><span class="p">:</span> <span class="n">end_time</span><span class="p">,</span>
@@ -442,7 +454,7 @@
 <span class="w">        </span><span class="sd">"""Handle root task property :class:`pydolphinscheduler.core.task.TaskRelation`.</span>
 
 <span class="sd">        Root task in DAG do not have dominant upstream node, but we have to add an exactly default</span>
-<span class="sd">        upstream task with task_code equal to `0`. This is requests from java gateway interface.</span>
+<span class="sd">        upstream task with task_code equal to `0` as required by the REST API.</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.task</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskRelation</span>
 
@@ -525,16 +537,7 @@
 <div class="viewcode-block" id="Workflow._ensure_side_model_exists">
 <a class="viewcode-back" href="../../../api.html#pydolphinscheduler.core.Workflow._ensure_side_model_exists">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_side_model_exists</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Ensure workflow models model exists.</span>
-
-<span class="sd">        For now, models object including :class:`pydolphinscheduler.models.project.Project`,</span>
-<span class="sd">        :class:`pydolphinscheduler.models.tenant.Tenant`, :class:`pydolphinscheduler.models.user.User`.</span>
-<span class="sd">        If these model not exists, would create default value according to</span>
-<span class="sd">        :class:`pydolphinscheduler.configuration`.</span>
-<span class="sd">        """</span>
-        <span class="c1"># TODO used metaclass for more pythonic</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">create_if_not_exists</span><span class="p">()</span>
-        <span class="c1"># Project model need User object exists</span>
+<span class="w">        </span><span class="sd">"""Ensure project exists before workflow submission."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">create_if_not_exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_user</span><span class="p">)</span></div>
 
 
@@ -543,7 +546,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_pre_submit_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Check specific condition satisfy before.</span>
 
-<span class="sd">        This method should be called before workflow submit to java gateway</span>
+<span class="sd">        This method should be called before workflow submission to the REST API.</span>
 <span class="sd">        For now, we have below checker:</span>
 <span class="sd">        * `self.param` or at least one local param of task should be set if task `switch` in this workflow.</span>
 <span class="sd">        """</span>
@@ -561,7 +564,7 @@
 <div class="viewcode-block" id="Workflow.submit">
 <a class="viewcode-back" href="../../../api.html#pydolphinscheduler.core.Workflow.submit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Submit Workflow instance to java gateway."""</span>
+<span class="w">        </span><span class="sd">"""Submit Workflow definition to DolphinScheduler REST API."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_side_model_exists</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pre_submit_check</span><span class="p">()</span>
 
@@ -569,44 +572,38 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">resource_list</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">resource_list</span><span class="p">:</span>
                 <span class="n">res</span><span class="o">.</span><span class="n">user_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_user</span>
-                <span class="n">res</span><span class="o">.</span><span class="n">create_or_update_resource</span><span class="p">()</span>
+                <span class="n">res</span><span class="o">.</span><span class="n">create_or_update_resource</span><span class="p">(</span><span class="n">client</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_workflow_code</span> <span class="o">=</span> <span class="n">gateway</span><span class="o">.</span><span class="n">create_or_update_workflow</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_user</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
-            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_json</span><span class="p">),</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">warning_type</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">warning_group_id</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">execution_type</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">timeout</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">worker_group</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">release_state</span><span class="p">,</span>
-            <span class="c1"># TODO add serialization function</span>
-            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">task_relation_json</span><span class="p">),</span>
-            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">task_definition_json</span><span class="p">),</span>
-            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">schedule_json</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">schedule_json</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">online_schedule</span><span class="p">,</span>
-            <span class="kc">None</span><span class="p">,</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_workflow_code</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">workflows</span><span class="o">.</span><span class="n">create_or_update_workflow</span><span class="p">(</span>
+            <span class="n">project_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span> <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
+            <span class="n">global_params</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_json</span><span class="p">),</span>
+            <span class="n">warning_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">warning_type</span><span class="p">,</span>
+            <span class="n">warning_group_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">warning_group_id</span><span class="p">,</span>
+            <span class="n">execution_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">execution_type</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">timeout</span><span class="p">,</span>
+            <span class="n">worker_group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">worker_group</span><span class="p">,</span>
+            <span class="n">release_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">release_state</span><span class="p">,</span>
+            <span class="n">task_relation_json</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">task_relation_json</span><span class="p">),</span>
+            <span class="n">task_definition_json</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">task_definition_json</span><span class="p">),</span>
+            <span class="n">schedule</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">schedule_json</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">schedule_json</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">online_schedule</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">online_schedule</span><span class="p">,</span>
+            <span class="n">other_params_json</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_workflow_code</span></div>
 
 
 <div class="viewcode-block" id="Workflow.start">
 <a class="viewcode-back" href="../../../api.html#pydolphinscheduler.core.Workflow.start">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Create and start Workflow instance.</span>
-
-<span class="sd">        which post to `start-process-instance` to java gateway</span>
-<span class="sd">        """</span>
-        <span class="n">gateway</span><span class="o">.</span><span class="n">exec_workflow_instance</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_user</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">worker_group</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">warning_type</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">warning_group_id</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Trigger a Workflow instance via DolphinScheduler REST API."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">workflows</span><span class="o">.</span><span class="n">exec_workflow_instance</span><span class="p">(</span>
+            <span class="n">project_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_project</span><span class="p">,</span>
+            <span class="n">workflow_name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">worker_group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">worker_group</span><span class="p">,</span>
+            <span class="n">warning_type</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">warning_type</span><span class="p">,</span>
+            <span class="n">warning_group_id</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">warning_group_id</span><span class="p">,</span>
         <span class="p">)</span></div>
 </div>
 
@@ -619,7 +616,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -15,37 +15,45 @@
    specific language governing permissions and limitations
    under the License.
 
-Submit Your Code from Different machine
-=======================================
+Submit Workflows to a Remote Server
+===================================
 
-Generally, we use pydolphinscheduler as a client to DolphinScheduler, and consider we may change our workflow
-code frequently, the best practice is running :ref:`python gateway service <start:start python gateway service>`
-in your server machine and submit the workflow code from your development machine, like a laptop or PC. This behavior
-is supported by pydolphinscheduler out of box with one or two single command lines. 
+Because **PyDolphinScheduler** communicates with Apache DolphinScheduler over HTTP/REST, you can
+author and test workflow scripts on your laptop or in CI/CD and submit them to a remote
+DolphinScheduler API server without installing Java or Py4J locally.
 
-Export Configuration File
--------------------------
+Option 1: Persist Settings in ``config.yaml``
+---------------------------------------------
+
+Initialize a local configuration file and point it to your remote server with an Access Token
+(generated in the DolphinScheduler Web UI under **Security -> Token manage**):
 
 .. code-block:: bash
 
    pydolphinscheduler config --init
+   pydolphinscheduler config \
+     --set api.url http://<YOUR-API-SERVER-HOST>:12345/dolphinscheduler \
+     --set api.token <YOUR-ACCESS-TOKEN>
 
-your could find more detail in :ref:`configuration exporting <config:export configuration file>`
+See :doc:`../config` for all configuration file options.
 
-Run API Server in Other Host
-----------------------------
+Option 2: Use Environment Variables (CI/CD & Containers)
+--------------------------------------------------------
 
-.. code-block:: bash
-
-   pydolphinscheduler config --set java_gateway.address <your-api-server-ip-or-hostname>
-
-your could find more detail in :ref:`configuration setting <config:change configuration>`
-
-Run API Server in Other Port
-----------------------------
+For Docker, Kubernetes, or CI/CD runners, configure the connection via environment variables:
 
 .. code-block:: bash
 
-   pydolphinscheduler config --set java_gateway.port <your-python-gateway-service-port>
+   export PYDS_API_URL="https://dolphinscheduler.example.com/dolphinscheduler"
+   export PYDS_API_TOKEN="<YOUR-ACCESS-TOKEN>"
+   export PYDS_API_TIMEOUT=60
 
-your could find more detail in :ref:`configuration setting <config:change configuration>`
+TLS & API Dialect Options
+-------------------------
+
+- **Self-signed TLS certificates**: If your remote API server uses an internal or self-signed HTTPS
+  certificate during testing, you can disable TLS verification with
+  ``export PYDS_API_VERIFY_SSL=false`` (keep ``true`` in production).
+- **Pinning the API dialect**: By default (``PYDS_API_DIALECT=auto``), ``DolphinClient`` targets
+  DolphinScheduler 3.4+/dev endpoints (``v4``) and automatically falls back to 3.2/3.3 endpoints
+  (``v3``) on HTTP 404. To skip the fallback probe, set ``PYDS_API_DIALECT=v3`` or ``v4``.

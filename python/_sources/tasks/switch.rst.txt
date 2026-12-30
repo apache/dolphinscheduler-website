@@ -18,7 +18,8 @@
 Switch
 ======
 
-A switch task type's example and dive into information of **PyDolphinScheduler**.
+Routes execution to different downstream tasks based on conditional expressions evaluated on
+workflow or upstream task variables.
 
 Example
 -------
@@ -27,16 +28,14 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.switch
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Switch.yaml
    :start-after: # under the License.
    :language: yaml
-

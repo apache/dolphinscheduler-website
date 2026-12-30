@@ -18,169 +18,156 @@
 Getting Started
 ===============
 
-To get started with *PyDolphinScheduler* you must ensure python and pip are
-installed on your machine, if you're already set up, you can skip straight
-to `Installing PyDolphinScheduler`_, otherwise please continue with
-`Installing Python`_.
+This guide walks you through installing **PyDolphinScheduler**, starting a local Apache DolphinScheduler
+instance, and running your first workflow.
 
-Installing Python
------------------
+Prerequisites
+-------------
 
-How to install `python` and `pip` depends on what operating system
-you're using. The python wiki provides up to date
-`instructions for all platforms here`_. When you enter the website
-and choose your operating system, you would be offered the choice and
-select python version. *PyDolphinScheduler* recommends using a version above
-Python 3.9 and we highly recommend installing *Stable Releases* instead
-of *Pre-releases*.
-
-After you have download and installed Python, you should open your terminal,
-type and run :code:`python --version` to check whether the installation
-is correct or not. If everything is good, you could see the version in console
-without error(here is an example after Python 3.9 is installed)
-
-.. code-block:: bash
-
-   python --version
-
-Will see detail of Python version, such as *Python 3.9*
+- **Python 3.10 or higher** (tested on Python 3.10 through 3.15).
+- **Apache DolphinScheduler 3.2+**, or Docker to spin up a local standalone server.
 
 Installing PyDolphinScheduler
 -----------------------------
 
-After Python is already installed on your machine following section
-`installing Python`_, it is easy to install *PyDolphinScheduler* using pip.
+Install the latest stable release from PyPI using ``pip`` or ``uv``:
+
+.. tab:: pip
+
+   .. code-block:: bash
+
+      python -m pip install apache-dolphinscheduler
+
+.. tab:: uv
+
+   .. code-block:: bash
+
+      uv add apache-dolphinscheduler
+
+Verify the installation by checking the CLI version:
 
 .. code-block:: bash
 
-   python -m pip install apache-dolphinscheduler
+   pydolphinscheduler version
 
-The latest version of *PyDolphinScheduler* would be installed after you run the above
-command in your terminal. You could go and `start Python Gateway Service`_ to finish
-the preparation, and then go to :doc:`tutorial` to get your hand dirty. But if you
-want to install the unreleased version of *PyDolphinScheduler*, you could go and see
-section `installing PyDolphinScheduler in dev branch`_ for more details.
+Optional Resource Plugin Extras
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. note::
-
-   Currently, we have released multiple pre-release packages in PyPI, you can see all released packages
-   including pre-release in `release history <https://pypi.org/project/apache-dolphinscheduler/#history>`_.
-   You can fix the the package version if you want to install pre-release package, for example if
-   you want to install version `3.0.0-beta-2` package, you can run command
-   :code:`python -m pip install apache-dolphinscheduler==3.0.0b2`.
-
-Installing PyDolphinScheduler In DEV Branch
--------------------------------------------
-
-Because the project is developing and some of the features are still not released.
-If you want to try something unreleased you could install from the source code
-which we hold on GitHub
+Cloud resource plugins use optional dependencies so the core package stays lightweight. Install only
+the backends you need:
 
 .. code-block:: bash
 
-   # Clone Apache DolphinScheduler repository
-   git clone git@github.com:apache/dolphinscheduler-sdk-python.git
-   # Install PyDolphinScheduler in develop mode
-   python -m pip install -e .
+   # Install individual cloud backends
+   python -m pip install "apache-dolphinscheduler[s3]"
+   python -m pip install "apache-dolphinscheduler[oss]"
+   python -m pip install "apache-dolphinscheduler[gitlab]"
 
-After you installed *PyDolphinScheduler*, please remember `start Python Gateway Service`_
-which is required for *PyDolphinScheduler*'s workflow definition.
+   # Or install all optional resource plugin dependencies
+   python -m pip install "apache-dolphinscheduler[all]"
 
-Above command will clone whole dolphinscheduler source code to local, maybe you want to install the latest pydolphinscheduler
-package directly and do not care about other code(including Python gateway service code), you can execute the command
+Install from Source (Development)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. code-block:: bash
+To try unreleased features from the ``main`` branch, install directly from GitHub or clone the repository:
 
-   # Must escape the '&' character by adding '\' 
-   pip install -e "git+https://github.com/apache/dolphinscheduler-sdk-python.git#egg=apache-dolphinscheduler"
+.. tab:: Direct from GitHub
 
-Start Python Gateway Service
-----------------------------
+   .. code-block:: bash
 
-Since **PyDolphinScheduler** is Python API for `Apache DolphinScheduler`_, it
-could define workflow and task structures, but could not run it unless you
-`install Apache DolphinScheduler`_ and start its API server which includes
-Python gateway service in it. We only write some key steps here and you could
-go `install Apache DolphinScheduler`_ for more details
+      python -m pip install "git+https://github.com/apache/dolphinscheduler-sdk-python.git"
 
-.. code-block:: bash
+.. tab:: Local Clone (uv)
 
-   # Export the environment variable to enabled python-gateway service
-   export API_PYTHON_GATEWAY_ENABLED="true"
-   # Start DolphinScheduler api-server which including python gateway service
-   ./bin/dolphinscheduler-daemon.sh start api-server
+   .. code-block:: bash
 
-To check whether the server is alive or not, you could run :code:`jps`. And
-the server is healthy if keyword `ApiApplicationServer` is in the console.
+      git clone https://github.com/apache/dolphinscheduler-sdk-python.git
+      cd dolphinscheduler-sdk-python
+      uv sync
 
-.. code-block:: bash
+Starting DolphinScheduler
+-------------------------
 
-   jps
-   # ....
-   # 201472 ApiApplicationServer
-   # ....
+PyDolphinScheduler defines workflows in Python or YAML and submits them to DolphinScheduler's REST API.
+To execute workflows, you need a running DolphinScheduler server.
 
-.. note::
+.. tab:: Docker (Recommended)
 
-   Please make sure you already started Python gateway service along with `api-server`. You can enabled it via
+   Start an all-in-one standalone server container:
 
-   * Environment: `export API_PYTHON_GATEWAY_ENABLED="true"`
-   * Configuration File: Set `python-gateway.enabled : true` in `api-server/conf/application.yaml`
+   .. code-block:: bash
 
-   Please modify the token in your production environment and update it periodically, as this is related to your data read and write rights.
+      docker run --name dolphinscheduler-standalone-server \
+        -p 12345:12345 \
+        -d apache/dolphinscheduler-standalone-server:latest
 
-   * Environment: `export API_PYTHON_GATEWAY_AUTH_TOKEN="GsAurNxU7A@Xc"`
-   * Configuration File: Set `python-gateway.auth-token : GsAurNxU7A@Xc` in `api-server/conf/application.yaml`
+   Once the container is ready, open the DolphinScheduler Web UI at
+   ``http://localhost:12345/dolphinscheduler``.
 
-Run an Example
+.. tab:: Binary Distribution
+
+   If you downloaded the `Apache DolphinScheduler binary distribution`_, start the standalone server
+   for local development (or ``api-server`` in a cluster):
+
+   .. code-block:: bash
+
+      ./bin/dolphinscheduler-daemon.sh start standalone-server
+
+   You can verify that the API server is running with ``jps`` (look for ``ApiApplicationServer``)
+   or by opening ``http://localhost:12345/dolphinscheduler`` in your browser.
+
+Authentication
 --------------
 
-Before run an example for pydolphinscheduler, you should get the example code from its source code. You could run
-single bash command to get it
+PyDolphinScheduler communicates with DolphinScheduler's REST API on port ``12345`` by default.
+
+- **Local Development**: Out of the box, the SDK falls back to the default standalone credentials
+  (``admin`` / ``dolphinscheduler123``) via ``POST /login``.
+- **Production Environments**: Generate an Access Token in the DolphinScheduler Web UI under
+  **Security -> Token manage**, then configure it via an environment variable or configuration file:
+
+  .. code-block:: bash
+
+     export PYDS_API_TOKEN="<YOUR-ACCESS-TOKEN>"
+
+  Or persist it in ``~/pydolphinscheduler/config.yaml``:
+
+  .. code-block:: bash
+
+     pydolphinscheduler config --init
+     pydolphinscheduler config --set api.token <YOUR-ACCESS-TOKEN>
+
+Running Your First Workflow
+---------------------------
+
+Download the tutorial workflow example and run it:
 
 .. code-block:: bash
 
-   wget https://raw.githubusercontent.com/apache/dolphinscheduler-sdk-python/main/src/pydolphinscheduler/examples/tutorial.py
-
-or you could copy-paste the content from `tutorial source code`_. And then you could run the example in your
-terminal
-
-.. code-block:: bash
-
+   curl -O https://raw.githubusercontent.com/apache/dolphinscheduler-sdk-python/main/src/pydolphinscheduler/examples/tutorial.py
    python tutorial.py
 
-If you want to submit your workflow to a remote API server, which means that your workflow script is different
-from the API server, you should first change pydolphinscheduler configuration and then submit the workflow script
+If your DolphinScheduler API server runs on a remote host, set ``PYDS_API_URL`` and ``PYDS_API_TOKEN``
+before running the script:
 
 .. code-block:: bash
 
-   pydolphinscheduler config --init
-   pydolphinscheduler config --set java_gateway.address <YOUR-API-SERVER-IP-OR-HOSTNAME>
+   export PYDS_API_URL="http://<YOUR-API-SERVER-HOST>:12345/dolphinscheduler"
+   export PYDS_API_TOKEN="<YOUR-ACCESS-TOKEN>"
    python tutorial.py
 
-.. note::
+After the script finishes, open the DolphinScheduler Web UI and navigate to
+**Project -> Workflow -> Workflow Definition** (inside the default project ``project-pydolphin``).
+You will see the newly created ``tutorial`` workflow DAG and its running instance under
+**Workflow Instance**.
 
-   You could see more information in :doc:`config` about all the configurations pydolphinscheduler supported.
+Next Steps
+----------
 
-After that, you could go and see your DolphinScheduler web UI to find out a new workflow created by pydolphinscheduler,
-and the path of web UI is `Project -> Workflow -> Workflow Definition`, and you can see a workflow and workflow instance
-had been created and DAG is automatically formatted by web UI.
+- :doc:`tutorial` — Walk through Python API, ``@task`` decorator, and YAML workflow examples line by line.
+- :doc:`architecture` — Understand how ``DolphinClient`` and ``ApiDialect`` talk to the REST API.
+- :doc:`concept` — Learn about schedules, execution types, task dependencies, task groups, and resources.
+- :doc:`tasks/index` — Explore all 21+ built-in task types.
+- :doc:`config` — Customize defaults via environment variables or ``config.yaml``.
 
-.. note::
-
-   We have default authentication token when you first launch dolphinscheduler and pydolphinscheduler. Please change
-   the parameter ``auth_token`` when you deploy in production environment or test dolphinscheduler in public network.
-   See :ref:`authentication token <concept:authentication token>` for more details.
-
-
-What's More
------------
-
-If you are not familiar with *PyDolphinScheduler*, you could go to :doc:`tutorial` and see how it works. But
-if you already know the basic usage or concept of *PyDolphinScheduler*, you could go and play with all
-:doc:`tasks/index` *PyDolphinScheduler* supports, or see our :doc:`howto/index` about useful cases.
-
-.. _`instructions for all platforms here`: https://wiki.python.org/moin/BeginnersGuide/Download
-.. _`Apache DolphinScheduler`: https://dolphinscheduler.apache.org
-.. _`install Apache DolphinScheduler`: https://dolphinscheduler.apache.org/en-us/docs/latest/user_doc/guide/installation/standalone.html
-.. _`tutorial source code`: https://raw.githubusercontent.com/apache/dolphinscheduler-sdk-python/main/src/pydolphinscheduler/examples/tutorial.py
+.. _`Apache DolphinScheduler binary distribution`: https://dolphinscheduler.apache.org/#/en-us/docs/3.2.2/guide/installation/standalone

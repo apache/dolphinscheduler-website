@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pydolphinscheduler.tasks.dependent &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>pydolphinscheduler.tasks.dependent &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=4c969af8" />
@@ -14,9 +14,9 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/tabs.js?v=3ee01567"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=f281be69"></script>
@@ -44,16 +44,35 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../tasks/index.html">Tasks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -104,10 +123,10 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_default_client</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">TaskType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.task</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchTask</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDSJavaGatewayException</span><span class="p">,</span> <span class="n">PyDSParamException</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.java_gateway</span><span class="w"> </span><span class="kn">import</span> <span class="n">gateway</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyDSApiException</span><span class="p">,</span> <span class="n">PyDSParamException</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.models.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Base</span>
 
 <span class="n">DEPENDENT_ALL_TASK_IN_WORKFLOW</span> <span class="o">=</span> <span class="s2">"0"</span>
@@ -118,8 +137,8 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">DependentDate</span><span class="p">(</span><span class="nb">str</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Constant of Dependent date value.</span>
 
-<span class="sd">    These values set according to Java server models, if you want to add and change it,</span>
-<span class="sd">    please change Java server models first.</span>
+<span class="sd">    These values are set according to DolphinScheduler server models, if you want to add and change it,</span>
+<span class="sd">    please change the server models first.</span>
 <span class="sd">    """</span>
 
     <span class="c1"># TODO Maybe we should add parent level to DependentDate for easy to use, such as</span>
@@ -186,9 +205,7 @@
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="n">obj_name</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">project_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">workflow_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">dependent_task_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">dependent_date</span><span class="si">}</span><span class="s2">"</span>
-        <span class="p">)</span>
+        <span class="n">obj_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">project_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">workflow_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">dependent_task_name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">dependent_date</span><span class="si">}</span><span class="s2">"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj_name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">project_name</span> <span class="o">=</span> <span class="n">project_name</span>
         <span class="k">if</span> <span class="n">workflow_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -207,9 +224,7 @@
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dependent_task_name</span> <span class="o">=</span> <span class="n">dependent_task_name</span>
         <span class="k">if</span> <span class="n">dependent_date</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
-                <span class="s2">"Parameter dependent_date must provider by got None."</span>
-            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span><span class="s2">"Parameter dependent_date must provider by got None."</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">dependent_date</span> <span class="o">=</span> <span class="n">dependent_date</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_code</span> <span class="o">=</span> <span class="p">{}</span>
@@ -220,12 +235,12 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">project_code</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Get dependent project code."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_code_from_gateway</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"projectCode"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_code_from_api</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"projectCode"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">definition_code</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Get dependent workflow code."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_code_from_gateway</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"workflowDefinitionCode"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_code_from_api</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"workflowDefinitionCode"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dep_task_code</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -233,7 +248,7 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_all_task</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">DEPENDENT_ALL_TASK_IN_WORKFLOW</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_code_from_gateway</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"taskDefinitionCode"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_code_from_api</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"taskDefinitionCode"</span><span class="p">)</span>
 
     <span class="c1"># TODO Maybe we should get cycle from dependent date class.</span>
     <span class="nd">@property</span>
@@ -268,18 +283,18 @@
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">param</span>
 
-<div class="viewcode-block" id="DependentItem.get_code_from_gateway">
-<a class="viewcode-back" href="../../../tasks/dependent.html#pydolphinscheduler.tasks.DependentItem.get_code_from_gateway">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_code_from_gateway</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<div class="viewcode-block" id="DependentItem.get_code_from_api">
+<a class="viewcode-back" href="../../../tasks/dependent.html#pydolphinscheduler.tasks.DependentItem.get_code_from_api">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_code_from_api</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Get project, definition, task code from given parameter."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_code</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_code</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_code</span> <span class="o">=</span> <span class="n">gateway</span><span class="o">.</span><span class="n">get_dependent_info</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">code_parameter</span><span class="p">)</span>
-                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_code</span>
-            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">PyDSJavaGatewayException</span><span class="p">(</span><span class="s2">"Function get_code_from_gateway error."</span><span class="p">)</span></div>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span><span class="o">.</span><span class="n">client</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">workflow</span> <span class="k">else</span> <span class="n">get_default_client</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_code</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">workflows</span><span class="o">.</span><span class="n">get_dependent_info</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">code_parameter</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_code</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PyDSApiException</span><span class="p">(</span><span class="s2">"Function get_code_from_api error."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">ex</span></div>
 </div>
 
 
@@ -333,8 +348,7 @@
                     <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">PyDSParamException</span><span class="p">(</span>
-                    <span class="s2">"Dependent </span><span class="si">%s</span><span class="s2"> operator parameter support DependentItem and "</span>
-                    <span class="s2">"DependentOperator but got </span><span class="si">%s</span><span class="s2">."</span><span class="p">,</span>
+                    <span class="s2">"Dependent </span><span class="si">%s</span><span class="s2"> operator parameter support DependentItem and DependentOperator but got </span><span class="si">%s</span><span class="s2">."</span><span class="p">,</span>
                     <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">relation</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">dependent</span><span class="p">)),</span>
                 <span class="p">)</span>
             <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dependent</span><span class="o">.</span><span class="n">get_define</span><span class="p">())</span>
@@ -348,9 +362,7 @@
 <span class="w">        </span><span class="sd">"""Overwrite Base.get_define to get task dependent specific get define."""</span>
         <span class="n">attr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">set_define_attr</span><span class="p">()</span>
         <span class="n">dependent_define_attr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_DEFINE_ATTR</span><span class="o">.</span><span class="n">union</span><span class="p">({</span><span class="n">attr</span><span class="p">})</span>
-        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_define_custom</span><span class="p">(</span>
-            <span class="n">camel_attr</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">custom_attr</span><span class="o">=</span><span class="n">dependent_define_attr</span>
-        <span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_define_custom</span><span class="p">(</span><span class="n">camel_attr</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">custom_attr</span><span class="o">=</span><span class="n">dependent_define_attr</span><span class="p">)</span></div>
 </div>
 
 
@@ -413,7 +425,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

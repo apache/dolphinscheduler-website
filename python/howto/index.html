@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOWTOs &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>How-To Guides &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,17 +15,17 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Submit Your Code from Different machine" href="remote-submit.html" />
-    <link rel="prev" title="DVC" href="../tasks/dvc.html" /> 
+    <link rel="next" title="Submit Workflows to a Remote Server" href="remote-submit.html" />
+    <link rel="prev" title="Developing a Custom Resource Plugin" href="../resources_plugin/develop.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,20 +47,40 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../tasks/index.html">Tasks</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">HOWTOs</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="remote-submit.html">Submit Your Code from Different machine</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="remote-submit.html">Submit Workflows to a Remote Server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-resources.html">Upload and Use Multiple Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-py4j.html">Migrating from Py4J (4.0.x) to REST API (4.1+)</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -77,7 +97,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">HOWTOs</li>
+      <li class="breadcrumb-item active">How-To Guides</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/howto/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -87,24 +107,27 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="howtos">
-<h1>HOWTOs<a class="headerlink" href="#howtos" title="Link to this heading"></a></h1>
-<p>pydolphinscheduler HOWTOs are documents that cover a single, specific topic, and attempt to cover it fairly
-completely. This collection is an effort to foster documentation that is more detailed than the <a class="reference internal" href="../concept.html"><span class="doc">Concepts</span></a>
-and <a class="reference internal" href="../tutorial.html"><span class="doc">Tutorial</span></a>.</p>
-<p>Currently, the HOWTOs are:</p>
+  <section id="how-to-guides">
+<h1>How-To Guides<a class="headerlink" href="#how-to-guides" title="Link to this heading"></a></h1>
+<p>Focused, task-oriented guides for common production setups and migration scenarios.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="remote-submit.html">Submit Your Code from Different machine</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="remote-submit.html#export-configuration-file">Export Configuration File</a></li>
-<li class="toctree-l2"><a class="reference internal" href="remote-submit.html#run-api-server-in-other-host">Run API Server in Other Host</a></li>
-<li class="toctree-l2"><a class="reference internal" href="remote-submit.html#run-api-server-in-other-port">Run API Server in Other Port</a></li>
+<li class="toctree-l1"><a class="reference internal" href="remote-submit.html">Submit Workflows to a Remote Server</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="remote-submit.html#option-1-persist-settings-in-config-yaml">Option 1: Persist Settings in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="remote-submit.html#option-2-use-environment-variables-ci-cd-containers">Option 2: Use Environment Variables (CI/CD &amp; Containers)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="remote-submit.html#tls-api-dialect-options">TLS &amp; API Dialect Options</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="multi-resources.html">Upload and Use Multiple Resources</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="multi-resources.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-resources.html#upload-resources">Upload Resources</a></li>
-<li class="toctree-l2"><a class="reference internal" href="multi-resources.html#use-resources">Use Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multi-resources.html#use-resources-in-a-task">Use Resources in a Task</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="migration-py4j.html">Migrating from Py4J (4.0.x) to REST API (4.1+)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="migration-py4j.html#what-changed">What Changed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-py4j.html#configuration-mapping">Configuration Mapping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-py4j.html#migration-checklist">Migration Checklist</a></li>
 </ul>
 </li>
 </ul>
@@ -115,14 +138,14 @@ and <a class="reference internal" href="../tutorial.html"><span class="doc">Tuto
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../tasks/dvc.html" class="btn btn-neutral float-left" title="DVC" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="remote-submit.html" class="btn btn-neutral float-right" title="Submit Your Code from Different machine" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../resources_plugin/develop.html" class="btn btn-neutral float-left" title="Developing a Custom Resource Plugin" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="remote-submit.html" class="btn btn-neutral float-right" title="Submit Workflows to a Remote Server" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

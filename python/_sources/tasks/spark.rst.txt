@@ -18,7 +18,7 @@
 Spark
 =====
 
-A spark task type's example and dive into information of **PyDolphinScheduler**.
+Submits Apache Spark jobs (Spark2 / Spark3) using JARs, Python scripts, or Spark SQL.
 
 Example
 -------
@@ -27,14 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.spark
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Spark.yaml
    :start-after: # under the License.

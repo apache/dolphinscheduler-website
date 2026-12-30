@@ -18,7 +18,8 @@
 Dependent
 =========
 
-A dependent task type's example and dive into information of **PyDolphinScheduler**.
+Waits for the completion of tasks or workflows in the same or another DolphinScheduler project
+before proceeding.
 
 Example
 -------
@@ -27,20 +28,19 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.dependent
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Dependent.yaml
    :start-after: # under the License.
    :language: yaml
 
-Dependent_External.yaml:
+``Dependent_External.yaml``:
 
 .. literalinclude:: ../../../examples/yaml_define/Dependent_External.yaml
    :start-after: # under the License.

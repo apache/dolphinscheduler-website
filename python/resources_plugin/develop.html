@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to develop &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>Developing a Custom Resource Plugin &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,17 +15,17 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="ResourcePlugin" href="resource-plugin.html" />
-    <link rel="prev" title="Resources_plugin" href="index.html" /> 
+    <link rel="next" title="How-To Guides" href="../howto/index.html" />
+    <link rel="prev" title="S3" href="s3.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,28 +47,50 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../tasks/index.html">Tasks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Resource Plugins</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#supported-backends">Supported Backends</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="resource-plugin.html">ResourcePlugin Base Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="local.html">Local</a></li>
+<li class="toctree-l3"><a class="reference internal" href="github.html">GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gitlab.html">GitLab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="oss.html">OSS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s3.html">S3</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Developing a Custom Resource Plugin</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reference-implementation-local">Reference Implementation (<code class="docutils literal notranslate"><span class="pre">Local</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Resources_plugin</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">How to develop</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="resource-plugin.html">ResourcePlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="local.html">Local</a></li>
-<li class="toctree-l2"><a class="reference internal" href="github.html">GitHub</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gitlab.html">GitLab</a></li>
-<li class="toctree-l2"><a class="reference internal" href="oss.html">OSS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="s3.html">S3</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -85,8 +107,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">Resources_plugin</a></li>
-      <li class="breadcrumb-item active">How to develop</li>
+          <li class="breadcrumb-item"><a href="index.html">Resource Plugins</a></li>
+      <li class="breadcrumb-item active">Developing a Custom Resource Plugin</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/resources_plugin/develop.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -96,27 +118,28 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="how-to-develop">
-<h1>How to develop<a class="headerlink" href="#how-to-develop" title="Link to this heading"></a></h1>
-<p>When you want to create a new resource plugin, you need to add a new class in the module <cite>resources_plugin</cite>.</p>
-<p>The resource plugin class needs to inherit the abstract class <cite>ResourcePlugin</cite> and implement its abstract method <cite>read_file</cite> function.</p>
-<p>The parameter of the <cite>__init__</cite> function of <cite>ResourcePlugin</cite> is the prefix of STR type. You can override this function when necessary.</p>
-<p>The <cite>read_file</cite> function parameter of <cite>ResourcePlugin</cite> is the file suffix of STR type, and its return value is the file content, if it exists and is readable.</p>
-<section id="example">
-<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+  <section id="developing-a-custom-resource-plugin">
+<h1>Developing a Custom Resource Plugin<a class="headerlink" href="#developing-a-custom-resource-plugin" title="Link to this heading"></a></h1>
+<p>To add a custom resource backend, create a class in <code class="docutils literal notranslate"><span class="pre">pydolphinscheduler.resources_plugin</span></code> that
+inherits from <a class="reference internal" href="resource-plugin.html#pydolphinscheduler.core.resource_plugin.ResourcePlugin" title="pydolphinscheduler.core.resource_plugin.ResourcePlugin"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.core.resource_plugin.ResourcePlugin</span></code></a> and implements
+<code class="docutils literal notranslate"><span class="pre">read_file(suf:</span> <span class="pre">str)</span></code>.</p>
 <ul class="simple">
-<li><p>Method <cite>__init__</cite>: Initiation method with <cite>param</cite>:<cite>prefix</cite></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(prefix:</span> <span class="pre">str,</span> <span class="pre">...)</span></code> stores the base <code class="docutils literal notranslate"><span class="pre">prefix</span></code> (directory, repository URL, or bucket)
+and any backend-specific credentials.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_file(suf:</span> <span class="pre">str)</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code> combines <code class="docutils literal notranslate"><span class="pre">prefix</span></code> and the relative file path <code class="docutils literal notranslate"><span class="pre">suf</span></code> and
+returns the file content as a string.</p></li>
 </ul>
+<section id="reference-implementation-local">
+<h2>Reference Implementation (<code class="docutils literal notranslate"><span class="pre">Local</span></code>)<a class="headerlink" href="#reference-implementation-local" title="Link to this heading"></a></h2>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code> method:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>Method <cite>read_file</cite>: Get content from the given URI, The function parameter is the suffix of the file path.</p></li>
-</ul>
-<p>The file prefix has been initialized in init of the resource plugin.</p>
-<p>The prefix plus suffix is the absolute path of the file in this resource.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_file</span></code> method:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">read_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">suf</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Get the content of the file.</span>
 
@@ -126,15 +149,15 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">raise</span> <span class="n">PyResPluginException</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not found"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">R_OK</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">PyResPluginException</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"You don't have permission to access </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">suf</span><span class="si">}</span><span class="s2">"</span>
-            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">PyResPluginException</span><span class="p">(</span><span class="sa">f</span><span class="s2">"You don't have permission to access </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">prefix</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">suf</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">content</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">content</span>
 
 </pre></div>
 </div>
+</li>
+</ul>
 </section>
 </section>
 
@@ -142,14 +165,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="Resources_plugin" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="resource-plugin.html" class="btn btn-neutral float-right" title="ResourcePlugin" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="s3.html" class="btn btn-neutral float-left" title="S3" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../howto/index.html" class="btn btn-neutral float-right" title="How-To Guides" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

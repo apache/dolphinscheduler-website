@@ -18,8 +18,7 @@
 Kubernetes
 ==========
 
-
-A Kubernetes task type's example and dive into information of **PyDolphinScheduler**.
+Runs containerized workloads inside a Kubernetes cluster namespace.
 
 Example
 -------
@@ -28,14 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.kubernetes
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Kubernetes.yaml
    :start-after: # under the License.

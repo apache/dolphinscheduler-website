@@ -18,11 +18,20 @@
 Tasks
 =====
 
-In this section 
+PyDolphinScheduler provides 21 built-in task types covering scripting, SQL, control flow,
+big-data compute engines, data integration, and ML/AI pipelines:
+
+- **Core & Scripting**: ``@task`` decorator (:doc:`func_wrap`), :doc:`shell`, :doc:`sql`,
+  :doc:`hive_cli`, :doc:`python`, :doc:`http`, :doc:`sub_workflow`
+- **Control Flow & Dependencies**: :doc:`switch`, :doc:`condition`, :doc:`dependent`
+- **Big Data & Compute**: :doc:`spark`, :doc:`flink`, :doc:`map_reduce`, :doc:`procedure`,
+  :doc:`kubernetes`
+- **Data Integration & ML/AI**: :doc:`datax`, :doc:`sagemaker`, :doc:`mlflow`, :doc:`openmldb`,
+  :doc:`pytorch`, :doc:`dvc`
 
 .. toctree::
    :maxdepth: 1
-   
+
    func_wrap
    shell
    sql

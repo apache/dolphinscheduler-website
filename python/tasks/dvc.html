@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DVC &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>DVC &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,17 +15,17 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="HOWTOs" href="../howto/index.html" />
-    <link rel="prev" title="Pytorch" href="pytorch.html" /> 
+    <link rel="next" title="Resource Plugins" href="../resources_plugin/index.html" />
+    <link rel="prev" title="PyTorch" href="pytorch.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,12 +47,22 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Tasks</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="shell.html">Shell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sql.html">SQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hive_cli.html">Hive CLI</a></li>
@@ -64,17 +74,17 @@
 <li class="toctree-l2"><a class="reference internal" href="dependent.html">Dependent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="spark.html">Spark</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flink.html">Flink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">Map Reduce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">MapReduce</a></li>
 <li class="toctree-l2"><a class="reference internal" href="procedure.html">Procedure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datax.html">Datax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datax.html">DataX</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sagemaker.html">SageMaker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mlflow.html">MLflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="openmldb.html">OpenMLDB</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pytorch.html">Pytorch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">DVC</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-pydolphinscheduler.tasks.dvc">Dive Into</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-pydolphinscheduler.tasks.dvc">API Reference</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.dvc.BaseDVC"><code class="docutils literal notranslate"><span class="pre">BaseDVC</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.dvc.DVCDownload"><code class="docutils literal notranslate"><span class="pre">DVCDownload</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.dvc.DVCInit"><code class="docutils literal notranslate"><span class="pre">DVCInit</span></code></a></li>
@@ -82,16 +92,25 @@
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.dvc.DvcTaskType"><code class="docutils literal notranslate"><span class="pre">DvcTaskType</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#yaml-file-example">YAML file example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yaml-example">YAML Example</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -121,7 +140,7 @@
              
   <section id="dvc">
 <h1>DVC<a class="headerlink" href="#dvc" title="Link to this heading"></a></h1>
-<p>A DVC task type’s example and dive into information of <strong>PyDolphinScheduler</strong>.</p>
+<p>Runs Data Version Control (DVC) data-pipeline and model-versioning commands.</p>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="sd">"""A example workflow for task dvc."""</span>
@@ -160,31 +179,31 @@
 </div>
 </section>
 <section id="module-pydolphinscheduler.tasks.dvc">
-<span id="dive-into"></span><h2>Dive Into<a class="headerlink" href="#module-pydolphinscheduler.tasks.dvc" title="Link to this heading"></a></h2>
+<span id="api-reference"></span><h2>API Reference<a class="headerlink" href="#module-pydolphinscheduler.tasks.dvc" title="Link to this heading"></a></h2>
 <p>Task dvc.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.BaseDVC">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">BaseDVC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#BaseDVC"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">BaseDVC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#BaseDVC"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BatchTask</span></code></p>
 <p>Base class for dvc task.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.BaseDVC._child_task_dvc_attr">
-<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC._child_task_dvc_attr" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC._child_task_dvc_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.BaseDVC._task_custom_attr">
-<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_repository',</span> <span class="pre">'dvc_task_type'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC._task_custom_attr" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_repository',</span> <span class="pre">'dvc_task_type'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC._task_custom_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.BaseDVC.dvc_task_type">
-<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC.dvc_task_type" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC.dvc_task_type" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.BaseDVC.task_params">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">task_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC.task_params" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">task_params</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.BaseDVC.task_params" title="Link to this definition"></a></dt>
 <dd><p>Return task params.</p>
 </dd></dl>
 
@@ -192,140 +211,80 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DVCDownload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_dvc_repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_worker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DVCDownload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DVCDownload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_dvc_repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_worker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DVCDownload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pydolphinscheduler.tasks.dvc.BaseDVC" title="pydolphinscheduler.tasks.dvc.BaseDVC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDVC</span></code></a></p>
 <p>Task DVC Download object, declare behavior for DVC Download task to dolphinscheduler.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload._child_task_dvc_attr">
-<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_data_location',</span> <span class="pre">'dvc_load_save_data_path',</span> <span class="pre">'dvc_version'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload._child_task_dvc_attr" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload._downstream_task_codes">
-<span class="sig-name descname"><span class="pre">_downstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload._downstream_task_codes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload._task_relation">
-<span class="sig-name descname"><span class="pre">_task_relation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">TaskRelation</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload._task_relation" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload._timeout">
-<span class="sig-name descname"><span class="pre">_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">timedelta</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload._timeout" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload._upstream_task_codes">
-<span class="sig-name descname"><span class="pre">_upstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload._upstream_task_codes" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_data_location',</span> <span class="pre">'dvc_load_save_data_path',</span> <span class="pre">'dvc_version'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload._child_task_dvc_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCDownload.dvc_task_type">
-<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Download'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload.dvc_task_type" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Download'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCDownload.dvc_task_type" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DVCInit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DVCInit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DVCInit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DVCInit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pydolphinscheduler.tasks.dvc.BaseDVC" title="pydolphinscheduler.tasks.dvc.BaseDVC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDVC</span></code></a></p>
 <p>Task DVC Init object, declare behavior for DVC Init task to dolphinscheduler.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit._child_task_dvc_attr">
-<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_store_url'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit._child_task_dvc_attr" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit._downstream_task_codes">
-<span class="sig-name descname"><span class="pre">_downstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit._downstream_task_codes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit._task_relation">
-<span class="sig-name descname"><span class="pre">_task_relation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">TaskRelation</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit._task_relation" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit._timeout">
-<span class="sig-name descname"><span class="pre">_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">timedelta</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit._timeout" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit._upstream_task_codes">
-<span class="sig-name descname"><span class="pre">_upstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit._upstream_task_codes" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_store_url'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit._child_task_dvc_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCInit.dvc_task_type">
-<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Init</span> <span class="pre">DVC'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit.dvc_task_type" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Init</span> <span class="pre">DVC'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCInit.dvc_task_type" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DVCUpload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_worker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_dvc_repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DVCUpload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DVCUpload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_worker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_path_in_dvc_repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DVCUpload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pydolphinscheduler.tasks.dvc.BaseDVC" title="pydolphinscheduler.tasks.dvc.BaseDVC"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDVC</span></code></a></p>
 <p>Task DVC Upload object, declare behavior for DVC Upload task to dolphinscheduler.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload._child_task_dvc_attr">
-<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_data_location',</span> <span class="pre">'dvc_load_save_data_path',</span> <span class="pre">'dvc_message',</span> <span class="pre">'dvc_version'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload._child_task_dvc_attr" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload._downstream_task_codes">
-<span class="sig-name descname"><span class="pre">_downstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload._downstream_task_codes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload._task_relation">
-<span class="sig-name descname"><span class="pre">_task_relation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">TaskRelation</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload._task_relation" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload._timeout">
-<span class="sig-name descname"><span class="pre">_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">timedelta</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload._timeout" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload._upstream_task_codes">
-<span class="sig-name descname"><span class="pre">_upstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload._upstream_task_codes" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_child_task_dvc_attr</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'dvc_data_location',</span> <span class="pre">'dvc_load_save_data_path',</span> <span class="pre">'dvc_message',</span> <span class="pre">'dvc_version'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload._child_task_dvc_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DVCUpload.dvc_task_type">
-<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Upload'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload.dvc_task_type" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">dvc_task_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Upload'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DVCUpload.dvc_task_type" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DvcTaskType">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DvcTaskType</span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DvcTaskType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.dvc.</span></span><span class="sig-name descname"><span class="pre">DvcTaskType</span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/dvc.html#DvcTaskType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
 <p>Constants for dvc task type.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DvcTaskType.DOWNLOAD">
-<span class="sig-name descname"><span class="pre">DOWNLOAD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Download'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType.DOWNLOAD" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">DOWNLOAD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Download'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType.DOWNLOAD" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DvcTaskType.INIT">
-<span class="sig-name descname"><span class="pre">INIT</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Init</span> <span class="pre">DVC'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType.INIT" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">INIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Init</span> <span class="pre">DVC'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType.INIT" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.dvc.DvcTaskType.UPLOAD">
-<span class="sig-name descname"><span class="pre">UPLOAD</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Upload'</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType.UPLOAD" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">UPLOAD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Upload'</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.dvc.DvcTaskType.UPLOAD" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 </section>
-<section id="yaml-file-example">
-<h2>YAML file example<a class="headerlink" href="#yaml-file-example" title="Link to this heading"></a></h2>
+<section id="yaml-example">
+<h2>YAML Example<a class="headerlink" href="#yaml-example" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define variable `repository`</span>
 <span class="nt">repository</span><span class="p">:</span><span class="w"> </span><span class="nl">&amp;repository</span><span class="w"> </span><span class="s">"git@github.com:&lt;YOUR-NAME-OR-ORG&gt;/dvc-data-repository-example.git"</span><span class="w"> </span>
 
@@ -364,14 +323,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="pytorch.html" class="btn btn-neutral float-left" title="Pytorch" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../howto/index.html" class="btn btn-neutral float-right" title="HOWTOs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="pytorch.html" class="btn btn-neutral float-left" title="PyTorch" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../resources_plugin/index.html" class="btn btn-neutral float-right" title="Resource Plugins" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

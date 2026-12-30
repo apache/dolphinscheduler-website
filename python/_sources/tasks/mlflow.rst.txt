@@ -16,10 +16,9 @@
    under the License.
 
 MLflow
-=========
+======
 
-
-A MLflow task type's example and dive into information of **PyDolphinScheduler**.
+Orchestrates MLflow model training projects and model deployment workflows.
 
 Example
 -------
@@ -28,14 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.mlflow
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/mlflow.yaml
    :start-after: # under the License.

@@ -18,7 +18,7 @@
 DVC
 ===
 
-A DVC task type's example and dive into information of **PyDolphinScheduler**.
+Runs Data Version Control (DVC) data-pipeline and model-versioning commands.
 
 Example
 -------
@@ -27,14 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.dvc
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Dvc.yaml
    :start-after: # under the License.

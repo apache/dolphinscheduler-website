@@ -18,15 +18,12 @@
 Local
 =====
 
-`Local` is a local resource plugin for pydolphinscheduler.
+``Local`` reads task scripts and files from the local filesystem.
 
-When using a local resource plugin, you only need to add the `resource_plugin` parameter in the task subclass or workflow definition,
-such as `resource_plugin=Local("/tmp")`.
+Pass ``resource_plugin=Local("/path/to/dir")`` to a workflow or task. See :doc:`resource-plugin`
+for general usage and precedence rules.
 
-
-For the specific use of resource plugins, you can see `How to use` in :doc:`./resource-plugin`
-
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.resources_plugin.local

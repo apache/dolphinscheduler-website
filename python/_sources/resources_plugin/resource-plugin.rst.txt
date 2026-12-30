@@ -15,61 +15,52 @@
    specific language governing permissions and limitations
    under the License.
 
-ResourcePlugin
-==============
+ResourcePlugin Base Class
+=========================
 
-`ResourcePlugin` is an abstract class of resource plug-in parameters of task subclass and workflow.
-All resource plugins need to inherit and override its abstract methods.
+:class:`pydolphinscheduler.core.resource_plugin.ResourcePlugin` is the abstract base class for all
+resource plugins passed to workflows or tasks via the ``resource_plugin`` parameter.
 
-Code
-----
+Class Definition
+----------------
+
 .. literalinclude:: ../../../src/pydolphinscheduler/core/resource_plugin.py
    :start-after: [start resource_plugin_definition]
    :end-before: [end resource_plugin_definition]
 
-Dive Into
----------
-It has the following key functions.
+Key Methods
+-----------
 
-- Method `__init__`: The `__init__` function has STR type parameter `prefix`, which means the prefix of the resource.
+- ``__init__(prefix: str)``: Initializes the plugin with a base path, URL, or bucket prefix.
+  Subclasses may override this to accept credentials or backend-specific options.
 
-You can rewrite this function if necessary.
+  .. literalinclude:: ../../../src/pydolphinscheduler/core/resource_plugin.py
+     :start-after: [start init_method]
+     :end-before: [end init_method]
 
-.. literalinclude:: ../../../src/pydolphinscheduler/core/resource_plugin.py
-    :start-after: [start init_method]
-    :end-before: [end init_method]
+- ``read_file(suf: str)``: Abstract method that resolves ``prefix`` + ``suf`` and returns the
+  file's text content. Every subclass must implement this method.
 
-- Method `read_file`: Get content from the given URI, The function parameter is the suffix of the file path.
-
-The file prefix has been initialized in init of the resource plug-in.
-
-The prefix plus suffix is the absolute path of the file in this resource.
-
-It is an abstract function. You must rewrite it
-
-.. literalinclude:: ../../../src/pydolphinscheduler/core/resource_plugin.py
-    :start-after: [start abstractmethod read_file]
-    :end-before: [end abstractmethod read_file]
+  .. literalinclude:: ../../../src/pydolphinscheduler/core/resource_plugin.py
+     :start-after: [start abstractmethod read_file]
+     :end-before: [end abstractmethod read_file]
 
 .. automodule:: pydolphinscheduler.core.resource_plugin
 
-How to use
-----------
-Resource plugin can be used in task subclasses and workflows. You can use the resource plugin by adding the `resource_plugin` parameter when they are initialized.
-For example, local resource plugin, add `resource_plugin = Local("/tmp")`.
+Usage & Precedence
+------------------
 
-The resource plugin we currently support are `local`, `github`, `gitlab`, `OSS`, `S3`.
+Attach a resource plugin to either a ``Workflow`` or an individual ``Task`` via ``resource_plugin``
+(for example, ``resource_plugin=Local("/tmp")``).
 
-Here is an example.
+Currently supported built-in plugins are ``Local``, ``GitHub``, ``GitLab``, ``OSS``, and ``S3``.
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/tutorial_resource_plugin.py
    :start-after: [start workflow_declare]
    :end-before: [end task_declare]
 
-When the resource_plugin parameter is defined in both the task subclass and the workflow, the resource_plugin defined in the task subclass is used first.
+Resolution precedence:
 
-If the task subclass does not define resource_plugin, but the resource_plugin is defined in the workflow, the resource_plugin in the workflow is used.
-
-Of course, if neither the task subclass nor the workflow specifies resource_plugin, the command at this time will be executed as a script,
-
-in other words, we are forward compatible.
+1. If ``resource_plugin`` is set on the **task**, the task's plugin is used.
+2. Otherwise, if ``resource_plugin`` is set on the **workflow**, the workflow's plugin is used.
+3. If neither sets ``resource_plugin``, the task's command or script string is executed inline as usual.

@@ -18,7 +18,7 @@
 Shell
 =====
 
-A shell task type's example and dive into information of **PyDolphinScheduler**.
+Executes shell commands or scripts on a DolphinScheduler worker.
 
 Example
 -------
@@ -30,20 +30,19 @@ Example
 Resource Limit Example
 ----------------------
 
-We can add resource limit like CPU quota and max memory by passing parameters when declaring tasks.
+Specify CPU and memory quotas using ``cpu_quota`` and ``memory_max``:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/tutorial.py
    :start-after: [start resource_limit]
    :end-before: [end resource_limit]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.shell
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Shell.yaml
    :start-after: # under the License.

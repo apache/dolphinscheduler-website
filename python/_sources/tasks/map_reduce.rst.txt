@@ -15,11 +15,10 @@
    specific language governing permissions and limitations
    under the License.
 
-Map Reduce
-==========
+MapReduce
+=========
 
-
-A Map Reduce task type's example and dive into information of **PyDolphinScheduler**.
+Submits Apache Hadoop MapReduce jobs (Java JARs or Python streaming jobs).
 
 Example
 -------
@@ -28,14 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.map_reduce
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/MapReduce.yaml
    :start-after: # under the License.

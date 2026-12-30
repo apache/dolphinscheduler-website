@@ -18,9 +18,8 @@
 SQL
 ===
 
-An example for SQL task, including how to use it and the detail of it parameters.
-
-This task type can execute multiple type of database SQL, which includes
+Executes SQL queries and DML/DDL statements against a configured DolphinScheduler datasource,
+including:
 
 - MySQL
 - PostgreSQL
@@ -39,48 +38,45 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-You can see that SQL task support three ways to declare SQL, which are
+You can supply SQL to the ``sql`` parameter in two ways:
 
-- Bare SQL: Put bare SQL statement in the ``sql`` parameter, such as ``select * from table1``.
+- **Inline SQL**: Pass a SQL string directly (e.g., ``SELECT * FROM table1``).
 
-   .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sql_example.py
-      :start-after: [start bare_sql_desc]
-      :end-before: [end bare_sql_desc]
+  .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sql_example.py
+     :start-after: [start bare_sql_desc]
+     :end-before: [end bare_sql_desc]
 
-- SQL Files: .
+- **SQL Files**: Load SQL from a file via a :doc:`resource plugin <../resources_plugin/index>`.
 
-   .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sql_example.py
-      :start-after: [start sql_file_desc]
-      :end-before: [end sql_file_desc]
+  .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sql_example.py
+     :start-after: [start sql_file_desc]
+     :end-before: [end sql_file_desc]
 
-If you want to do some preparation before executing SQL, or do some clean up after executing SQL, you can use 
-``pre_statements`` and ``post_statements`` parameters to do that. Both ``pre_statements`` and ``post_statements``
-support one or multiple statements, you can assign type sequence of SQL statements to them if you want to execute
-multiple statements. But if you only need to execute one statement, you can assign a string to them.
+Use ``pre_statements`` and ``post_statements`` to run setup or cleanup statements before and after
+the main query (accepting either a single SQL string or a list of SQL strings):
 
-   .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sql_example.py
-      :start-after: [start sql_with_pre_post_desc]
-      :end-before: [end sql_with_pre_post_desc]
+.. literalinclude:: ../../../src/pydolphinscheduler/examples/task_sql_example.py
+   :start-after: [start sql_with_pre_post_desc]
+   :end-before: [end sql_with_pre_post_desc]
 
 .. note::
 
-   Parameter ``pre_statements`` and ``post_statements`` only support not query statements, such as ``create table``,
-   ``drop table``, ``update table`` currently. And also it only support bare SQL instead of SQL files now.
+   ``pre_statements`` and ``post_statements`` currently support only non-query statements (such as
+   ``CREATE TABLE``, ``DROP TABLE``, or ``UPDATE``) provided as inline SQL strings.
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.sql
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Sql.yaml
    :start-after: # under the License.
    :language: yaml
 
-example_sql.sql:
+``example_sql.sql``:
 
 .. literalinclude:: ../../../examples/yaml_define/example_sql.sql
    :start-after: */

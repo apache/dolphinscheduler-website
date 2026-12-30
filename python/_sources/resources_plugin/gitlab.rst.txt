@@ -18,29 +18,36 @@
 GitLab
 ======
 
-`GitLab` is a gitlab resource plugin for pydolphinscheduler.
+``GitLab`` reads task scripts and files from a GitLab repository.
 
-When using a gitlab resource plugin, you only need to add the `resource_plugin` parameter in the task subclass or workflow definition,
-such as `resource_plugin=GitLab(prefix="xxx")`, if it is a public repository.
+Installation
+------------
 
-If it is a private or Internal repository, you can use three ways to obtain authentication.
+Install the optional ``gitlab`` extra:
 
-The first is `Personal Access Tokens`, using `resource_plugin=GitLab(prefix="xxx", private_token="xxx")`.
+.. code-block:: bash
 
-The second method is to obtain authentication through `username` and `password`:
+   python -m pip install "apache-dolphinscheduler[gitlab]"
 
-using `resource_plugin=GitLab(prefix="xxx", username="username", password="pwd")`.
+Usage
+-----
 
-The third method is to obtain authentication through `OAuth Token`:
+For public repositories, pass ``resource_plugin=GitLab(prefix="...")``.
 
-using `resource_plugin=GitLab(prefix="xxx", oauth_token="xx")`.
+For private or internal repositories, authenticate using one of three methods:
 
-You can view this `document <https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token>`_
-when creating a `Personal Access Tokens`.
+- **Personal Access Token** (see `GitLab personal access tokens`_):
+  ``GitLab(prefix="...", private_token="<TOKEN>")``
+- **Username & Password**:
+  ``GitLab(prefix="...", username="<USER>", password="<PASSWORD>")``
+- **OAuth Token**:
+  ``GitLab(prefix="...", oauth_token="<OAUTH_TOKEN>")``
 
-For the specific use of resource plugins, you can see `How to use` in :doc:`resource-plugin`
+For general usage and precedence rules, see :doc:`resource-plugin`.
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.resources_plugin.gitlab
+
+.. _`GitLab personal access tokens`: https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token

@@ -18,8 +18,7 @@
 SageMaker
 =========
 
-
-A SageMaker task type's example and dive into information of **PyDolphinScheduler**.
+Triggers and monitors AWS SageMaker pipeline executions.
 
 Example
 -------
@@ -28,19 +27,19 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.sagemaker
 
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Sagemaker.yaml
    :start-after: # under the License.
    :language: yaml
 
-example_sagemaker_params.json:
+``example_sagemaker_params.json``:
 
 .. literalinclude:: ../../../examples/yaml_define/example_sagemaker_params.json
    :language: json

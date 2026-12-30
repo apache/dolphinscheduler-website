@@ -15,18 +15,40 @@
    specific language governing permissions and limitations
    under the License.
 
-Resources_plugin
+Resource Plugins
 ================
 
-In this section
+**Resource Plugins** allow PyDolphinScheduler to fetch task scripts, SQL queries, and configuration
+files from local directories, Git repositories, or cloud object storage at workflow definition time.
+
+Unlike DolphinScheduler's Resource Center (which distributes runtime files to workers), a Resource
+Plugin reads the referenced file content when your Python workflow script is evaluated and embeds it
+into the task definition.
+
+Supported Backends
+------------------
+
++------------+-------------------------------+-----------------------------------------------------+
+| Plugin     | Backend                       | Optional Extra                                      |
++============+===============================+=====================================================+
+| ``Local``  | Local filesystem              | Built-in                                            |
++------------+-------------------------------+-----------------------------------------------------+
+| ``GitHub`` | GitHub repositories           | Built-in                                            |
++------------+-------------------------------+-----------------------------------------------------+
+| ``GitLab`` | GitLab repositories           | ``pip install "apache-dolphinscheduler[gitlab]"``   |
++------------+-------------------------------+-----------------------------------------------------+
+| ``OSS``    | Aliyun Object Storage Service | ``pip install "apache-dolphinscheduler[oss]"``      |
++------------+-------------------------------+-----------------------------------------------------+
+| ``S3``     | Amazon S3                     | ``pip install "apache-dolphinscheduler[s3]"``       |
++------------+-------------------------------+-----------------------------------------------------+
 
 .. toctree::
    :maxdepth: 1
 
-   develop
    resource-plugin
    local
    github
    gitlab
    oss
    s3
+   develop

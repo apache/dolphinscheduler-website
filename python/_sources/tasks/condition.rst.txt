@@ -18,7 +18,8 @@
 Condition
 =========
 
-A condition task type's example and dive into information of **PyDolphinScheduler**.
+Branches workflow execution to a success or failure downstream task based on the combined
+outcome (AND/OR) of upstream tasks.
 
 Example
 -------
@@ -27,13 +28,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.condition
 
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/Condition.yaml
    :start-after: # under the License.

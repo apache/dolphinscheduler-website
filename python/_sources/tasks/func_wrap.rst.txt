@@ -15,43 +15,28 @@
    specific language governing permissions and limitations
    under the License.
 
-Python Function Decorate
-========================
+Python Function Decorator
+=========================
 
-A decorator covert Python function into pydolphinscheduler's task. Python function decorator use decorate
-:code:`@task` from :code:`from pydolphinscheduler.tasks.func_wrap import task` to convert Python function into
-a single Python task of dolphinscheduler.
+The ``@task`` decorator (:func:`pydolphinscheduler.tasks.func_wrap.task`) turns a standard Python
+function into a DolphinScheduler Python task.
 
-Because we have to covert the whole Python definition into multiple Python task in dolphinscheduler, and all of
-the seperated Python task will be executed in the different Python process, so we need to separate not only the
-python function code, but also the all variables and the imported modules related to decorated function.
+Because each decorated task runs in an isolated Python process on a DolphinScheduler worker,
+PyDolphinScheduler automatically analyzes the function's AST and bundles any referenced imports,
+global variables, and helper functions into the generated task script.
 
-For example, we decorated function ``depend_import`` in definition
+For example, given:
 
 .. code-block:: python
 
    import time
-   
+
    @task
    def depend_import():
        time.sleep(2)
 
-and we can see functon ``depend_import`` depend on other modules, it use :code:`time.sleep(2)` from module :code:`time`
-to sleep 2 seconds. So when we want to separate this function into dolphinscheduler task, need to include the imported
-:code:`time` module.
-
-which means we not only post code
-
-.. code-block:: python
-
-   def depend_import():
-       time.sleep(2)
-
-   depend_import()
-
-to dolphinscheduler Python task, we post the dependencies of this function as well, so you will see this in
-dolphinscheduler Python task to make it work. And if you use the global variables or other function in the
-decorated function, it will also including them as well.
+PyDolphinScheduler detects that ``depend_import`` uses ``time.sleep(2)`` and automatically
+prepends ``import time`` to the submitted task code:
 
 .. code-block:: python
 
@@ -62,12 +47,11 @@ decorated function, it will also including them as well.
 
    depend_import()
 
-
 .. note::
 
-   We use third party library `stmdency <https://pypi.org/project/stmdency>`_ to get the dependencies statement
-   of current function, so if you find some unexpected behavior you can report bug to `apache-dolphinscheduler`
-   or `stmdency`.
+   Dependency extraction is powered by `stmdency <https://pypi.org/project/stmdency>`_. If you
+   encounter unexpected behavior with complex closures or imports, please report an issue to
+   ``apache/dolphinscheduler-sdk-python`` or ``stmdency``.
 
 Example
 -------
@@ -76,7 +60,7 @@ Example
    :start-after: [start tutorial]
    :end-before: [end tutorial]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.func_wrap

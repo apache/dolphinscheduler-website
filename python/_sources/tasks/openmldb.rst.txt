@@ -16,10 +16,9 @@
    under the License.
 
 OpenMLDB
-=========
+========
 
-
-A OpenMLDB task type's example and dive into information of **PyDolphinScheduler**.
+Executes OpenMLDB SQL queries and feature-engineering jobs.
 
 Example
 -------
@@ -28,14 +27,13 @@ Example
    :start-after: [start workflow_declare]
    :end-before: [end workflow_declare]
 
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.openmldb
 
-
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/OpenMLDB.yaml
    :start-after: # under the License.

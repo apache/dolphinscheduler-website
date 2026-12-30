@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sub Workflow &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>Sub Workflow &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,9 +15,9 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -47,12 +47,22 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Tasks</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="func_wrap.html">Python Function Decorator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="shell.html">Shell</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sql.html">SQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hive_cli.html">Hive CLI</a></li>
@@ -60,11 +70,11 @@
 <li class="toctree-l2"><a class="reference internal" href="http.html">HTTP</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Sub Workflow</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#module-pydolphinscheduler.tasks.sub_workflow">Dive Into</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-pydolphinscheduler.tasks.sub_workflow">API Reference</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow"><code class="docutils literal notranslate"><span class="pre">SubWorkflow</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#yaml-file-example">YAML file example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yaml-example">YAML Example</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="switch.html">Switch</a></li>
@@ -72,22 +82,31 @@
 <li class="toctree-l2"><a class="reference internal" href="dependent.html">Dependent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="spark.html">Spark</a></li>
 <li class="toctree-l2"><a class="reference internal" href="flink.html">Flink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">Map Reduce</a></li>
+<li class="toctree-l2"><a class="reference internal" href="map_reduce.html">MapReduce</a></li>
 <li class="toctree-l2"><a class="reference internal" href="procedure.html">Procedure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="kubernetes.html">Kubernetes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datax.html">Datax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datax.html">DataX</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sagemaker.html">SageMaker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mlflow.html">MLflow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="openmldb.html">OpenMLDB</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pytorch.html">Pytorch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dvc.html">DVC</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -117,16 +136,15 @@
              
   <section id="sub-workflow">
 <h1>Sub Workflow<a class="headerlink" href="#sub-workflow" title="Link to this heading"></a></h1>
-<p>Task trigger exists workflow run, should make sure workflow exists in current project when you create
-sub workflow task.</p>
+<p>Triggers another workflow in the same project as a child task. The target workflow must already
+exist in DolphinScheduler before you submit the parent workflow.</p>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
-<p>we have a simple example about how to use sub workflow task, when we want to create a sub workflow task,
-we should makeh sure in already exists in current project. So the first thing we do is to create a workflow
-will be used as sub workflow task.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sub_workflow_downstream"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf_downstream</span><span class="p">,</span> <span class="n">Workflow</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"task_sub_workflow_example"</span>
-<span class="p">)</span> <span class="k">as</span> <span class="n">wf_upstream</span><span class="p">:</span>
+<p>First, create (or reference) the child workflow that will be invoked as a sub-workflow:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="p">(</span>
+    <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sub_workflow_downstream"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf_downstream</span><span class="p">,</span>
+    <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"task_sub_workflow_example"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf_upstream</span><span class="p">,</span>
+<span class="p">):</span>
     <span class="n">sub_workflow_ds_task</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"task_sub_workflow"</span><span class="p">,</span>
         <span class="n">command</span><span class="o">=</span><span class="s2">"echo 'call sub workflow success!'"</span><span class="p">,</span>
@@ -135,8 +153,8 @@ will be used as sub workflow task.</p>
     <span class="n">wf_downstream</span><span class="o">.</span><span class="n">submit</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>workflow with name <code class="docutils literal notranslate"><span class="pre">sub_workflow_upstream</span></code> would be create after we exists <code class="docutils literal notranslate"><span class="pre">submit</span></code> method.</p>
-<p>Then we create a main workflow, and the sub workflow task will connect to workflow we created before.</p>
+<p>After <code class="docutils literal notranslate"><span class="pre">submit()</span></code> completes, <code class="docutils literal notranslate"><span class="pre">sub_workflow_upstream</span></code> exists in the project. Next, define the
+<code class="docutils literal notranslate"><span class="pre">SubWorkflow</span></code> task referencing that workflow name:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">sw_task</span> <span class="o">=</span> <span class="n">SubWorkflow</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"sub_workflow"</span><span class="p">,</span>
         <span class="n">workflow_name</span><span class="o">=</span><span class="n">wf_downstream</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
@@ -144,17 +162,17 @@ will be used as sub workflow task.</p>
     <span class="p">)</span>
 </pre></div>
 </div>
-<p>Finish we can submit or run sub workflow task by <code class="docutils literal notranslate"><span class="pre">submit</span></code> or <code class="docutils literal notranslate"><span class="pre">run</span></code> method. And you can also use workflow
-already exists in current project instead of create a new one.</p>
+<p>Finally, submit or run the parent workflow. You can also reference any pre-existing workflow in the
+same project by name without recreating it.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>We could only run the workflow contains sub workflow task, and the sub workflow task will trigger the
-sub workflow run.</p>
+<p>Running the parent workflow automatically triggers execution of the referenced sub-workflow.</p>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># [start sub_workflow_declare]</span>
-<span class="k">with</span> <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sub_workflow_downstream"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf_downstream</span><span class="p">,</span> <span class="n">Workflow</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"task_sub_workflow_example"</span>
-<span class="p">)</span> <span class="k">as</span> <span class="n">wf_upstream</span><span class="p">:</span>
+<span class="k">with</span> <span class="p">(</span>
+    <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sub_workflow_downstream"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf_downstream</span><span class="p">,</span>
+    <span class="n">Workflow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"task_sub_workflow_example"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wf_upstream</span><span class="p">,</span>
+<span class="p">):</span>
     <span class="n">sub_workflow_ds_task</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"task_sub_workflow"</span><span class="p">,</span>
         <span class="n">command</span><span class="o">=</span><span class="s2">"echo 'call sub workflow success!'"</span><span class="p">,</span>
@@ -182,47 +200,27 @@ sub workflow run.</p>
 </div>
 </section>
 <section id="module-pydolphinscheduler.tasks.sub_workflow">
-<span id="dive-into"></span><h2>Dive Into<a class="headerlink" href="#module-pydolphinscheduler.tasks.sub_workflow" title="Link to this heading"></a></h2>
+<span id="api-reference"></span><h2>API Reference<a class="headerlink" href="#module-pydolphinscheduler.tasks.sub_workflow" title="Link to this heading"></a></h2>
 <p>Task sub workflow.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.sub_workflow.</span></span><span class="sig-name descname"><span class="pre">SubWorkflow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workflow_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/sub_workflow.html#SubWorkflow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.tasks.sub_workflow.</span></span><span class="sig-name descname"><span class="pre">SubWorkflow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workflow_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/sub_workflow.html#SubWorkflow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BatchTask</span></code></p>
 <p>Task SubWorkflow object, declare behavior for SubWorkflow task to dolphinscheduler.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow.get_workflow_info">
 <span class="sig-name descname"><span class="pre">get_workflow_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">workflow_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../_modules/pydolphinscheduler/tasks/sub_workflow.html#SubWorkflow.get_workflow_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow.get_workflow_info" title="Link to this definition"></a></dt>
-<dd><p>Get workflow info from java gateway, contains workflow id, name, code.</p>
+<dd><p>Get workflow info from REST API, contains workflow id, name, code.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow._downstream_task_codes">
-<span class="sig-name descname"><span class="pre">_downstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow._downstream_task_codes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow._task_custom_attr">
-<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'workflow_definition_code'}</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow._task_custom_attr" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow._task_relation">
-<span class="sig-name descname"><span class="pre">_task_relation</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">TaskRelation</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow._task_relation" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow._timeout">
-<span class="sig-name descname"><span class="pre">_timeout</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">timedelta</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow._timeout" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow._upstream_task_codes">
-<span class="sig-name descname"><span class="pre">_upstream_task_codes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow._upstream_task_codes" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_task_custom_attr</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">set</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'workflow_definition_code'}</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow._task_custom_attr" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pydolphinscheduler.tasks.sub_workflow.SubWorkflow.workflow_definition_code">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">workflow_definition_code</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow.workflow_definition_code" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">workflow_definition_code</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow.workflow_definition_code" title="Link to this definition"></a></dt>
 <dd><p>Get workflow code, a wrapper for <a class="reference internal" href="#pydolphinscheduler.tasks.sub_workflow.SubWorkflow.get_workflow_info" title="pydolphinscheduler.tasks.sub_workflow.SubWorkflow.get_workflow_info"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_workflow_info()</span></code></a>.</p>
 <p>We can not change this function name to workflow_code, because it is a keyword used in
 dolphinscheduler itself.</p>
@@ -231,8 +229,8 @@ dolphinscheduler itself.</p>
 </dd></dl>
 
 </section>
-<section id="yaml-file-example">
-<h2>YAML file example<a class="headerlink" href="#yaml-file-example" title="Link to this heading"></a></h2>
+<section id="yaml-example">
+<h2>YAML Example<a class="headerlink" href="#yaml-example" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define the workflow</span>
 <span class="nt">workflow</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"SubWorkflow"</span>
@@ -245,7 +243,7 @@ dolphinscheduler itself.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">"task_type"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"Shell"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"deps"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example_workflow</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="s">"name"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"task_3"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"command"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"echo</span><span class="nv"> </span><span class="s">task</span><span class="nv"> </span><span class="s">3"</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </pre></div>
 </div>
-<p>example_sub_workflow.yaml:</p>
+<p><code class="docutils literal notranslate"><span class="pre">example_sub_workflow.yaml</span></code>:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define the workflow</span>
 <span class="nt">workflow</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"example_workflow_for_sub_workflow"</span>
@@ -271,7 +269,7 @@ dolphinscheduler itself.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

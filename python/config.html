@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Configuration &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>Configuration &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
@@ -15,17 +15,17 @@
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=c0b14783"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/tabs.js?v=3ee01567"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API" href="api.html" />
-    <link rel="prev" title="Command Line Interface" href="cli.html" /> 
+    <link rel="next" title="Command Line Interface" href="cli.html" />
+    <link rel="prev" title="Migrating from Py4J (4.0.x) to REST API (4.1+)" href="howto/migration-py4j.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -47,31 +47,48 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-priority">Configuration Priority</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#using-environment-variables">Using Environment Variables</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#by-bash">By Bash</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#by-python-os-module">By Python OS Module</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#all-configurations-in-environment-variables">All Configurations in Environment Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#supported-environment-variables">Supported Environment Variables</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#using-configuration-file">Using Configuration File</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#export-configuration-file">Export Configuration File</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#change-configuration">Change Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#all-configurations-in-file">All Configurations in File</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-a-configuration-file">Using a Configuration File</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#initialize-the-configuration-file">Initialize the Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#read-and-update-settings">Read and Update Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#default-configuration-reference">Default Configuration Reference</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#priority">Priority</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resources_plugin</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -100,238 +117,183 @@
              
   <section id="configuration">
 <h1>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h1>
-<p>pydolphinscheduler has a built-in module setting necessary configuration to start and run your workflow code.
-You could directly use them if you only want to run a quick start or for a simple job like POC. But if you
-want to deep use pydolphinscheduler and even use it in production. You should probably need to modify and
-change the built-in configuration.</p>
-<p>We have two ways to modify the configuration:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="#using-environment-variables">Using Environment Variables</a>: The more lightweight way to modify the configuration. it is useful in
-containerization scenarios, like docker and k8s, or when you like to temporarily override configs in the
-configuration file.</p></li>
-<li><p><a class="reference internal" href="#using-configuration-file">Using Configuration File</a>: The more general way to modify the configuration. It is useful when you want
-to persist and manage configuration files in one single file.</p></li>
-</ul>
+<p><strong>PyDolphinScheduler</strong> ships with sensible built-in defaults so you can run local examples out of
+the box. For remote servers or production deployments, you can override settings using either
+<strong>environment variables</strong> or a <strong>YAML configuration file</strong>.</p>
+<section id="configuration-priority">
+<h2>Configuration Priority<a class="headerlink" href="#configuration-priority" title="Link to this heading"></a></h2>
+<p>Settings are resolved in the following order (highest precedence first):</p>
+<p><code class="docutils literal notranslate"><span class="pre">Environment</span> <span class="pre">Variables</span> <span class="pre">&gt;</span> <span class="pre">Configuration</span> <span class="pre">File</span> <span class="pre">(~/pydolphinscheduler/config.yaml)</span> <span class="pre">&gt;</span> <span class="pre">Built-in</span> <span class="pre">Defaults</span></code></p>
+<p>This allows you to keep global defaults in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> while temporarily overriding values in
+Docker containers, Kubernetes pods, or CI pipelines via environment variables.</p>
+</section>
 <section id="using-environment-variables">
 <h2>Using Environment Variables<a class="headerlink" href="#using-environment-variables" title="Link to this heading"></a></h2>
-<p>You could change the configuration by adding or modifying the operating system’s environment variables. No
-matter what way you used, as long as you can successfully modify the environment variables. We use two common
-ways, <a class="reference external" href="bybash">Bash</a> and <a class="reference external" href="bypythonosmodule">Python OS Module</a>, as examples:</p>
-<section id="by-bash">
-<h3>By Bash<a class="headerlink" href="#by-bash" title="Link to this heading"></a></h3>
-<p>Setting environment variables via <cite>Bash</cite> is the most straightforward and easiest way. We give some examples about
-how to change them by Bash.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Modify Java Gateway Address</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_JAVA_GATEWAY_ADDRESS</span><span class="o">=</span><span class="s2">"192.168.1.1"</span>
+<p>You can set environment variables in your shell or directly in Python before importing/running
+workflows.</p>
+<div class="tab-set docutils container">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">Bash</label><div class="tab-content docutils container">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set DolphinScheduler REST API URL and Access Token</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_API_URL</span><span class="o">=</span><span class="s2">"http://192.168.1.1:12345/dolphinscheduler"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;YOUR-ACCESS-TOKEN&gt;"</span>
 
-<span class="c1"># Modify Workflow Default User</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_WORKFLOW_USER</span><span class="o">=</span><span class="s2">"custom-user"</span>
+<span class="c1"># Set default workflow project</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_WORKFLOW_PROJECT</span><span class="o">=</span><span class="s2">"custom-project"</span>
 </pre></div>
 </div>
-<p>After executing the commands above, both <code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_ADDRESS</span></code> and <code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_USER</span></code> will be changed.
-The next time you execute and submit your workflow, it will submit to host <cite>192.168.1.1</cite>, and with workflow’s user
-named <cite>custom-user</cite>.</p>
-</section>
-<section id="by-python-os-module">
-<h3>By Python OS Module<a class="headerlink" href="#by-python-os-module" title="Link to this heading"></a></h3>
-<p>pydolphinscheduler is a Python API for Apache DolphinScheduler, and you could modify or add system environment
-variables via Python <code class="docutils literal notranslate"><span class="pre">os</span></code> module. In this example, we change variables as the same value as we change in
-<a class="reference external" href="bybash">Bash</a>. It will take effect the next time you run your workflow, and call workflow <code class="docutils literal notranslate"><span class="pre">run</span></code> or <code class="docutils literal notranslate"><span class="pre">submit</span></code>
-method next to <code class="docutils literal notranslate"><span class="pre">os.environ</span></code> statement.</p>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">Python</label><div class="tab-content docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="c1"># Modify Java Gateway Address</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_JAVA_GATEWAY_ADDRESS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"192.168.1.1"</span>
 
-<span class="c1"># Modify Workflow Default User</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_WORKFLOW_USER"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"custom-user"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_API_URL"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"http://192.168.1.1:12345/dolphinscheduler"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_API_TOKEN"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"&lt;YOUR-ACCESS-TOKEN&gt;"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYDS_WORKFLOW_PROJECT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"custom-project"</span>
 </pre></div>
 </div>
-</section>
-<section id="all-configurations-in-environment-variables">
-<h3>All Configurations in Environment Variables<a class="headerlink" href="#all-configurations-in-environment-variables" title="Link to this heading"></a></h3>
-<p>All environment variables as below, and you could modify their value via <a class="reference external" href="bybash">Bash</a> or <a class="reference external" href="bypythonosmodule">Python OS Module</a></p>
+</div>
+</div>
+<section id="supported-environment-variables">
+<h3>Supported Environment Variables<a class="headerlink" href="#supported-environment-variables" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Variable Section</p></th>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
 <th class="head"><p>Variable Name</p></th>
-<th class="head"><p>description</p></th>
+<th class="head"><p>Description</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td rowspan="4"><p>Java Gateway</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_AUTH_TOKEN</span></code></p></td>
-<td><p>Default Java gateway auth token, should changed to custom value when deploy in public network or in production.</p></td>
+<tr class="row-even"><td rowspan="7"><p>REST API</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code></p></td>
+<td><p>Base URL of the DolphinScheduler REST API server (default <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:12345/dolphinscheduler</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_ADDRESS</span></code></p></td>
-<td><p>Default Java gateway address, will use its value when it is set.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code></p></td>
+<td><p>Access token generated in the DolphinScheduler Web UI (recommended for production).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_PORT</span></code></p></td>
-<td><p>Default Java gateway port, will use its value when it is set.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_USERNAME</span></code></p></td>
+<td><p>Username for <code class="docutils literal notranslate"><span class="pre">/login</span></code> session authentication when <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code> is not set.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_JAVA_GATEWAY_AUTO_CONVERT</span></code></p></td>
-<td><p>Default boolean Java gateway auto convert, will use its value when it is set.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_PASSWORD</span></code></p></td>
+<td><p>Password for <code class="docutils literal notranslate"><span class="pre">/login</span></code> session authentication when <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code> is not set.</p></td>
 </tr>
-<tr class="row-even"><td rowspan="5"><p>Default User</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_NAME</span></code></p></td>
-<td><p>Default user name, will use when user’s <code class="docutils literal notranslate"><span class="pre">name</span></code> when does not specify.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_TIMEOUT</span></code></p></td>
+<td><p>HTTP request timeout in seconds (default <code class="docutils literal notranslate"><span class="pre">30</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_PASSWORD</span></code></p></td>
-<td><p>Default user password, will use when user’s <code class="docutils literal notranslate"><span class="pre">password</span></code> when does not specify.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_VERIFY_SSL</span></code></p></td>
+<td><p>Whether to verify TLS/SSL certificates (default <code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_EMAIL</span></code></p></td>
-<td><p>Default user email, will use when user’s <code class="docutils literal notranslate"><span class="pre">email</span></code> when does not specify.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_API_DIALECT</span></code></p></td>
+<td><p>API dialect: <code class="docutils literal notranslate"><span class="pre">auto</span></code> (default), <code class="docutils literal notranslate"><span class="pre">v4</span></code> (3.4+/dev), or <code class="docutils literal notranslate"><span class="pre">v3</span></code> (3.2/3.3).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_PHONE</span></code></p></td>
-<td><p>Default user phone, will use when user’s <code class="docutils literal notranslate"><span class="pre">phone</span></code> when does not specify.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_USER_STATE</span></code></p></td>
-<td><p>Default user state, will use when user’s <code class="docutils literal notranslate"><span class="pre">state</span></code> when does not specify.</p></td>
-</tr>
-<tr class="row-odd"><td rowspan="8"><p>Default Workflow</p></td>
+<tr class="row-odd"><td rowspan="6"><p>Default Workflow</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_PROJECT</span></code></p></td>
-<td><p>Default workflow project name, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">project</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_USER</span></code></p></td>
-<td><p>Default workflow user, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">user</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_QUEUE</span></code></p></td>
-<td><p>Default workflow queue, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">queue</span></code>.</p></td>
+<td><p>Default project name used when <code class="docutils literal notranslate"><span class="pre">Workflow(project=...)</span></code> is not specified.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_WORKER_GROUP</span></code></p></td>
-<td><p>Default workflow worker group, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">worker_group</span></code>.</p></td>
+<td><p>Default worker group used when <code class="docutils literal notranslate"><span class="pre">Workflow(worker_group=...)</span></code> is not specified.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_RELEASE_STATE</span></code></p></td>
-<td><p>Default workflow release state, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">release_state</span></code>.</p></td>
+<td><p>Default release state (<code class="docutils literal notranslate"><span class="pre">online</span></code> or <code class="docutils literal notranslate"><span class="pre">offline</span></code>) when <code class="docutils literal notranslate"><span class="pre">Workflow(release_state=...)</span></code> is not specified.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_TIME_ZONE</span></code></p></td>
-<td><p>Default workflow worker group, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">timezone</span></code>.</p></td>
+<td><p>Default time zone used when <code class="docutils literal notranslate"><span class="pre">Workflow(timezone=...)</span></code> is not specified (default <code class="docutils literal notranslate"><span class="pre">Asia/Shanghai</span></code>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_WARNING_TYPE</span></code></p></td>
-<td><p>Default workflow warning type, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">warning_type</span></code>.</p></td>
+<td><p>Default alert trigger (<code class="docutils literal notranslate"><span class="pre">NONE</span></code>, <code class="docutils literal notranslate"><span class="pre">SUCCESS</span></code>, <code class="docutils literal notranslate"><span class="pre">FAILURE</span></code>, <code class="docutils literal notranslate"><span class="pre">ALL</span></code>) when <code class="docutils literal notranslate"><span class="pre">warning_type</span></code> is not specified.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PYDS_WORKFLOW_EXECUTION_TYPE</span></code></p></td>
-<td><p>Default workflow execution type, will use its value when workflow does not specify the attribute <code class="docutils literal notranslate"><span class="pre">execution_type</span></code>.</p></td>
+<td><p>Default execution type (<code class="docutils literal notranslate"><span class="pre">parallel</span></code>, <code class="docutils literal notranslate"><span class="pre">SERIAL_WAIT</span></code>, <code class="docutils literal notranslate"><span class="pre">SERIAL_DISCARD</span></code>, <code class="docutils literal notranslate"><span class="pre">SERIAL_PRIORITY</span></code>).</p></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The scope of setting configuration via environment variable is in the workflow, and it will not change the
-value of the configuration file. The <a class="reference internal" href="cli.html"><span class="doc">CLI</span></a> command <code class="docutils literal notranslate"><span class="pre">config</span> <span class="pre">--get</span></code> and <code class="docutils literal notranslate"><span class="pre">config</span> <span class="pre">--set</span></code> operate
-the value of the configuration file, so the command <code class="docutils literal notranslate"><span class="pre">config</span> <span class="pre">--get</span></code> may return a different value from what
-you set in the environment variable, and command <code class="docutils literal notranslate"><span class="pre">config</span> <span class="pre">--get</span></code> will never change your environment variable.</p>
+<p>Environment variables apply only at runtime and do not modify <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>. Consequently,
+<code class="docutils literal notranslate"><span class="pre">pydolphinscheduler</span> <span class="pre">config</span> <span class="pre">--get</span></code> reads from <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> and will not reflect runtime
+environment variable overrides.</p>
 </div>
 </section>
 </section>
-<section id="using-configuration-file">
-<h2>Using Configuration File<a class="headerlink" href="#using-configuration-file" title="Link to this heading"></a></h2>
-<p>If you want to persist and manage configuration in a file instead of environment variables, or maybe you want
-want to save your configuration file to a version control system, like Git or SVN, and the way to change
-configuration by file is the best choice.</p>
-<section id="export-configuration-file">
-<h3>Export Configuration File<a class="headerlink" href="#export-configuration-file" title="Link to this heading"></a></h3>
-<p>pydolphinscheduler allows you to change the built-in configurations via CLI or editor you like. pydolphinscheduler
-integrated built-in configurations in its package, but you could also export it locally by CLI</p>
+<section id="using-a-configuration-file">
+<h2>Using a Configuration File<a class="headerlink" href="#using-a-configuration-file" title="Link to this heading"></a></h2>
+<p>If you prefer persisting settings in a file (or storing them in version control), export the
+built-in configuration template and edit it locally.</p>
+<section id="initialize-the-configuration-file">
+<h3>Initialize the Configuration File<a class="headerlink" href="#initialize-the-configuration-file" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--init
 </pre></div>
 </div>
-<p>And it will create a new YAML file in the path <cite>~/pydolphinscheduler/config.yaml</cite> by default. If you want to export
-it to another path, you should set <cite>PYDS_HOME</cite> before you run command <code class="code docutils literal notranslate"><span class="pre">pydolphinscheduler</span> <span class="pre">config</span> <span class="pre">--init</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_HOME</span><span class="o">=</span>&lt;CUSTOM_PATH&gt;
+<p>By default, this creates <code class="docutils literal notranslate"><span class="pre">~/pydolphinscheduler/config.yaml</span></code>. To store the file in a custom
+directory, set <code class="docutils literal notranslate"><span class="pre">PYDS_HOME</span></code> before running <code class="docutils literal notranslate"><span class="pre">--init</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_HOME</span><span class="o">=</span>/path/to/custom/dir
 pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--init
 </pre></div>
 </div>
-<p>After that, your configuration file will export into <cite>&lt;CUSTOM_PATH&gt;/config.yaml</cite> instead of the default path.</p>
+<p>This writes the configuration to <code class="docutils literal notranslate"><span class="pre">/path/to/custom/dir/config.yaml</span></code>.</p>
 </section>
-<section id="change-configuration">
-<h3>Change Configuration<a class="headerlink" href="#change-configuration" title="Link to this heading"></a></h3>
-<p>In section <a class="reference internal" href="#export-configuration-file">export configuration file</a> you export the configuration file locally, and as a local file, you could
-edit it with any editor you like. After you save your change in your editor, the latest configuration will work
-when you run your workflow code.</p>
-<p>You could also query or change the configuration via CLI <code class="code docutils literal notranslate"><span class="pre">config</span> <span class="pre">--get</span> <span class="pre">&lt;config&gt;</span></code> or <code class="code docutils literal notranslate"><span class="pre">config</span> <span class="pre">--get</span> <span class="pre">&lt;config&gt;</span> <span class="pre">&lt;val&gt;</span></code>.
-Both <cite>–get</cite> and <cite>–set</cite> could be called one or more times in single command, and you could only set the leaf
-node of the configuration but could get the parent configuration, there are simple examples below:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get single configuration in the leaf node,</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># java_gateway.address = 127.0.0.1</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>java_gateway.address
+<section id="read-and-update-settings">
+<h3>Read and Update Settings<a class="headerlink" href="#read-and-update-settings" title="Link to this heading"></a></h3>
+<p>You can edit <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> directly in any text editor or manage leaf keys via the <a class="reference internal" href="cli.html"><span class="doc">Command Line Interface</span></a>
+using <code class="docutils literal notranslate"><span class="pre">--get</span></code> and <code class="docutils literal notranslate"><span class="pre">--set</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Read a single leaf key</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>api.url
+<span class="c1"># api.url = http://127.0.0.1:12345/dolphinscheduler</span>
 
-<span class="c1"># Get multiple configuration in the leaf node,</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># java_gateway.address = 127.0.0.1</span>
-<span class="c1"># java_gateway.port = 25333</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>java_gateway.address<span class="w"> </span>--get<span class="w"> </span>java_gateway.port
+<span class="c1"># Read multiple keys</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>api.url<span class="w"> </span>--get<span class="w"> </span>api.timeout
 
+<span class="c1"># Read an entire section</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>api
 
-<span class="c1"># Get parent configuration which contain multiple leaf nodes,</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># java_gateway = ordereddict([('address', '127.0.0.1'), ('port', 25333), ('auto_convert', True)])</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--get<span class="w"> </span>java_gateway
+<span class="c1"># Update a single leaf key</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>api.url<span class="w"> </span>http://192.168.1.1:12345/dolphinscheduler
 
-<span class="c1"># Set single configuration,</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># Set configuration done.</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>java_gateway.address<span class="w"> </span><span class="m">192</span>.168.1.1
-
-<span class="c1"># Set multiple configuration</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># Set configuration done.</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>java_gateway.address<span class="w"> </span><span class="m">192</span>.168.1.1<span class="w"> </span>--set<span class="w"> </span>java_gateway.port<span class="w"> </span><span class="m">25334</span>
-
-<span class="c1"># Set configuration not in leaf node will fail</span>
-<span class="c1"># The output look like below:</span>
-<span class="c1"># Raise error.</span>
-pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>java_gateway<span class="w"> </span><span class="m">192</span>.168.1.1,25334,True
+<span class="c1"># Update multiple leaf keys in one command</span>
+pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>api.url<span class="w"> </span>http://192.168.1.1:12345/dolphinscheduler<span class="w"> </span>--set<span class="w"> </span>api.timeout<span class="w"> </span><span class="m">60</span>
 </pre></div>
 </div>
-<p>For more information about our CLI, you could see document <a class="reference internal" href="cli.html"><span class="doc">Command Line Interface</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">config</span> <span class="pre">--set</span></code> only accepts leaf keys (e.g., <code class="docutils literal notranslate"><span class="pre">api.url</span></code>). Passing a parent section such as
+<code class="docutils literal notranslate"><span class="pre">api</span></code> will raise an error.</p>
+</div>
 </section>
-<section id="all-configurations-in-file">
-<h3>All Configurations in File<a class="headerlink" href="#all-configurations-in-file" title="Link to this heading"></a></h3>
-<p>Here are all our configurations for pydolphinscheduler.</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting about Java gateway server</span>
-<span class="nt">java_gateway</span><span class="p">:</span>
-<span class="w">  </span><span class="c1"># Authentication token for connection from python api to python gateway server. Should be changed the default value</span>
-<span class="w">  </span><span class="c1"># when you deploy in public network.</span>
-<span class="w">  </span><span class="nt">auth_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jwUDzpLsNKEFER4*a8gruBH_GsAurNxU7A@Xc</span>
+<section id="default-configuration-reference">
+<h3>Default Configuration Reference<a class="headerlink" href="#default-configuration-reference" title="Link to this heading"></a></h3>
+<p>Below is the complete built-in <code class="docutils literal notranslate"><span class="pre">default_config.yaml</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setting about DolphinScheduler REST API server</span>
+<span class="nt">api</span><span class="p">:</span>
+<span class="w">  </span><span class="c1"># Base URL of DolphinScheduler API server</span>
+<span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://127.0.0.1:12345/dolphinscheduler</span>
 
-<span class="w">  </span><span class="c1"># The address of Python gateway server start. Set its value to `0.0.0.0` if your Python API run in different</span>
-<span class="w">  </span><span class="c1"># between Python gateway server. It could be be specific to other address like `127.0.0.1` or `localhost`</span>
-<span class="w">  </span><span class="nt">address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">  </span><span class="c1"># Access token generated from DolphinScheduler UI Security -&gt; Token manage (recommended for production)</span>
+<span class="w">  </span><span class="nt">token</span><span class="p">:</span>
 
-<span class="w">  </span><span class="c1"># The port of Python gateway server start. Define which port you could connect to Python gateway server from</span>
-<span class="w">  </span><span class="c1"># Python API models.</span>
-<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25333</span>
+<span class="w">  </span><span class="c1"># Username and password used for session login when `token` is not set</span>
+<span class="w">  </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
+<span class="w">  </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dolphinscheduler123</span>
 
-<span class="w">  </span><span class="c1"># Whether automatically convert Python objects to Java Objects. Default value is ``True``. There is some</span>
-<span class="w">  </span><span class="c1"># performance lost when set to ``True`` but for now pydolphinscheduler do not handle the convert issue between</span>
-<span class="w">  </span><span class="c1"># java and Python, mark it as TODO item in the future.</span>
-<span class="w">  </span><span class="nt">auto_convert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="c1"># Request timeout in seconds</span>
+<span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span>
 
-<span class="c1"># Setting about dolphinscheduler default value, will use the value set below if property do not set, which</span>
-<span class="c1"># including ``user``, ``workflow`` </span>
+<span class="w">  </span><span class="c1"># Whether to verify TLS/SSL certificates</span>
+<span class="w">  </span><span class="nt">verify_ssl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="w">  </span><span class="c1"># API dialect: auto, v4 (3.4+/dev), or v3 (3.2/3.3)</span>
+<span class="w">  </span><span class="nt">dialect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
+
+<span class="c1"># Setting about dolphinscheduler default value, will use the value set below if property do not set</span>
 <span class="nt">default</span><span class="p">:</span>
-<span class="w">  </span><span class="c1"># Default value for dolphinscheduler's user object</span>
-<span class="w">  </span><span class="nt">user</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">userPythonGateway</span>
-<span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">userPythonGateway</span>
-<span class="w">    </span><span class="nt">email</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">userPythonGateway@dolphinscheduler.com</span>
-<span class="w">    </span><span class="nt">tenant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tenant_pydolphin</span>
-<span class="w">    </span><span class="nt">phone</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11111111111</span>
-<span class="w">    </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="c1"># Default value for dolphinscheduler's workflow object</span>
 <span class="w">  </span><span class="nt">workflow</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">project-pydolphin</span>
-<span class="w">    </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">userPythonGateway</span>
-<span class="w">    </span><span class="nt">queue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">queuePythonGateway</span>
 <span class="w">    </span><span class="nt">worker_group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="c1"># Release state of workflow, default value is ``online`` which mean setting workflow online when it submits</span>
-<span class="w">    </span><span class="c1"># to Java gateway, if you want to set workflow offline set its value to ``offline``</span>
+<span class="w">    </span><span class="c1"># to DolphinScheduler REST API, if you want to set workflow offline set its value to ``offline``</span>
 <span class="w">    </span><span class="nt">release_state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">online</span>
 <span class="w">    </span><span class="nt">time_zone</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Asia/Shanghai</span>
 <span class="w">    </span><span class="c1"># Warning type of the workflow, default value is ``NONE`` mean do not warn user in any cases of workflow state,</span>
 <span class="w">    </span><span class="c1"># change to ``FAILURE`` if you want to warn users when workflow failed. All available enum value are</span>
-<span class="w">    </span><span class="c1"># ``NONE``, ``SUCCESS``, ``FAILURE``, ``ALL`` </span>
+<span class="w">    </span><span class="c1"># ``NONE``, ``SUCCESS``, ``FAILURE``, ``ALL``</span>
 <span class="w">    </span><span class="nt">warning_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NONE</span>
 <span class="w">    </span><span class="c1"># Default execution type about how to run multiple workflow instances, default value is ``parallel`` which</span>
 <span class="w">    </span><span class="c1"># mean run all workflow instances parallel and the other value is ``SERIAL_WAIT``, ``SERIAL_DISCARD``, ``SERIAL_PRIORITY``</span>
@@ -340,30 +302,20 @@ pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<sp
 </div>
 </section>
 </section>
-<section id="priority">
-<h2>Priority<a class="headerlink" href="#priority" title="Link to this heading"></a></h2>
-<p>We have two ways to modify the configuration and there is a built-in config in pydolphinscheduler too. It is
-very important to understand the priority of the configuration when you use them. The overview of configuration
-priority is.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Environment</span> <span class="pre">Variables</span> <span class="pre">&gt;</span> <span class="pre">Configurations</span> <span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Built-in</span> <span class="pre">Configurations</span></code></p>
-<p>This means that your setting in environment variables or configurations file will overwrite the built-in one.
-And you could temporarily modify configurations by setting environment variables without modifying the global
-config in the configuration file.</p>
-</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="cli.html" class="btn btn-neutral float-left" title="Command Line Interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api.html" class="btn btn-neutral float-right" title="API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="howto/migration-py4j.html" class="btn btn-neutral float-left" title="Migrating from Py4J (4.0.x) to REST API (4.1+)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cli.html" class="btn btn-neutral float-right" title="Command Line Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

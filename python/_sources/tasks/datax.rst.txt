@@ -15,10 +15,11 @@
    specific language governing permissions and limitations
    under the License.
 
-Datax
+DataX
 =====
 
-A DataX task type's example and dive into information of **PyDolphinScheduler**.
+Runs Alibaba DataX data-synchronization jobs between heterogeneous data sources using either
+built-in templates or custom JSON configurations.
 
 Example
 -------
@@ -30,27 +31,25 @@ Example
 Resource Limit Example
 ----------------------
 
-We can add resource limit like CPU quota and max memory by passing parameters when declaring tasks.
+Specify CPU and memory quotas using ``cpu_quota`` and ``memory_max``:
 
 .. literalinclude:: ../../../src/pydolphinscheduler/examples/task_datax_example.py
    :start-after: [start resource_limit]
    :end-before: [end resource_limit]
 
-
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.tasks.datax
 
-YAML file example
------------------
+YAML Example
+------------
 
 .. literalinclude:: ../../../examples/yaml_define/DataX.yaml
    :start-after: # under the License.
    :language: yaml
 
-
-example_datax.json:
+``example_datax.json``:
 
 .. literalinclude:: ../../../examples/yaml_define/example_datax.json
    :language: json

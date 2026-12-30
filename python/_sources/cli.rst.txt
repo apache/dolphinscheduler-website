@@ -18,18 +18,31 @@
 Command Line Interface
 ======================
 
-*PyDolphinScheduler* have mechanism call CLI(command line interface) to help user control it in Shell.
+**PyDolphinScheduler** provides the ``pydolphinscheduler`` CLI for inspecting your SDK version,
+managing configuration files, and deploying YAML workflows from the terminal.
 
-Prepare
--------
+Make sure you have :ref:`installed PyDolphinScheduler <start:installing pydolphinscheduler>` before
+running these commands.
 
-You have to :ref:`install PyDolphinScheduler <start:installing pydolphinscheduler>` first before you using
-its CLI
+Common Commands
+---------------
 
-Usage
------
+.. code-block:: bash
 
-Here is basic usage about the command line of *PyDolphinScheduler*
+   # Print the installed SDK version
+   pydolphinscheduler version
+
+   # Initialize ~/pydolphinscheduler/config.yaml
+   pydolphinscheduler config --init
+
+   # Configure a remote server URL and Access Token
+   pydolphinscheduler config --set api.url http://192.168.1.1:12345/dolphinscheduler --set api.token <YOUR-TOKEN>
+
+   # Deploy a workflow defined in YAML
+   pydolphinscheduler yaml -f tutorial.yaml
+
+CLI Reference
+-------------
 
 .. click:: pydolphinscheduler.cli.commands:cli
    :prog: pydolphinscheduler

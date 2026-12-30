@@ -18,27 +18,44 @@
 OSS
 ===
 
-`OSS` is a Aliyun OSS resource plugin for pydolphinscheduler.
+``OSS`` reads task scripts and files from Aliyun Object Storage Service (OSS).
 
-When using a OSS resource plugin, you only need to add the `resource_plugin` parameter in the task subclass or workflow definition,
-such as `resource_plugin=OSS(prefix="xxx")`, if the file is publicly readable.
+Installation
+------------
 
-When the file is private, using `resource_plugin=OSS(prefix="xxx", access_key_id="xxx", access_key_secret="xxx")`
+Install the optional ``oss`` extra:
 
-Notice
-The read permission of files in a bucket is inherited from the bucket by default. In other words, if the bucket is private,
-the files in it are also private.
+.. code-block:: bash
 
-But the read permission of the files in the bucket can be changed, in other words, the files in the private bucket can also be read publicly.
+   python -m pip install "apache-dolphinscheduler[oss]"
 
-So whether the `AccessKey` is needed depends on whether the file is private or not.
+Usage
+-----
 
-You can view this `document <https://www.alibabacloud.com/help/en/tablestore/latest/how-can-i-obtain-an-accesskey-pair>`_
-when creating a pair `AccessKey`.
+For publicly readable objects, pass ``resource_plugin=OSS(prefix="...")``.
 
-For the specific use of resource plugins, you can see `How to use` in :doc:`resource-plugin`
+For private buckets or objects, provide your Aliyun AccessKey credentials (see
+`obtaining an AccessKey pair`_):
 
-Dive Into
----------
+.. code-block:: python
+
+   resource_plugin = OSS(
+       prefix="...",
+       access_key_id="<ACCESS_KEY_ID>",
+       access_key_secret="<ACCESS_KEY_SECRET>",
+   )
+
+.. note::
+
+   Object ACLs inherit from the bucket by default, but individual objects in a private bucket can
+   still be granted public-read access. Credentials are only required when the target object is
+   not publicly readable.
+
+For general usage and precedence rules, see :doc:`resource-plugin`.
+
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.resources_plugin.OSS
+
+.. _`obtaining an AccessKey pair`: https://www.alibabacloud.com/help/en/tablestore/latest/how-can-i-obtain-an-accesskey-pair

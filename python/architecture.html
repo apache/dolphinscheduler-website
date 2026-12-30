@@ -1,0 +1,268 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/tabs.js?v=3ee01567"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Core Concepts" href="concept.html" />
+    <link rel="prev" title="Tutorial" href="tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            apache-dolphinscheduler
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="start.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#system-overview">System Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-components">Key Components</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#http-transport-dolphinclient">HTTP Transport (<code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#version-compatibility-apidialect">Version Compatibility (<code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#direct-client-usage">Direct Client Usage</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">apache-dolphinscheduler</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Architecture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/architecture.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="architecture">
+<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
+<p>PyDolphinScheduler is a pure-Python <strong>Workflow-as-Code</strong> SDK that communicates directly with
+Apache DolphinScheduler’s REST API over HTTP/HTTPS. It does <strong>not</strong> require a local JVM, Py4J,
+or a separate Python Gateway service.</p>
+<section id="system-overview">
+<h2>System Overview<a class="headerlink" href="#system-overview" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>+-----------------------------------------------------------------------+
+| User Authoring Layer                                                  |
+|   Python API (Workflow / Task)  |  @task Decorator  |  YAML Workflow  |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| Core DAG &amp; Resource Layer (pydolphinscheduler.core)                   |
+|   Workflow  |  Task  |  TaskRelation  |  ParameterHelper  | Resource  |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| Domain REST API Wrappers (pydolphinscheduler.api)                     |
+|   WorkflowAPI | ProjectAPI | ResourceAPI | DatasourceAPI | UserAPI    |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+| Unified HTTP Transport &amp; Dialect (pydolphinscheduler.client)          |
+|   DolphinClient (httpx)  &lt;---&gt;  ApiDialect (auto / v4 / v3)           |
++-----------------------------------------------------------------------+
+                                    |  HTTP / HTTPS (REST + JSON)
+                                    v
++-----------------------------------------------------------------------+
+| Apache DolphinScheduler API Server (port 12345)                       |
++-----------------------------------------------------------------------+
+</pre></div>
+</div>
+</section>
+<section id="key-components">
+<h2>Key Components<a class="headerlink" href="#key-components" title="Link to this heading"></a></h2>
+<section id="http-transport-dolphinclient">
+<h3>HTTP Transport (<code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code>)<a class="headerlink" href="#http-transport-dolphinclient" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pydolphinscheduler.client.DolphinClient</span></code> wraps <code class="docutils literal notranslate"><span class="pre">httpx.Client</span></code> to manage connections,
+authentication, request parameter cleanup, and response unwrapping:</p>
+<ul class="simple">
+<li><p><strong>Lazy Initialization</strong>: The underlying <code class="docutils literal notranslate"><span class="pre">httpx.Client</span></code> is created on first request and closed
+when used as a context manager (<code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">DolphinClient(...)</span> <span class="pre">as</span> <span class="pre">client:</span></code>) or via <code class="docutils literal notranslate"><span class="pre">client.close()</span></code>.</p></li>
+<li><p><strong>Timeouts &amp; TLS</strong>: Controlled by <code class="docutils literal notranslate"><span class="pre">api.timeout</span></code> (default <code class="docutils literal notranslate"><span class="pre">30</span></code> seconds) and <code class="docutils literal notranslate"><span class="pre">api.verify_ssl</span></code>
+(default <code class="docutils literal notranslate"><span class="pre">true</span></code>).</p></li>
+<li><p><strong>Structured Error Handling</strong>: Non-2xx HTTP responses and DolphinScheduler error envelopes
+(<code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">!=</span> <span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">!=</span> <span class="pre">true</span></code>) raise typed exceptions:</p>
+<ul>
+<li><p><a class="reference internal" href="api.html#pydolphinscheduler.exceptions.PyDSAuthException" title="pydolphinscheduler.exceptions.PyDSAuthException"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.exceptions.PyDSAuthException</span></code></a> (HTTP 401 / 403)</p></li>
+<li><p><a class="reference internal" href="api.html#pydolphinscheduler.exceptions.PyDSNotFoundException" title="pydolphinscheduler.exceptions.PyDSNotFoundException"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.exceptions.PyDSNotFoundException</span></code></a> (HTTP 404)</p></li>
+<li><p><a class="reference internal" href="api.html#pydolphinscheduler.exceptions.PyDSApiException" title="pydolphinscheduler.exceptions.PyDSApiException"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.exceptions.PyDSApiException</span></code></a> (other API or JSON errors)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="authentication">
+<h3>Authentication<a class="headerlink" href="#authentication" title="Link to this heading"></a></h3>
+<p>PyDolphinScheduler supports two authentication modes:</p>
+<ol class="arabic simple">
+<li><p><strong>Access Token (Recommended for Production)</strong>:
+Set <code class="docutils literal notranslate"><span class="pre">api.token</span></code> (or <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code>). Every request includes the <code class="docutils literal notranslate"><span class="pre">token</span></code> HTTP header.
+Generate tokens in the DolphinScheduler Web UI under <strong>Security -&gt; Token manage</strong>.</p></li>
+<li><p><strong>Username &amp; Password Session Login</strong>:
+When no token is configured, <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> authenticates via <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/login</span></code> using
+<code class="docutils literal notranslate"><span class="pre">api.username</span></code> and <code class="docutils literal notranslate"><span class="pre">api.password</span></code> (defaults to <code class="docutils literal notranslate"><span class="pre">admin</span></code> / <code class="docutils literal notranslate"><span class="pre">dolphinscheduler123</span></code> for local
+development), caches the <code class="docutils literal notranslate"><span class="pre">sessionId</span></code> cookie, and automatically re-authenticates once on HTTP 401.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike legacy Py4J versions, <code class="docutils literal notranslate"><span class="pre">Workflow.submit()</span></code> does <strong>not</strong> implicitly create <code class="docutils literal notranslate"><span class="pre">User</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Tenant</span></code> records on the server. Ensure the configured user, token, and project permissions
+already exist in DolphinScheduler.</p>
+</div>
+</section>
+<section id="version-compatibility-apidialect">
+<h3>Version Compatibility (<code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>)<a class="headerlink" href="#version-compatibility-apidialect" title="Link to this heading"></a></h3>
+<p>DolphinScheduler renamed its workflow endpoints between 3.2/3.3 and 3.4+/dev:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dialect</p></th>
+<th class="head"><p>DolphinScheduler Versions</p></th>
+<th class="head"><p>Endpoint &amp; Parameter Style</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v4</span></code></p></td>
+<td><p>3.4+ / <code class="docutils literal notranslate"><span class="pre">dev</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workflow-definition</span></code>,
+<code class="docutils literal notranslate"><span class="pre">workflowDefinitionCode</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v3</span></code></p></td>
+<td><p>3.2 / 3.3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">process-definition</span></code>,
+<code class="docutils literal notranslate"><span class="pre">processDefinitionCode</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">api.dialect</span></code> is set to <code class="docutils literal notranslate"><span class="pre">auto</span></code>: <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> starts with <code class="docutils literal notranslate"><span class="pre">v4</span></code> and, if a
+request receives HTTP 404, transparently switches to <code class="docutils literal notranslate"><span class="pre">v3</span></code> for the remainder of the session. You
+can also pin <code class="docutils literal notranslate"><span class="pre">PYDS_API_DIALECT=v3</span></code> or <code class="docutils literal notranslate"><span class="pre">v4</span></code> explicitly in <a class="reference internal" href="config.html"><span class="doc">Configuration</span></a>.</p>
+</section>
+</section>
+<section id="direct-client-usage">
+<h2>Direct Client Usage<a class="headerlink" href="#direct-client-usage" title="Link to this heading"></a></h2>
+<p>While most users interact with <a class="reference internal" href="api.html#pydolphinscheduler.core.Workflow" title="pydolphinscheduler.core.workflow.Workflow"><code class="xref py py-class docutils literal notranslate"><span class="pre">pydolphinscheduler.core.workflow.Workflow</span></code></a>, you can also
+use <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> directly for automation, inspection, or custom tooling:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">DolphinClient</span>
+
+<span class="k">with</span> <span class="n">DolphinClient</span><span class="p">(</span>
+    <span class="n">url</span><span class="o">=</span><span class="s2">"http://127.0.0.1:12345/dolphinscheduler"</span><span class="p">,</span>
+    <span class="n">token</span><span class="o">=</span><span class="s2">"&lt;YOUR-ACCESS-TOKEN&gt;"</span><span class="p">,</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">projects</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">projects</span><span class="o">.</span><span class="n">query_project_list_paging</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">projects</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="concept.html" class="btn btn-neutral float-right" title="Core Concepts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -18,21 +18,23 @@
 HTTP
 ====
 
+Sends HTTP/HTTPS requests and validates response status codes or body content.
+
 .. automodule:: pydolphinscheduler.tasks.http
 
-
-HTTP parameters
+HTTP Parameters
 ---------------
 
-In Python and YAML, ``http_params`` accepts a dictionary or an ordered list of
-entries. Use the list form to repeat a name or specify where each value goes.
-Each entry has a ``prop`` (name), a ``value`` and an ``httpParametersType``:
-``PARAMETER`` for a request parameter, ``BODY`` for a JSON body field, or
-``HEADERS`` for a request header. The previous example's spelling ``header``
-is also accepted and serialized as ``HEADERS``.
+In both Python and YAML, ``http_params`` accepts either a dictionary or an ordered list of
+entries. Use the list form when you need repeated parameter names or explicit placement. Each
+entry specifies ``prop`` (name), ``value``, and ``httpParametersType``:
 
-YAML file example
------------------
+- ``PARAMETER`` — Query/request parameter
+- ``BODY`` — JSON body field
+- ``HEADERS`` — Request header (``header`` is also accepted and normalized to ``HEADERS``)
+
+YAML Configuration
+------------------
 
 .. literalinclude:: ../../../examples/yaml_define/Http.yaml
    :start-after: # under the License.

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub &mdash; apache-dolphinscheduler 4.1.0-dev documentation</title>
+  <title>GitHub &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -15,9 +15,9 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=c0b14783"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/documentation_options.js?v=d3ae6c0b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/tabs.js?v=3ee01567"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
@@ -47,31 +47,50 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../start.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Tutorial</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../concept.html">Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../concept.html">Core Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yaml_workflow.html">YAML Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../tasks/index.html">Tasks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">HOWTOs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Resource Plugins</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#supported-backends">Supported Backends</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="resource-plugin.html">ResourcePlugin Base Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="local.html">Local</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">GitHub</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#module-pydolphinscheduler.resources_plugin.github">API Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="gitlab.html">GitLab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="oss.html">OSS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s3.html">S3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="develop.html">Developing a Custom Resource Plugin</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../howto/index.html">How-To Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Resources_plugin</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="develop.html">How to develop</a></li>
-<li class="toctree-l2"><a class="reference internal" href="resource-plugin.html">ResourcePlugin</a></li>
-<li class="toctree-l2"><a class="reference internal" href="local.html">Local</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">GitHub</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#module-pydolphinscheduler.resources_plugin.github">Dive Into</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#pydolphinscheduler.resources_plugin.github.GitHub"><code class="docutils literal notranslate"><span class="pre">GitHub</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="gitlab.html">GitLab</a></li>
-<li class="toctree-l2"><a class="reference internal" href="oss.html">OSS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="s3.html">S3</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
 </ul>
 
         </div>
@@ -88,7 +107,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">Resources_plugin</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Resource Plugins</a></li>
       <li class="breadcrumb-item active">GitHub</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/resources_plugin/github.rst.txt" rel="nofollow"> View page source</a>
@@ -101,19 +120,17 @@
              
   <section id="github">
 <h1>GitHub<a class="headerlink" href="#github" title="Link to this heading"></a></h1>
-<p><cite>GitHub</cite> is a github resource plugin for pydolphinscheduler.</p>
-<p>When using a github resource plugin, you only need to add the <cite>resource_plugin</cite> parameter in the task subclass or workflow definition,
-such as <cite>resource_plugin=GitHub(prefix=”https://github.com/xxx”, access_token=”ghpxx”)</cite>.
-The token parameter is optional. You need to add it when your repository is a private repository.</p>
-<p>You can view this <a class="reference external" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token">document</a>
-when creating a token.</p>
-<p>For the specific use of resource plugins, you can see <cite>How to use</cite> in <a class="reference internal" href="resource-plugin.html"><span class="doc">ResourcePlugin</span></a></p>
+<p><code class="docutils literal notranslate"><span class="pre">GitHub</span></code> reads task scripts and files from a GitHub repository.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">resource_plugin=GitHub(prefix=&quot;https://github.com/org/repo&quot;,</span> <span class="pre">access_token=&quot;ghp_...&quot;)</span></code> to a
+workflow or task. <code class="docutils literal notranslate"><span class="pre">access_token</span></code> is optional for public repositories and required for private ones
+(see <a class="reference external" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token">creating a personal access token</a>).</p>
+<p>For general usage and precedence rules, see <a class="reference internal" href="resource-plugin.html"><span class="doc">ResourcePlugin Base Class</span></a>.</p>
 <section id="module-pydolphinscheduler.resources_plugin.github">
-<span id="dive-into"></span><h2>Dive Into<a class="headerlink" href="#module-pydolphinscheduler.resources_plugin.github" title="Link to this heading"></a></h2>
+<span id="api-reference"></span><h2>API Reference<a class="headerlink" href="#module-pydolphinscheduler.resources_plugin.github" title="Link to this heading"></a></h2>
 <p>DolphinScheduler github resource plugin.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="pydolphinscheduler.resources_plugin.github.GitHub">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.resources_plugin.github.</span></span><span class="sig-name descname"><span class="pre">GitHub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access_token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/resources_plugin/github.html#GitHub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.resources_plugin.github.GitHub" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pydolphinscheduler.resources_plugin.github.</span></span><span class="sig-name descname"><span class="pre">GitHub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access_token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pydolphinscheduler/resources_plugin/github.html#GitHub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydolphinscheduler.resources_plugin.github.GitHub" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="resource-plugin.html#pydolphinscheduler.core.resource_plugin.ResourcePlugin" title="pydolphinscheduler.core.resource_plugin.ResourcePlugin"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourcePlugin</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Git</span></code></p>
 <p>GitHub resource plugin, a plugin for task and workflow to dolphinscheduler to read resource.</p>
 <dl class="field-list simple">
@@ -157,12 +174,12 @@ when creating a token.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.resources_plugin.github.GitHub._abc_impl">
-<span class="sig-name descname"><span class="pre">_abc_impl</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></em><a class="headerlink" href="#pydolphinscheduler.resources_plugin.github.GitHub._abc_impl" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_abc_impl</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;_abc._abc_data</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#pydolphinscheduler.resources_plugin.github.GitHub._abc_impl" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydolphinscheduler.resources_plugin.github.GitHub._git_file_info">
-<span class="sig-name descname"><span class="pre">_git_file_info</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">GitHubFileInfo</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#pydolphinscheduler.resources_plugin.github.GitHub._git_file_info" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">_git_file_info</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">GitHubFileInfo</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pydolphinscheduler.resources_plugin.github.GitHub._git_file_info" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -181,7 +198,7 @@ when creating a token.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2022, apache.</p>
+    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

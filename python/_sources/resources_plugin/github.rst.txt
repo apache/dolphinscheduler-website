@@ -18,18 +18,17 @@
 GitHub
 ======
 
-`GitHub` is a github resource plugin for pydolphinscheduler.
+``GitHub`` reads task scripts and files from a GitHub repository.
 
-When using a github resource plugin, you only need to add the `resource_plugin` parameter in the task subclass or workflow definition,
-such as `resource_plugin=GitHub(prefix="https://github.com/xxx", access_token="ghpxx")`.
-The token parameter is optional. You need to add it when your repository is a private repository.
+Pass ``resource_plugin=GitHub(prefix="https://github.com/org/repo", access_token="ghp_...")`` to a
+workflow or task. ``access_token`` is optional for public repositories and required for private ones
+(see `creating a personal access token`_).
 
-You can view this `document <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token>`_
-when creating a token.
+For general usage and precedence rules, see :doc:`resource-plugin`.
 
-For the specific use of resource plugins, you can see `How to use` in :doc:`resource-plugin`
-
-Dive Into
----------
+API Reference
+-------------
 
 .. automodule:: pydolphinscheduler.resources_plugin.github
+
+.. _`creating a personal access token`: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token

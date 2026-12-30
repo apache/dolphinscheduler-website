@@ -15,32 +15,29 @@
    specific language governing permissions and limitations
    under the License.
 
-How to develop
-==============
+Developing a Custom Resource Plugin
+===================================
 
-When you want to create a new resource plugin, you need to add a new class in the module `resources_plugin`.
+To add a custom resource backend, create a class in ``pydolphinscheduler.resources_plugin`` that
+inherits from :class:`pydolphinscheduler.core.resource_plugin.ResourcePlugin` and implements
+``read_file(suf: str)``.
 
-The resource plugin class needs to inherit the abstract class `ResourcePlugin` and implement its abstract method `read_file` function.
+- ``__init__(prefix: str, ...)`` stores the base ``prefix`` (directory, repository URL, or bucket)
+  and any backend-specific credentials.
+- ``read_file(suf: str) -> str`` combines ``prefix`` and the relative file path ``suf`` and
+  returns the file content as a string.
 
-The parameter of the `__init__` function of `ResourcePlugin` is the prefix of STR type. You can override this function when necessary.
+Reference Implementation (``Local``)
+------------------------------------
 
-The `read_file` function parameter of `ResourcePlugin` is the file suffix of STR type, and its return value is the file content, if it exists and is readable.
+- ``__init__`` method:
 
+  .. literalinclude:: ../../../src/pydolphinscheduler/resources_plugin/local.py
+     :start-after: [start init_method]
+     :end-before: [end init_method]
 
-Example
--------
-- Method `__init__`: Initiation method with `param`:`prefix`
+- ``read_file`` method:
 
-.. literalinclude:: ../../../src/pydolphinscheduler/resources_plugin/local.py
-    :start-after: [start init_method]
-    :end-before: [end init_method]
-
-- Method `read_file`: Get content from the given URI, The function parameter is the suffix of the file path.
-
-The file prefix has been initialized in init of the resource plugin.
-
-The prefix plus suffix is the absolute path of the file in this resource.
-
-.. literalinclude:: ../../../src/pydolphinscheduler/resources_plugin/local.py
-    :start-after: [start read_file_method]
-    :end-before: [end read_file_method]
+  .. literalinclude:: ../../../src/pydolphinscheduler/resources_plugin/local.py
+     :start-after: [start read_file_method]
+     :end-before: [end read_file_method]
