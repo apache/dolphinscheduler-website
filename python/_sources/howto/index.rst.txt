@@ -18,11 +18,11 @@
 How-To Guides
 =============
 
-Focused, task-oriented guides for common production setups and migration scenarios.
+Focused, task-oriented guides for common production setups and problems.
 
 .. toctree::
    :maxdepth: 2
 
    remote-submit
    multi-resources
-   migration-py4j
+   troubleshooting

@@ -186,6 +186,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -344,6 +351,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -494,8 +508,9 @@
 as referencing built-in date/time macros at runtime.</p>
 <section id="local-task-parameters">
 <h2>Local Task Parameters<a class="headerlink" href="#local-task-parameters" title="Link to this heading">#</a></h2>
-<p>Use <code class="docutils literal notranslate"><span class="pre">params</span></code> on any task to define key-value parameters that are injected into the task’s
-execution environment (for example, as <code class="docutils literal notranslate"><span class="pre">${var_name}</span></code> in a Shell task).</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">input_params</span></code> (and <code class="docutils literal notranslate"><span class="pre">output_params</span></code> for values a task passes downstream) on any task to
+define key-value parameters that are available in the task’s execution environment (for example, as
+<code class="docutils literal notranslate"><span class="pre">${var_name}</span></code> in a Shell task).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="c1"># define a parameter "a", and use it in Shell task</span>
     <span class="n">example1_input_params</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"example1_input_params"</span><span class="p">,</span>
@@ -702,7 +717,7 @@ scripts:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Shell</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"daily_report"</span><span class="p">,</span>
     <span class="n">command</span><span class="o">=</span><span class="s2">"echo Running for date $</span><span class="si">{biz_date}</span><span class="s2">"</span><span class="p">,</span>
-    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"biz_date"</span><span class="p">:</span> <span class="s2">"$[yyyy-MM-dd]"</span><span class="p">},</span>
+    <span class="n">input_params</span><span class="o">=</span><span class="p">{</span><span class="s2">"biz_date"</span><span class="p">:</span> <span class="s2">"$[yyyy-MM-dd]"</span><span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
 </div>

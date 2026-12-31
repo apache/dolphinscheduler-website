@@ -186,6 +186,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -344,6 +351,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -494,20 +508,21 @@ instance, and running your first workflow.</p>
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Python 3.10 or higher</strong> (tested on Python 3.10 through 3.15).</p></li>
-<li><p><strong>Apache DolphinScheduler 3.2+</strong>, or Docker to spin up a local standalone server.</p></li>
+<li><p><strong>Apache DolphinScheduler 2.0.0 or later</strong> (any release up to <code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code>), or Docker to
+start a local standalone server.</p></li>
 </ul>
 </section>
 <section id="installing-pydolphinscheduler">
 <h2>Installing PyDolphinScheduler<a class="headerlink" href="#installing-pydolphinscheduler" title="Link to this heading">#</a></h2>
 <p>Install the latest stable release from PyPI using <code class="docutils literal notranslate"><span class="pre">pip</span></code> or <code class="docutils literal notranslate"><span class="pre">uv</span></code>:</p>
 <div class="tab-set docutils container">
-<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">pip</label><div class="tab-content docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>apache-dolphinscheduler
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--1">uv</label><div class="tab-content docutils container">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>add<span class="w"> </span>apache-dolphinscheduler
 </pre></div>
 </div>
 </div>
-<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">uv</label><div class="tab-content docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>add<span class="w"> </span>apache-dolphinscheduler
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio" /><label class="tab-label" for="tab-set--0-input--2">pip</label><div class="tab-content docutils container">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>apache-dolphinscheduler
 </pre></div>
 </div>
 </div>
@@ -516,20 +531,6 @@ instance, and running your first workflow.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pydolphinscheduler<span class="w"> </span>version
 </pre></div>
 </div>
-<section id="optional-resource-plugin-extras">
-<h3>Optional Resource Plugin Extras<a class="headerlink" href="#optional-resource-plugin-extras" title="Link to this heading">#</a></h3>
-<p>Cloud resource plugins use optional dependencies so the core package stays lightweight. Install only
-the backends you need:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install individual cloud backends</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apache-dolphinscheduler[s3]"</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apache-dolphinscheduler[oss]"</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apache-dolphinscheduler[gitlab]"</span>
-
-<span class="c1"># Or install all optional resource plugin dependencies</span>
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apache-dolphinscheduler[all]"</span>
-</pre></div>
-</div>
-</section>
 <section id="install-from-source-development">
 <h3>Install from Source (Development)<a class="headerlink" href="#install-from-source-development" title="Link to this heading">#</a></h3>
 <p>To try unreleased features from the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch, install directly from GitHub or clone the repository:</p>
@@ -596,16 +597,23 @@ pydolphinscheduler<span class="w"> </span>config<span class="w"> </span>--set<sp
 </section>
 <section id="running-your-first-workflow">
 <h2>Running Your First Workflow<a class="headerlink" href="#running-your-first-workflow" title="Link to this heading">#</a></h2>
-<p>Download the tutorial workflow example and run it:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/apache/dolphinscheduler-sdk-python/main/src/pydolphinscheduler/examples/tutorial.py
-python<span class="w"> </span>tutorial.py
+<p>All built-in workflow examples are bundled directly in the <code class="docutils literal notranslate"><span class="pre">apache-dolphinscheduler</span></code> package.
+Run the <code class="docutils literal notranslate"><span class="pre">tutorial</span></code> example directly with the CLI:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pydolphinscheduler<span class="w"> </span>example<span class="w"> </span>run<span class="w"> </span>tutorial
+</pre></div>
+</div>
+<p>You can also list all built-in examples, inspect an example’s source code, or copy one locally
+to customize it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pydolphinscheduler<span class="w"> </span>example<span class="w"> </span>list
+pydolphinscheduler<span class="w"> </span>example<span class="w"> </span>show<span class="w"> </span>tutorial
+pydolphinscheduler<span class="w"> </span>example<span class="w"> </span>copy<span class="w"> </span>tutorial
 </pre></div>
 </div>
 <p>If your DolphinScheduler API server runs on a remote host, set <code class="docutils literal notranslate"><span class="pre">PYDS_API_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code>
-before running the script:</p>
+before running the example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_API_URL</span><span class="o">=</span><span class="s2">"http://&lt;YOUR-API-SERVER-HOST&gt;:12345/dolphinscheduler"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">PYDS_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;YOUR-ACCESS-TOKEN&gt;"</span>
-python<span class="w"> </span>tutorial.py
+pydolphinscheduler<span class="w"> </span>example<span class="w"> </span>run<span class="w"> </span>tutorial
 </pre></div>
 </div>
 <p>After the script finishes, open the DolphinScheduler Web UI and navigate to
@@ -618,6 +626,7 @@ You will see the newly created <code class="docutils literal notranslate"><span 
 <ul class="simple">
 <li><p><a class="reference internal" href="tutorial.html"><span class="doc">Tutorial</span></a> — Walk through Python API, <code class="docutils literal notranslate"><span class="pre">&#64;task</span></code> decorator, and YAML workflow examples line by line.</p></li>
 <li><p><a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> — Understand how <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> and <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code> talk to the REST API.</p></li>
+<li><p><a class="reference internal" href="howto/troubleshooting.html"><span class="doc">Troubleshooting</span></a> — Fix connection, authentication, and permission errors.</p></li>
 <li><p><a class="reference internal" href="concept.html"><span class="doc">Core Concepts</span></a> — Learn about schedules, execution types, task dependencies, task groups, and resources.</p></li>
 <li><p><a class="reference internal" href="tasks/index.html"><span class="doc">Tasks</span></a> — Explore all 21+ built-in task types.</p></li>
 <li><p><a class="reference internal" href="config.html"><span class="doc">Configuration</span></a> — Customize defaults via environment variables or <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>.</p></li>
@@ -674,7 +683,6 @@ You will see the newly created <code class="docutils literal notranslate"><span 
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-pydolphinscheduler">Installing PyDolphinScheduler</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-resource-plugin-extras">Optional Resource Plugin Extras</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-from-source-development">Install from Source (Development)</a></li>
 </ul>
 </li>

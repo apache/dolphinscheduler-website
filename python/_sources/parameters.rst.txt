@@ -24,8 +24,9 @@ as referencing built-in date/time macros at runtime.
 Local Task Parameters
 ---------------------
 
-Use ``params`` on any task to define key-value parameters that are injected into the task's
-execution environment (for example, as ``${var_name}`` in a Shell task).
+Use ``input_params`` (and ``output_params`` for values a task passes downstream) on any task to
+define key-value parameters that are available in the task's execution environment (for example, as
+``${var_name}`` in a Shell task).
 
 .. literalinclude:: ../../src/pydolphinscheduler/examples/local_parameter_example.py
    :start-after: [start parameter example]
@@ -75,7 +76,7 @@ For example, in :doc:`tutorial`:
    Shell(
        name="daily_report",
        command="echo Running for date ${biz_date}",
-       params={"biz_date": "$[yyyy-MM-dd]"},
+       input_params={"biz_date": "$[yyyy-MM-dd]"},
    )
 
 Workflow Global Parameters

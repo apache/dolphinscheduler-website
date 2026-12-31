@@ -94,9 +94,9 @@ When a workflow is scheduled frequently, a new trigger may fire before the previ
 finishes. Use ``execution_type`` to control concurrency:
 
 - ``parallel`` *(default)*: Allow multiple workflow instances to run concurrently.
-- ``serial_wait``: Queue new instances and run them sequentially in scheduled order.
-- ``serial_discard``: Discard new instances if a previous instance is still running.
-- ``serial_priority``: Queue new instances and run them sequentially by workflow priority.
+- ``SERIAL_WAIT``: Queue new instances and run them sequentially in scheduled order.
+- ``SERIAL_DISCARD``: Discard new instances if a previous instance is still running.
+- ``SERIAL_PRIORITY``: Queue new instances and run them sequentially by workflow priority.
 
 You can set ``execution_type`` directly on the workflow or globally via :doc:`config`:
 
@@ -104,7 +104,7 @@ You can set ``execution_type`` directly on the workflow or globally via :doc:`co
 
    workflow = Workflow(
        name="serial_pipeline",
-       execution_type="serial_wait",
+       execution_type="SERIAL_WAIT",
    )
 
 Alerts
@@ -174,9 +174,9 @@ example, to protect a source database from too many simultaneous ETL extract con
 
 Configure task groups with two parameters:
 
-- ``task_group_id`` *(int, default ``0``)*: Numeric ID of the task group created in the
+- ``task_group_id`` (``int``, default ``0``): Numeric ID of the task group created in the
   DolphinScheduler Web UI. ``0`` disables task group throttling.
-- ``task_group_priority`` *(int, default ``0``)*: Execution priority within the task group; higher
+- ``task_group_priority`` (``int``, default ``0``): Execution priority within the task group; higher
   values run first when slots become available.
 
 .. code-block:: python
@@ -245,9 +245,8 @@ re-uploading them, or upload standalone files using ``Resource.create_or_update_
    :doc:`howto/multi-resources` for a multi-file example, or :doc:`resources_plugin/index` to fetch
    scripts directly from Local disk, GitHub, GitLab, S3, or OSS.
 
-Authentication
---------------
+Connecting to the Server
+------------------------
 
-PyDolphinScheduler authenticates with DolphinScheduler's REST API using either an **Access Token**
-(``api.token`` / ``PYDS_API_TOKEN``, recommended for production) or **username/password** session
-login (``api.username`` / ``api.password``). See :doc:`architecture` and :doc:`config` for details.
+Workflows are sent to the DolphinScheduler API server using an Access Token or username/password
+login. See :doc:`config` for settings and :doc:`architecture` for how authentication works.

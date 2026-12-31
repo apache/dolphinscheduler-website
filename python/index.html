@@ -185,6 +185,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -345,6 +352,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -444,12 +458,25 @@
 <p><strong>PyDolphinScheduler</strong> is the official Python SDK for <a class="reference external" href="https://dolphinscheduler.apache.org">Apache DolphinScheduler</a>.
 It lets you define, schedule, and trigger workflows using clean Python code or declarative YAML
 (<em>workflow-as-code</em>), communicating directly with DolphinScheduler over its REST API.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><strong>Starting with PyDolphinScheduler 5.0.0, workflows are submitted through the DolphinScheduler REST API.</strong></p>
+<ul class="simple">
+<li><p>One release supports <strong>every DolphinScheduler version from 2.0.0 onward</strong> (up to <code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code>).
+You do not need to match SDK and server versions.</p></li>
+<li><p>The SDK detects your server automatically and picks the right <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>. Pin it with
+<code class="docutils literal notranslate"><span class="pre">api.dialect</span></code> only if you want to skip the one-time probe.</p></li>
+<li><p>Nothing extra is needed on the server: if the API server is reachable, you can submit.</p></li>
+</ul>
+</div>
+<a class="reference internal image-reference" href="_images/unified-rest-support.svg"><img alt="Python API, the &#64;task decorator and YAML workflows go through PyDolphinScheduler 5.0.0 and the REST API to DolphinScheduler 2.0.0 through 3.4.x and dev, using the DS_3_1, DS_3_2 and DS_3_3 dialects." class="align-center" src="_images/unified-rest-support.svg" style="width: 100%;" />
+</a>
 <section id="key-highlights">
 <h2>Key Highlights<a class="headerlink" href="#key-highlights" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Pythonic DAG Authoring</strong>: Define workflows with context managers, <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> dependency operators, or the <code class="docutils literal notranslate"><span class="pre">&#64;task</span></code> Python function decorator.</p></li>
 <li><p><strong>Declarative YAML Support</strong>: Author workflows in YAML with built-in macros (<code class="docutils literal notranslate"><span class="pre">$FILE</span></code>, <code class="docutils literal notranslate"><span class="pre">$WORKFLOW</span></code>, <code class="docutils literal notranslate"><span class="pre">$ENV</span></code>, <code class="docutils literal notranslate"><span class="pre">${CONFIG.*}</span></code>) and deploy them via the CLI.</p></li>
-<li><p><strong>Direct REST API Client</strong>: Communicates directly over HTTP/REST via <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> (<code class="docutils literal notranslate"><span class="pre">httpx</span></code>), with automatic version detection across DolphinScheduler <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code>–<code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code> (<code class="docutils literal notranslate"><span class="pre">DS_3_1</span></code>, <code class="docutils literal notranslate"><span class="pre">DS_3_2</span></code>, <code class="docutils literal notranslate"><span class="pre">DS_3_3</span></code> dialects).</p></li>
+<li><p><strong>One SDK for Every Server Version</strong>: Talks to the DolphinScheduler REST API over HTTP and automatically adapts to any server from <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code> through <code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code>. Nothing to install on the server side.</p></li>
 <li><p><strong>21+ Built-in Task Types</strong>: Native support for Shell, Python, SQL, Hive CLI, Spark, Flink, MapReduce, Kubernetes, HTTP, DataX, MLflow, Switch, Condition, SubWorkflow, and more.</p></li>
 <li><p><strong>Pluggable Resource Backends</strong>: Fetch scripts and SQL files directly from Local disk, GitHub, GitLab, Amazon S3, or Aliyun OSS.</p></li>
 </ul>
@@ -467,51 +494,6 @@ It lets you define, schedule, and trigger workflows using clean Python code or d
 </pre></div>
 </div>
 <p>Ready to try it? Head over to <a class="reference internal" href="start.html"><span class="doc">Getting Started</span></a> to install PyDolphinScheduler and run your first workflow in minutes.</p>
-</section>
-<section id="version-compatibility">
-<h2>Version Compatibility<a class="headerlink" href="#version-compatibility" title="Link to this heading">#</a></h2>
-<p>PyDolphinScheduler has been maintained in its own <a class="reference external" href="https://github.com/apache/dolphinscheduler-sdk-python">dedicated repository</a>
-since November 7, 2022, with an independent release cycle from Apache DolphinScheduler
-(see the <a class="reference external" href="https://lists.apache.org/thread/4z7l5l54c4d81smjlk1n8nq380p9f0oo">separation discussion</a> for background).</p>
-<p>Starting in <code class="docutils literal notranslate"><span class="pre">4.1+</span></code>, PyDolphinScheduler communicates directly with DolphinScheduler’s REST API via
-<code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> and <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>—supporting DolphinScheduler <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code> through <code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code>
-(with automatic <code class="docutils literal notranslate"><span class="pre">DS_3_1</span></code>, <code class="docutils literal notranslate"><span class="pre">DS_3_2</span></code>, and <code class="docutils literal notranslate"><span class="pre">DS_3_3</span></code> dialect detection and pre-submit task type
-validation on <code class="docutils literal notranslate"><span class="pre">3.1.0+</span></code>)—without requiring the legacy Py4J <code class="docutils literal notranslate"><span class="pre">PythonGateway</span></code> service.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>DolphinScheduler Version</p></th>
-<th class="head"><p>PyDolphinScheduler Version</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>&gt;= 2.0.0 (2.0.x – dev)</p></td>
-<td><p>&gt;= 4.1.0</p></td>
-<td><p>Direct REST API (auto <code class="docutils literal notranslate"><span class="pre">3.1</span></code> / <code class="docutils literal notranslate"><span class="pre">3.2</span></code> / <code class="docutils literal notranslate"><span class="pre">3.3</span></code>)</p></td>
-</tr>
-<tr class="row-odd"><td><p>&gt;= 3.1.5, &lt; 3.2.0</p></td>
-<td><p>&gt;= 4.0.4, &lt; 4.1.0</p></td>
-<td><p>Legacy Py4J gateway</p></td>
-</tr>
-<tr class="row-even"><td><p>&gt;= 3.1.2, &lt; 3.1.4</p></td>
-<td><p>&gt;= 4.0.0, &lt; 4.0.3</p></td>
-<td><p>First independent release (Py4J)</p></td>
-</tr>
-<tr class="row-odd"><td><p>3.1.0 – 3.1.1</p></td>
-<td><p>3.1.0</p></td>
-<td><p>Pre-separation (matched server version)</p></td>
-</tr>
-<tr class="row-even"><td><p>3.0.0 – 3.0.x</p></td>
-<td><p>3.0.0 / 3.0.1</p></td>
-<td><p>Pre-separation (matched server version)</p></td>
-</tr>
-<tr class="row-odd"><td><p>2.0.5 – 2.0.x</p></td>
-<td><p>2.0.5 / 2.0.6</p></td>
-<td><p>Pre-separation (matched server version)</p></td>
-</tr>
-</tbody>
-</table>
-</div>
 <div class="toctree-wrapper compound">
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
@@ -528,27 +510,7 @@ validation on <code class="docutils literal notranslate"><span class="pre">3.1.0
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tasks/func_wrap.html">Python Function Decorator</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/shell.html">Shell</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/sql.html">SQL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/hive_cli.html">Hive CLI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/python.html">Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/http.html">HTTP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/sub_workflow.html">Sub Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/switch.html">Switch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/condition.html">Condition</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/dependent.html">Dependent</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/spark.html">Spark</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/flink.html">Flink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/map_reduce.html">MapReduce</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/procedure.html">Procedure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/kubernetes.html">Kubernetes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/datax.html">DataX</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/sagemaker.html">SageMaker</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/mlflow.html">MLflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/openmldb.html">OpenMLDB</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/pytorch.html">PyTorch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tasks/dvc.html">DVC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tasks/index.html#common-task-options">Common Task Options</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a><ul>
@@ -558,13 +520,18 @@ validation on <code class="docutils literal notranslate"><span class="pre">3.1.0
 <li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="howto/remote-submit.html">Submit Workflows to a Remote Server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="howto/multi-resources.html">Upload and Use Multiple Resources</a></li>
-<li class="toctree-l2"><a class="reference internal" href="howto/migration-py4j.html">Migrating from Py4J (4.0.x) to REST API (4.1+)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="howto/troubleshooting.html">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="reference.html">Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="config.html">Configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="deprecated.html">Deprecated</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="deprecated.html#version-compatibility">Version Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deprecated.html#migrating-from-4-0-x-py4j-to-5-0">Migrating from 4.0.x (Py4J) to 5.0+</a></li>
 </ul>
 </li>
 </ul>
@@ -621,7 +588,6 @@ validation on <code class="docutils literal notranslate"><span class="pre">3.1.0
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">PyDolphinScheduler</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-highlights">Key Highlights</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hello-world">Hello World</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-compatibility">Version Compatibility</a></li>
 </ul>
 </li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#indices-and-tables">Indices and tables</a></li>

@@ -41,6 +41,12 @@ Common Commands
    # Deploy a workflow defined in YAML
    pydolphinscheduler yaml -f tutorial.yaml
 
+   # List, inspect, copy, or run built-in workflow examples
+   pydolphinscheduler example list
+   pydolphinscheduler example show tutorial
+   pydolphinscheduler example copy tutorial
+   pydolphinscheduler example run tutorial
+
 CLI Reference
 -------------
 

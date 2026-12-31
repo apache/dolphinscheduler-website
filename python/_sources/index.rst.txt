@@ -22,12 +22,27 @@ PyDolphinScheduler
 It lets you define, schedule, and trigger workflows using clean Python code or declarative YAML
 (*workflow-as-code*), communicating directly with DolphinScheduler over its REST API.
 
+.. important::
+
+   **Starting with PyDolphinScheduler 5.0.0, workflows are submitted through the DolphinScheduler REST API.**
+
+   - One release supports **every DolphinScheduler version from 2.0.0 onward** (up to ``3.4.x`` / ``dev``).
+     You do not need to match SDK and server versions.
+   - The SDK detects your server automatically and picks the right ``ApiDialect``. Pin it with
+     ``api.dialect`` only if you want to skip the one-time probe.
+   - Nothing extra is needed on the server: if the API server is reachable, you can submit.
+
+.. image:: _static/unified-rest-support.svg
+   :alt: Python API, the @task decorator and YAML workflows go through PyDolphinScheduler 5.0.0 and the REST API to DolphinScheduler 2.0.0 through 3.4.x and dev, using the DS_3_1, DS_3_2 and DS_3_3 dialects.
+   :align: center
+   :width: 100%
+
 Key Highlights
 --------------
 
 - **Pythonic DAG Authoring**: Define workflows with context managers, ``>>`` / ``<<`` dependency operators, or the ``@task`` Python function decorator.
 - **Declarative YAML Support**: Author workflows in YAML with built-in macros (``$FILE``, ``$WORKFLOW``, ``$ENV``, ``${CONFIG.*}``) and deploy them via the CLI.
-- **Direct REST API Client**: Communicates directly over HTTP/REST via ``DolphinClient`` (``httpx``), with automatic version detection across DolphinScheduler ``2.0.0``–``3.4.x`` / ``dev`` (``DS_3_1``, ``DS_3_2``, ``DS_3_3`` dialects).
+- **One SDK for Every Server Version**: Talks to the DolphinScheduler REST API over HTTP and automatically adapts to any server from ``2.0.0`` through ``3.4.x`` / ``dev``. Nothing to install on the server side.
 - **21+ Built-in Task Types**: Native support for Shell, Python, SQL, Hive CLI, Spark, Flink, MapReduce, Kubernetes, HTTP, DataX, MLflow, Switch, Condition, SubWorkflow, and more.
 - **Pluggable Resource Backends**: Fetch scripts and SQL files directly from Local disk, GitHub, GitLab, Amazon S3, or Aliyun OSS.
 
@@ -47,34 +62,6 @@ Hello World
 
 Ready to try it? Head over to :doc:`start` to install PyDolphinScheduler and run your first workflow in minutes.
 
-Version Compatibility
----------------------
-
-PyDolphinScheduler has been maintained in its own `dedicated repository <https://github.com/apache/dolphinscheduler-sdk-python>`_
-since November 7, 2022, with an independent release cycle from Apache DolphinScheduler
-(see the `separation discussion <https://lists.apache.org/thread/4z7l5l54c4d81smjlk1n8nq380p9f0oo>`_ for background).
-
-Starting in ``4.1+``, PyDolphinScheduler communicates directly with DolphinScheduler's REST API via
-``DolphinClient`` and ``ApiDialect``—supporting DolphinScheduler ``2.0.0`` through ``3.4.x`` / ``dev``
-(with automatic ``DS_3_1``, ``DS_3_2``, and ``DS_3_3`` dialect detection and pre-submit task type
-validation on ``3.1.0+``)—without requiring the legacy Py4J ``PythonGateway`` service.
-
-+--------------------------+----------------------------+---------------------------------------------------+
-| DolphinScheduler Version | PyDolphinScheduler Version | Notes                                             |
-+==========================+============================+===================================================+
-| >= 2.0.0 (2.0.x – dev)   | >= 4.1.0                   | Direct REST API (auto ``3.1`` / ``3.2`` / ``3.3``)|
-+--------------------------+----------------------------+---------------------------------------------------+
-| >= 3.1.5, < 3.2.0        | >= 4.0.4, < 4.1.0          | Legacy Py4J gateway                               |
-+--------------------------+----------------------------+---------------------------------------------------+
-| >= 3.1.2, < 3.1.4        | >= 4.0.0, < 4.0.3          | First independent release (Py4J)                  |
-+--------------------------+----------------------------+---------------------------------------------------+
-| 3.1.0 – 3.1.1            | 3.1.0                      | Pre-separation (matched server version)           |
-+--------------------------+----------------------------+---------------------------------------------------+
-| 3.0.0 – 3.0.x            | 3.0.0 / 3.0.1              | Pre-separation (matched server version)           |
-+--------------------------+----------------------------+---------------------------------------------------+
-| 2.0.5 – 2.0.x            | 2.0.5 / 2.0.6              | Pre-separation (matched server version)           |
-+--------------------------+----------------------------+---------------------------------------------------+
-
 .. toctree::
    :maxdepth: 2
    :caption: Documentation
@@ -85,6 +72,7 @@ validation on ``3.1.0+``)—without requiring the legacy Py4J ``PythonGateway`` 
    resources_plugin/index
    howto/index
    reference
+   deprecated
 
 Indices and tables
 ==================

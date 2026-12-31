@@ -186,6 +186,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -344,6 +351,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
           
@@ -490,9 +504,9 @@
                   
   <section id="architecture">
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">#</a></h1>
-<p>PyDolphinScheduler is a pure-Python <strong>Workflow-as-Code</strong> SDK that communicates directly with
-Apache DolphinScheduler’s REST API over HTTP/HTTPS. It does <strong>not</strong> require a local JVM, Py4J,
-or a separate Python Gateway service.</p>
+<p>PyDolphinScheduler is a pure-Python <strong>Workflow-as-Code</strong> SDK. It turns your Python or YAML workflow
+definitions into calls to Apache DolphinScheduler’s REST API over HTTP/HTTPS, so the only thing it
+needs from the server is a reachable API endpoint.</p>
 <section id="system-overview">
 <h2>System Overview<a class="headerlink" href="#system-overview" title="Link to this heading">#</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>+-----------------------------------------------------------------------+
@@ -560,15 +574,16 @@ development), caches the <code class="docutils literal notranslate"><span class=
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Unlike legacy Py4J versions, <code class="docutils literal notranslate"><span class="pre">Workflow.submit()</span></code> does <strong>not</strong> implicitly create <code class="docutils literal notranslate"><span class="pre">User</span></code> or
-<code class="docutils literal notranslate"><span class="pre">Tenant</span></code> records on the server. Ensure the configured user, token, and project permissions
-already exist in DolphinScheduler.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Workflow.submit()</span></code> does <strong>not</strong> create <code class="docutils literal notranslate"><span class="pre">User</span></code> or <code class="docutils literal notranslate"><span class="pre">Tenant</span></code> records on the server. Make sure
+the configured user (or token owner) already exists, has a tenant, and has permission on the
+target project.</p>
 </div>
 </section>
-<section id="version-compatibility-apidialect">
-<h3>Version Compatibility (<code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>)<a class="headerlink" href="#version-compatibility-apidialect" title="Link to this heading">#</a></h3>
-<p>DolphinScheduler evolved its REST API paths, resource endpoints, and sub-workflow contracts across
-major releases. <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code> consolidates <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code> through <code class="docutils literal notranslate"><span class="pre">dev</span></code> into three protocol milestones:</p>
+<section id="server-versions-apidialect">
+<h3>Server Versions (<code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>)<a class="headerlink" href="#server-versions-apidialect" title="Link to this heading">#</a></h3>
+<p>The DolphinScheduler REST API changed its paths, resource endpoints, and sub-workflow contracts across
+releases. You do not need to handle this yourself: <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code> groups every version from <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code>
+through <code class="docutils literal notranslate"><span class="pre">dev</span></code> into three protocol milestones, and the SDK picks the right one for your server:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Dialect</p></th>
@@ -577,20 +592,17 @@ major releases. <code class="docutils literal notranslate"><span class="pre">Api
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DS_3_3</span></code>
-(<code class="docutils literal notranslate"><span class="pre">3.3</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DS_3_3</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3.3.0-alpha</span></code> – <code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / dev</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">workflow-definition</span></code>, <code class="docutils literal notranslate"><span class="pre">workflowDefinitionCode</span></code>,
 <code class="docutils literal notranslate"><span class="pre">SUB_WORKFLOW</span></code>, <code class="docutils literal notranslate"><span class="pre">fullName</span></code>-based resource updates</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DS_3_2</span></code>
-(<code class="docutils literal notranslate"><span class="pre">3.2</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DS_3_2</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">3.2.0</span></code> – <code class="docutils literal notranslate"><span class="pre">3.2.2</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">process-definition</span></code>, <code class="docutils literal notranslate"><span class="pre">processDefinitionCode</span></code>,
 <code class="docutils literal notranslate"><span class="pre">SUB_PROCESS</span></code>, <code class="docutils literal notranslate"><span class="pre">fullName</span></code> + <code class="docutils literal notranslate"><span class="pre">tenantCode</span></code> resources</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DS_3_1</span></code>
-(<code class="docutils literal notranslate"><span class="pre">3.1</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DS_3_1</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">2.0.0</span></code> – <code class="docutils literal notranslate"><span class="pre">3.1.9</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">process-definition</span></code> (requires <code class="docutils literal notranslate"><span class="pre">tenantCode</span></code>),
 <code class="docutils literal notranslate"><span class="pre">SUB_PROCESS</span></code>, <code class="docutils literal notranslate"><span class="pre">pid</span></code> / <code class="docutils literal notranslate"><span class="pre">{id}</span></code>-based resource APIs</p></td>
@@ -602,8 +614,8 @@ major releases. <code class="docutils literal notranslate"><span class="pre">Api
 lifecycle (querying <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ui-plugins/query-product-info</span></code> for exact version mapping on <code class="docutils literal notranslate"><span class="pre">3.3+</span></code>, and
 falling back to <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/resources/list?type=FILE</span></code> to distinguish <code class="docutils literal notranslate"><span class="pre">3.2</span></code> from <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">3.1</span></code>) and caches
 the resolved dialect with zero per-request retries.</p>
-<p>You can also pin any DolphinScheduler version <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">2.0</span></code> explicitly (for example
-<code class="docutils literal notranslate"><span class="pre">PYDS_API_DIALECT=3.1.9</span></code>, <code class="docutils literal notranslate"><span class="pre">3.2</span></code>, or <code class="docutils literal notranslate"><span class="pre">3.4.3</span></code>) in <a class="reference internal" href="config.html"><span class="doc">Configuration</span></a> to skip probing.</p>
+<p>To skip the probe, set <code class="docutils literal notranslate"><span class="pre">api.dialect</span></code> (or <code class="docutils literal notranslate"><span class="pre">PYDS_API_DIALECT</span></code>) to your server version, for example
+<code class="docutils literal notranslate"><span class="pre">3.1.9</span></code>, <code class="docutils literal notranslate"><span class="pre">3.2</span></code>, or <code class="docutils literal notranslate"><span class="pre">3.4.3</span></code>. See <a class="reference internal" href="config.html"><span class="doc">Configuration</span></a>.</p>
 <p>Additionally, on DolphinScheduler <code class="docutils literal notranslate"><span class="pre">3.1.0+</span></code>, <code class="docutils literal notranslate"><span class="pre">Workflow.submit()</span></code> queries
 <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/favourite/taskTypes</span></code> before issuing write requests and raises <code class="xref py py-class docutils literal notranslate"><span class="pre">PyDSParamException</span></code>
 early if any task in the DAG is not supported by the target server.</p>
@@ -677,7 +689,7 @@ use <code class="docutils literal notranslate"><span class="pre">DolphinClient</
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-components">Key Components</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-transport-dolphinclient">HTTP Transport (<code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code>)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authentication">Authentication</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#version-compatibility-apidialect">Version Compatibility (<code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#server-versions-apidialect">Server Versions (<code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>)</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#direct-client-usage">Direct Client Usage</a></li>

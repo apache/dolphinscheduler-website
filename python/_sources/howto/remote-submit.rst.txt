@@ -20,7 +20,8 @@ Submit Workflows to a Remote Server
 
 Because **PyDolphinScheduler** communicates with Apache DolphinScheduler over HTTP/REST, you can
 author and test workflow scripts on your laptop or in CI/CD and submit them to a remote
-DolphinScheduler API server without installing Java or Py4J locally.
+DolphinScheduler API server. The only requirement on your machine is Python and network access to
+the API server.
 
 Option 1: Persist Settings in ``config.yaml``
 ---------------------------------------------

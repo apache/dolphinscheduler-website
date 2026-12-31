@@ -29,7 +29,7 @@ PyDolphinScheduler supports three authoring styles depending on your use case:
 
 - **Python API (Traditional)**: The most flexible approach, supporting all :doc:`built-in task types <tasks/index>`
   (Shell, SQL, Spark, Flink, HTTP, Switch, and more).
-- **Task Decorator (``@task``)**: Turns plain Python functions into DolphinScheduler tasks. Ideal when
+- **Task Decorator** (``@task``): Turns plain Python functions into DolphinScheduler tasks. Ideal when
   your pipeline consists purely of Python functions or you are migrating existing Python scripts.
 - **YAML File**: Declarative workflow definitions deployed via the CLI
   (``pydolphinscheduler yaml -f tutorial.yaml``). See :doc:`yaml_workflow` for full details and template macros.
@@ -214,11 +214,11 @@ Defining a workflow in Python is local until you send it to the DolphinScheduler
         name: "tutorial"
         run: true
 
-Run the script from your terminal:
+Run the built-in ``tutorial`` example directly from your terminal (or run your own script with ``python tutorial.py``):
 
 .. code-block:: bash
 
-   python tutorial.py
+   pydolphinscheduler example run tutorial
 
 Resulting DAG
 -------------

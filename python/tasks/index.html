@@ -186,6 +186,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -341,6 +348,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../deprecated.html">
+    Deprecated
   </a>
 </li>
 
@@ -515,6 +529,73 @@ big-data compute engines, data integration, and ML/AI pipelines:</p>
 <li><p><strong>Data Integration &amp; ML/AI</strong>: <a class="reference internal" href="datax.html"><span class="doc">DataX</span></a>, <a class="reference internal" href="sagemaker.html"><span class="doc">SageMaker</span></a>, <a class="reference internal" href="mlflow.html"><span class="doc">MLflow</span></a>, <a class="reference internal" href="openmldb.html"><span class="doc">OpenMLDB</span></a>,
 <a class="reference internal" href="pytorch.html"><span class="doc">PyTorch</span></a>, <a class="reference internal" href="dvc.html"><span class="doc">DVC</span></a></p></li>
 </ul>
+<section id="common-task-options">
+<h2>Common Task Options<a class="headerlink" href="#common-task-options" title="Link to this heading">#</a></h2>
+<p>Every task type accepts the following keyword arguments in addition to its own parameters:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 20.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Free-text description shown in the Web UI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">worker_group</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">default.workflow.worker_group</span></code></p></td>
+<td><p>Worker group that runs the task.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">environment_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>DolphinScheduler environment (for example a conda or JDK setup) used by the task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">task_priority</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MEDIUM</span></code></p></td>
+<td><p>Scheduling priority of the task instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fail_retry_times</span></code> / <code class="docutils literal notranslate"><span class="pre">fail_retry_interval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>How many times to retry after a failure, and the wait between retries in minutes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delay_time</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Minutes to wait before the task starts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code> / <code class="docutils literal notranslate"><span class="pre">timeout_notify_strategy</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Maximum run time (a <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> or minutes) and what to do when it is exceeded.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">task_group_id</span></code> / <code class="docutils literal notranslate"><span class="pre">task_group_priority</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Limit parallelism through a task group. See <a class="reference internal" href="../concept.html#task-groups"><span class="std std-ref">Task Groups</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resource_list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Resource Center files downloaded to the worker. See <a class="reference internal" href="../concept.html#resource-files"><span class="std std-ref">Resource Files</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resource_plugin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Load the script from Local, GitHub, GitLab, S3, or OSS. See <a class="reference internal" href="../resources_plugin/index.html"><span class="doc">Resource Plugins</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_params</span></code> / <code class="docutils literal notranslate"><span class="pre">output_params</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Local input and output parameters, as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">value}</span></code>. See <a class="reference internal" href="../parameters.html"><span class="doc">Parameters &amp; Variables</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">SubProcess</span></code> is a deprecated alias of <a class="reference internal" href="sub_workflow.html"><span class="doc">Sub Workflow</span></a>; use <code class="docutils literal notranslate"><span class="pre">SubWorkflow</span></code> in new code.</p>
+</div>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="func_wrap.html">Python Function Decorator</a></li>
@@ -540,6 +621,7 @@ big-data compute engines, data integration, and ML/AI pipelines:</p>
 <li class="toctree-l1"><a class="reference internal" href="dvc.html">DVC</a></li>
 </ul>
 </div>
+</section>
 </section>
 
 
@@ -580,6 +662,18 @@ big-data compute engines, data integration, and ML/AI pipelines:</p>
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-task-options">Common Task Options</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

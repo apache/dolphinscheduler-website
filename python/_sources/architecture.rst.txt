@@ -18,9 +18,9 @@
 Architecture
 ============
 
-PyDolphinScheduler is a pure-Python **Workflow-as-Code** SDK that communicates directly with
-Apache DolphinScheduler's REST API over HTTP/HTTPS. It does **not** require a local JVM, Py4J,
-or a separate Python Gateway service.
+PyDolphinScheduler is a pure-Python **Workflow-as-Code** SDK. It turns your Python or YAML workflow
+definitions into calls to Apache DolphinScheduler's REST API over HTTP/HTTPS, so the only thing it
+needs from the server is a reachable API endpoint.
 
 System Overview
 ---------------
@@ -90,27 +90,28 @@ PyDolphinScheduler supports two authentication modes:
 
 .. note::
 
-   Unlike legacy Py4J versions, ``Workflow.submit()`` does **not** implicitly create ``User`` or
-   ``Tenant`` records on the server. Ensure the configured user, token, and project permissions
-   already exist in DolphinScheduler.
+   ``Workflow.submit()`` does **not** create ``User`` or ``Tenant`` records on the server. Make sure
+   the configured user (or token owner) already exists, has a tenant, and has permission on the
+   target project.
 
-Version Compatibility (``ApiDialect``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Server Versions (``ApiDialect``)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-DolphinScheduler evolved its REST API paths, resource endpoints, and sub-workflow contracts across
-major releases. ``ApiDialect`` consolidates ``2.0.0`` through ``dev`` into three protocol milestones:
+The DolphinScheduler REST API changed its paths, resource endpoints, and sub-workflow contracts across
+releases. You do not need to handle this yourself: ``ApiDialect`` groups every version from ``2.0.0``
+through ``dev`` into three protocol milestones, and the SDK picks the right one for your server:
 
 +-------------+-----------------------------------+-------------------------------------------------------------+
 | Dialect     | DolphinScheduler Versions         | Endpoint, Resource & SubWorkflow Contract                   |
 +=============+===================================+=============================================================+
 | ``DS_3_3``  | ``3.3.0-alpha`` – ``3.4.x`` / dev | ``workflow-definition``, ``workflowDefinitionCode``,        |
-| (``3.3``)   |                                   | ``SUB_WORKFLOW``, ``fullName``-based resource updates       |
+|             |                                   | ``SUB_WORKFLOW``, ``fullName``-based resource updates       |
 +-------------+-----------------------------------+-------------------------------------------------------------+
 | ``DS_3_2``  | ``3.2.0`` – ``3.2.2``             | ``process-definition``, ``processDefinitionCode``,          |
-| (``3.2``)   |                                   | ``SUB_PROCESS``, ``fullName`` + ``tenantCode`` resources    |
+|             |                                   | ``SUB_PROCESS``, ``fullName`` + ``tenantCode`` resources    |
 +-------------+-----------------------------------+-------------------------------------------------------------+
 | ``DS_3_1``  | ``2.0.0`` – ``3.1.9``             | ``process-definition`` (requires ``tenantCode``),           |
-| (``3.1``)   |                                   | ``SUB_PROCESS``, ``pid`` / ``{id}``-based resource APIs     |
+|             |                                   | ``SUB_PROCESS``, ``pid`` / ``{id}``-based resource APIs     |
 +-------------+-----------------------------------+-------------------------------------------------------------+
 
 By default, ``api.dialect`` is set to ``auto``: ``DolphinClient`` probes the server once per client
@@ -118,8 +119,8 @@ lifecycle (querying ``GET /ui-plugins/query-product-info`` for exact version map
 falling back to ``GET /resources/list?type=FILE`` to distinguish ``3.2`` from ``<= 3.1``) and caches
 the resolved dialect with zero per-request retries.
 
-You can also pin any DolphinScheduler version ``>= 2.0`` explicitly (for example
-``PYDS_API_DIALECT=3.1.9``, ``3.2``, or ``3.4.3``) in :doc:`config` to skip probing.
+To skip the probe, set ``api.dialect`` (or ``PYDS_API_DIALECT``) to your server version, for example
+``3.1.9``, ``3.2``, or ``3.4.3``. See :doc:`config`.
 
 Additionally, on DolphinScheduler ``3.1.0+``, ``Workflow.submit()`` queries
 ``GET /favourite/taskTypes`` before issuing write requests and raises :class:`PyDSParamException`

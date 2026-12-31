@@ -29,6 +29,56 @@ big-data compute engines, data integration, and ML/AI pipelines:
 - **Data Integration & ML/AI**: :doc:`datax`, :doc:`sagemaker`, :doc:`mlflow`, :doc:`openmldb`,
   :doc:`pytorch`, :doc:`dvc`
 
+Common Task Options
+-------------------
+
+Every task type accepts the following keyword arguments in addition to its own parameters:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 20 55
+
+   * - Argument
+     - Default
+     - Description
+   * - ``description``
+     - ``None``
+     - Free-text description shown in the Web UI.
+   * - ``worker_group``
+     - ``default.workflow.worker_group``
+     - Worker group that runs the task.
+   * - ``environment_name``
+     - ``None``
+     - DolphinScheduler environment (for example a conda or JDK setup) used by the task.
+   * - ``task_priority``
+     - ``MEDIUM``
+     - Scheduling priority of the task instance.
+   * - ``fail_retry_times`` / ``fail_retry_interval``
+     - ``0`` / ``1``
+     - How many times to retry after a failure, and the wait between retries in minutes.
+   * - ``delay_time``
+     - ``0``
+     - Minutes to wait before the task starts.
+   * - ``timeout`` / ``timeout_notify_strategy``
+     - ``None``
+     - Maximum run time (a ``timedelta`` or minutes) and what to do when it is exceeded.
+   * - ``task_group_id`` / ``task_group_priority``
+     - ``0`` / ``0``
+     - Limit parallelism through a task group. See :ref:`concept:task groups`.
+   * - ``resource_list``
+     - ``None``
+     - Resource Center files downloaded to the worker. See :ref:`concept:resource files`.
+   * - ``resource_plugin``
+     - ``None``
+     - Load the script from Local, GitHub, GitLab, S3, or OSS. See :doc:`../resources_plugin/index`.
+   * - ``input_params`` / ``output_params``
+     - ``None``
+     - Local input and output parameters, as ``{name: value}``. See :doc:`../parameters`.
+
+.. note::
+
+   ``SubProcess`` is a deprecated alias of :doc:`sub_workflow`; use ``SubWorkflow`` in new code.
+
 .. toctree::
    :maxdepth: 1
 

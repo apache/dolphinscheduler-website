@@ -186,6 +186,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -341,6 +348,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="reference.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
   </a>
 </li>
 
@@ -557,14 +571,14 @@ server without starting an execution.</p></li>
 finishes. Use <code class="docutils literal notranslate"><span class="pre">execution_type</span></code> to control concurrency:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">parallel</span></code> <em>(default)</em>: Allow multiple workflow instances to run concurrently.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">serial_wait</span></code>: Queue new instances and run them sequentially in scheduled order.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">serial_discard</span></code>: Discard new instances if a previous instance is still running.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">serial_priority</span></code>: Queue new instances and run them sequentially by workflow priority.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SERIAL_WAIT</span></code>: Queue new instances and run them sequentially in scheduled order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SERIAL_DISCARD</span></code>: Discard new instances if a previous instance is still running.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SERIAL_PRIORITY</span></code>: Queue new instances and run them sequentially by workflow priority.</p></li>
 </ul>
 <p>You can set <code class="docutils literal notranslate"><span class="pre">execution_type</span></code> directly on the workflow or globally via <a class="reference internal" href="config.html"><span class="doc">Configuration</span></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workflow</span> <span class="o">=</span> <span class="n">Workflow</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"serial_pipeline"</span><span class="p">,</span>
-    <span class="n">execution_type</span><span class="o">=</span><span class="s2">"serial_wait"</span><span class="p">,</span>
+    <span class="n">execution_type</span><span class="o">=</span><span class="s2">"SERIAL_WAIT"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -627,9 +641,9 @@ automatically. Outside a context manager, pass <code class="docutils literal not
 example, to protect a source database from too many simultaneous ETL extract connections.</p>
 <p>Configure task groups with two parameters:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">task_group_id</span></code> <em>(int, default ``0``)</em>: Numeric ID of the task group created in the
+<li><p><code class="docutils literal notranslate"><span class="pre">task_group_id</span></code> (<code class="docutils literal notranslate"><span class="pre">int</span></code>, default <code class="docutils literal notranslate"><span class="pre">0</span></code>): Numeric ID of the task group created in the
 DolphinScheduler Web UI. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables task group throttling.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">task_group_priority</span></code> <em>(int, default ``0``)</em>: Execution priority within the task group; higher
+<li><p><code class="docutils literal notranslate"><span class="pre">task_group_priority</span></code> (<code class="docutils literal notranslate"><span class="pre">int</span></code>, default <code class="docutils literal notranslate"><span class="pre">0</span></code>): Execution priority within the task group; higher
 values run first when slots become available.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">extract</span> <span class="o">=</span> <span class="n">Shell</span><span class="p">(</span>
@@ -691,11 +705,10 @@ re-uploading them, or upload standalone files using <code class="docutils litera
 scripts directly from Local disk, GitHub, GitLab, S3, or OSS.</p>
 </div>
 </section>
-<section id="authentication">
-<h2>Authentication<a class="headerlink" href="#authentication" title="Link to this heading">#</a></h2>
-<p>PyDolphinScheduler authenticates with DolphinScheduler’s REST API using either an <strong>Access Token</strong>
-(<code class="docutils literal notranslate"><span class="pre">api.token</span></code> / <code class="docutils literal notranslate"><span class="pre">PYDS_API_TOKEN</span></code>, recommended for production) or <strong>username/password</strong> session
-login (<code class="docutils literal notranslate"><span class="pre">api.username</span></code> / <code class="docutils literal notranslate"><span class="pre">api.password</span></code>). See <a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> and <a class="reference internal" href="config.html"><span class="doc">Configuration</span></a> for details.</p>
+<section id="connecting-to-the-server">
+<h2>Connecting to the Server<a class="headerlink" href="#connecting-to-the-server" title="Link to this heading">#</a></h2>
+<p>Workflows are sent to the DolphinScheduler API server using an Access Token or username/password
+login. See <a class="reference internal" href="config.html"><span class="doc">Configuration</span></a> for settings and <a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> for how authentication works.</p>
 </section>
 </section>
 
@@ -760,7 +773,7 @@ login (<code class="docutils literal notranslate"><span class="pre">api.username
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-files">Resource Files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#authentication">Authentication</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-the-server">Connecting to the Server</a></li>
 </ul>
   </nav></div>
 

@@ -42,6 +42,18 @@ Supported Backends
 | ``S3``     | Amazon S3                     | ``pip install "apache-dolphinscheduler[s3]"``       |
 +------------+-------------------------------+-----------------------------------------------------+
 
+Cloud backends use optional dependencies so the core package stays lightweight. Install only the
+extras you need, or all of them at once:
+
+.. code-block:: bash
+
+   python -m pip install "apache-dolphinscheduler[s3]"
+   python -m pip install "apache-dolphinscheduler[oss]"
+   python -m pip install "apache-dolphinscheduler[gitlab]"
+
+   # All optional resource plugin dependencies
+   python -m pip install "apache-dolphinscheduler[all]"
+
 .. toctree::
    :maxdepth: 1
 

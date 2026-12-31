@@ -183,6 +183,13 @@
   </a>
 </li>
 
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deprecated.html">
+    Deprecated
+  </a>
+</li>
+
   </ul>
 </nav></div>
       
@@ -336,6 +343,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../reference.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../deprecated.html">
+    Deprecated
   </a>
 </li>
 
@@ -550,13 +564,11 @@
 <span class="sd">    :param timeout: Timeout attribute for task, in minutes. Task is consider as timed out task when the</span>
 <span class="sd">        running time of a task exceeds than this value. when data type is :class:`datetime.timedelta` will</span>
 <span class="sd">        be converted to int(in minutes). default ``0``</span>
-<span class="sd">    :param user: The user for current workflow. Will create a new one if it do not exists. If your</span>
-<span class="sd">        parameter ``project`` already exists but project's create do not belongs to ``user``, will grant</span>
-<span class="sd">        ``project`` to ``user`` automatically.</span>
+<span class="sd">    :param user: The user for current workflow. The user must already exist on the DolphinScheduler</span>
+<span class="sd">        server, it is not created automatically.</span>
 <span class="sd">    :param project: The project for current workflow. You could see the workflow in this project</span>
-<span class="sd">        thought Web UI after it :func:`submit` or :func:`run`. It will create a new project belongs to</span>
-<span class="sd">        ``user`` if it does not exists. And when ``project`` exists but project's create do not belongs</span>
-<span class="sd">        to ``user``, will grant `project` to ``user`` automatically.</span>
+<span class="sd">        through Web UI after it :func:`submit` or :func:`run`. The project is created automatically</span>
+<span class="sd">        if it does not exist.</span>
 <span class="sd">    :param resource_list: Resource files required by the current workflow.You can create and modify</span>
 <span class="sd">        resource files from this field. When the workflow is submitted, these resource files are</span>
 <span class="sd">        also submitted along with it.</span>

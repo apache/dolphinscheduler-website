@@ -51,6 +51,7 @@
     <link rel="icon" href="_static/favicon.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Deprecated" href="deprecated.html" />
     <link rel="prev" title="Command Line Interface" href="cli.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -182,6 +183,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="reference.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
   </a>
 </li>
 
@@ -340,6 +348,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="reference.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="deprecated.html">
+    Deprecated
   </a>
 </li>
 
@@ -1028,13 +1043,11 @@ all the waiting instances will be executed base on workflow priority order.</p><
 <li><p><strong>timeout</strong> – Timeout attribute for task, in minutes. Task is consider as timed out task when the
 running time of a task exceeds than this value. when data type is <code class="xref py py-class docutils literal notranslate"><span class="pre">datetime.timedelta</span></code> will
 be converted to int(in minutes). default <code class="docutils literal notranslate"><span class="pre">0</span></code></p></li>
-<li><p><strong>user</strong> – The user for current workflow. Will create a new one if it do not exists. If your
-parameter <code class="docutils literal notranslate"><span class="pre">project</span></code> already exists but project’s create do not belongs to <code class="docutils literal notranslate"><span class="pre">user</span></code>, will grant
-<code class="docutils literal notranslate"><span class="pre">project</span></code> to <code class="docutils literal notranslate"><span class="pre">user</span></code> automatically.</p></li>
+<li><p><strong>user</strong> – The user for current workflow. The user must already exist on the DolphinScheduler
+server, it is not created automatically.</p></li>
 <li><p><strong>project</strong> – The project for current workflow. You could see the workflow in this project
-thought Web UI after it <a class="reference internal" href="#pydolphinscheduler.core.Workflow.submit" title="pydolphinscheduler.core.Workflow.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit()</span></code></a> or <a class="reference internal" href="#pydolphinscheduler.core.Workflow.run" title="pydolphinscheduler.core.Workflow.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a>. It will create a new project belongs to
-<code class="docutils literal notranslate"><span class="pre">user</span></code> if it does not exists. And when <code class="docutils literal notranslate"><span class="pre">project</span></code> exists but project’s create do not belongs
-to <code class="docutils literal notranslate"><span class="pre">user</span></code>, will grant <cite>project</cite> to <code class="docutils literal notranslate"><span class="pre">user</span></code> automatically.</p></li>
+through Web UI after it <a class="reference internal" href="#pydolphinscheduler.core.Workflow.submit" title="pydolphinscheduler.core.Workflow.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit()</span></code></a> or <a class="reference internal" href="#pydolphinscheduler.core.Workflow.run" title="pydolphinscheduler.core.Workflow.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a>. The project is created automatically
+if it does not exist.</p></li>
 <li><p><strong>resource_list</strong> – Resource files required by the current workflow.You can create and modify
 resource files from this field. When the workflow is submitted, these resource files are
 also submitted along with it.</p></li>
@@ -9390,6 +9403,15 @@ attribute <cite>_task_custom_attr</cite> due to avoid attribute cover.</p>
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Command Line Interface</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="deprecated.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Deprecated</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
