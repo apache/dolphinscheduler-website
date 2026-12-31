@@ -47,7 +47,7 @@ System Overview
                                        v
    +-----------------------------------------------------------------------+
    | Unified HTTP Transport & Dialect (pydolphinscheduler.client)          |
-   |   DolphinClient (httpx)  <--->  ApiDialect (auto / v4 / v3)           |
+   |   DolphinClient (httpx)  <--->  ApiDialect (auto / 3.1 / 3.2 / 3.3)     |
    +-----------------------------------------------------------------------+
                                        |  HTTP / HTTPS (REST + JSON)
                                        v
@@ -97,21 +97,33 @@ PyDolphinScheduler supports two authentication modes:
 Version Compatibility (``ApiDialect``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-DolphinScheduler renamed its workflow endpoints between 3.2/3.3 and 3.4+/dev:
+DolphinScheduler evolved its REST API paths, resource endpoints, and sub-workflow contracts across
+major releases. ``ApiDialect`` consolidates ``2.0.0`` through ``dev`` into three protocol milestones:
 
-+-------------+-----------------------------------+------------------------------+
-| Dialect     | DolphinScheduler Versions         | Endpoint & Parameter Style   |
-+=============+===================================+==============================+
-| ``v4``      | 3.4+ / ``dev``                    | ``workflow-definition``,     |
-|             |                                   | ``workflowDefinitionCode``   |
-+-------------+-----------------------------------+------------------------------+
-| ``v3``      | 3.2 / 3.3                         | ``process-definition``,      |
-|             |                                   | ``processDefinitionCode``    |
-+-------------+-----------------------------------+------------------------------+
++-------------+-----------------------------------+-------------------------------------------------------------+
+| Dialect     | DolphinScheduler Versions         | Endpoint, Resource & SubWorkflow Contract                   |
++=============+===================================+=============================================================+
+| ``DS_3_3``  | ``3.3.0-alpha`` – ``3.4.x`` / dev | ``workflow-definition``, ``workflowDefinitionCode``,        |
+| (``3.3``)   |                                   | ``SUB_WORKFLOW``, ``fullName``-based resource updates       |
++-------------+-----------------------------------+-------------------------------------------------------------+
+| ``DS_3_2``  | ``3.2.0`` – ``3.2.2``             | ``process-definition``, ``processDefinitionCode``,          |
+| (``3.2``)   |                                   | ``SUB_PROCESS``, ``fullName`` + ``tenantCode`` resources    |
++-------------+-----------------------------------+-------------------------------------------------------------+
+| ``DS_3_1``  | ``2.0.0`` – ``3.1.9``             | ``process-definition`` (requires ``tenantCode``),           |
+| (``3.1``)   |                                   | ``SUB_PROCESS``, ``pid`` / ``{id}``-based resource APIs     |
++-------------+-----------------------------------+-------------------------------------------------------------+
 
-By default, ``api.dialect`` is set to ``auto``: ``DolphinClient`` starts with ``v4`` and, if a
-request receives HTTP 404, transparently switches to ``v3`` for the remainder of the session. You
-can also pin ``PYDS_API_DIALECT=v3`` or ``v4`` explicitly in :doc:`config`.
+By default, ``api.dialect`` is set to ``auto``: ``DolphinClient`` probes the server once per client
+lifecycle (querying ``GET /ui-plugins/query-product-info`` for exact version mapping on ``3.3+``, and
+falling back to ``GET /resources/list?type=FILE`` to distinguish ``3.2`` from ``<= 3.1``) and caches
+the resolved dialect with zero per-request retries.
+
+You can also pin any DolphinScheduler version ``>= 2.0`` explicitly (for example
+``PYDS_API_DIALECT=3.1.9``, ``3.2``, or ``3.4.3``) in :doc:`config` to skip probing.
+
+Additionally, on DolphinScheduler ``3.1.0+``, ``Workflow.submit()`` queries
+``GET /favourite/taskTypes`` before issuing write requests and raises :class:`PyDSParamException`
+early if any task in the DAG is not supported by the target server.
 
 Direct Client Usage
 -------------------

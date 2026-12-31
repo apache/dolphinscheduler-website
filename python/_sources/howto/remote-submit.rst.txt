@@ -54,6 +54,8 @@ TLS & API Dialect Options
 - **Self-signed TLS certificates**: If your remote API server uses an internal or self-signed HTTPS
   certificate during testing, you can disable TLS verification with
   ``export PYDS_API_VERIFY_SSL=false`` (keep ``true`` in production).
-- **Pinning the API dialect**: By default (``PYDS_API_DIALECT=auto``), ``DolphinClient`` targets
-  DolphinScheduler 3.4+/dev endpoints (``v4``) and automatically falls back to 3.2/3.3 endpoints
-  (``v3``) on HTTP 404. To skip the fallback probe, set ``PYDS_API_DIALECT=v3`` or ``v4``.
+- **Pinning the API dialect**: By default (``PYDS_API_DIALECT=auto``), ``DolphinClient`` probes
+  the server once and automatically selects the matching dialect for DolphinScheduler ``2.0.0``
+  through ``3.4.x`` / ``dev`` (``DS_3_1``, ``DS_3_2``, or ``DS_3_3``). To skip the one-time probe,
+  set ``PYDS_API_DIALECT`` to your target DolphinScheduler version (e.g. ``3.1.9``, ``3.2``, or
+  ``3.4.3``).

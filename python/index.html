@@ -1,123 +1,461 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PyDolphinScheduler &mdash; apache-dolphinscheduler 4.1.0.dev0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
-      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
 
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PyDolphinScheduler &#8212; PyDolphinScheduler 4.1.0.dev0</title>
   
-      <script src="_static/jquery.js?v=5d32c60e"></script>
-      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=d3ae6c0b"></script>
-      <script src="_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="_static/tabs.js?v=3ee01567"></script>
-      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-      <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/js/theme.js"></script>
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=4090130b" />
+  
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="_static/documentation_options.js?v=681dbc5e"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/tabs.js?v=3ee01567"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Getting Started" href="start.html" /> 
-</head>
+    <link rel="next" title="Getting Started" href="getting_started.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="#" class="icon icon-home">
-            apache-dolphinscheduler
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="start.html">Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="concept.html">Core Concepts</a></li>
-<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters &amp; Variables</a></li>
-<li class="toctree-l1"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
-</ul>
 
-        </div>
-      </div>
-    </nav>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">apache-dolphinscheduler</a>
-      </nav>
+  
+    
+  
 
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PyDolphinScheduler</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo_light.svg" class="logo__image only-light" alt="PyDolphinScheduler 4.1.0.dev0 - Home"/>
+    <img src="_static/logo_dark.svg" class="logo__image only-dark pst-js-only" alt="PyDolphinScheduler 4.1.0.dev0 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="core_concepts.html">
+    Core Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tasks/index.html">
+    Tasks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources_plugin/index.html">
+    Resource Plugins
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="howto/index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
   </ul>
-  <hr/>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/apache/dolphinscheduler-sdk-python" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/apache-dolphinscheduler/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/pypi-icon.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://dolphinscheduler.apache.org" title="Apache DolphinScheduler" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/ds-icon.svg" class="icon-link-image" alt="Apache DolphinScheduler"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="core_concepts.html">
+    Core Concepts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tasks/index.html">
+    Tasks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources_plugin/index.html">
+    Resource Plugins
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="howto/index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/apache/dolphinscheduler-sdk-python" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/apache-dolphinscheduler/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/pypi-icon.svg" class="icon-link-image" alt="PyPI"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://dolphinscheduler.apache.org" title="Apache DolphinScheduler" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="_static/ds-icon.svg" class="icon-link-image" alt="Apache DolphinScheduler"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="pydolphinscheduler">
-<h1>PyDolphinScheduler<a class="headerlink" href="#pydolphinscheduler" title="Link to this heading"></a></h1>
+<h1>PyDolphinScheduler<a class="headerlink" href="#pydolphinscheduler" title="Link to this heading">#</a></h1>
 <p><strong>PyDolphinScheduler</strong> is the official Python SDK for <a class="reference external" href="https://dolphinscheduler.apache.org">Apache DolphinScheduler</a>.
 It lets you define, schedule, and trigger workflows using clean Python code or declarative YAML
 (<em>workflow-as-code</em>), communicating directly with DolphinScheduler over its REST API.</p>
 <section id="key-highlights">
-<h2>Key Highlights<a class="headerlink" href="#key-highlights" title="Link to this heading"></a></h2>
+<h2>Key Highlights<a class="headerlink" href="#key-highlights" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><strong>Pythonic DAG Authoring</strong>: Define workflows with context managers, <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> dependency operators, or the <code class="docutils literal notranslate"><span class="pre">&#64;task</span></code> Python function decorator.</p></li>
 <li><p><strong>Declarative YAML Support</strong>: Author workflows in YAML with built-in macros (<code class="docutils literal notranslate"><span class="pre">$FILE</span></code>, <code class="docutils literal notranslate"><span class="pre">$WORKFLOW</span></code>, <code class="docutils literal notranslate"><span class="pre">$ENV</span></code>, <code class="docutils literal notranslate"><span class="pre">${CONFIG.*}</span></code>) and deploy them via the CLI.</p></li>
-<li><p><strong>Direct REST API Client</strong>: Communicates directly over HTTP/REST via <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> (<code class="docutils literal notranslate"><span class="pre">httpx</span></code>), with automatic <code class="docutils literal notranslate"><span class="pre">v3</span></code> (3.2/3.3) and <code class="docutils literal notranslate"><span class="pre">v4</span></code> (3.4+/dev) API dialect detection.</p></li>
+<li><p><strong>Direct REST API Client</strong>: Communicates directly over HTTP/REST via <code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> (<code class="docutils literal notranslate"><span class="pre">httpx</span></code>), with automatic version detection across DolphinScheduler <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code>–<code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code> (<code class="docutils literal notranslate"><span class="pre">DS_3_1</span></code>, <code class="docutils literal notranslate"><span class="pre">DS_3_2</span></code>, <code class="docutils literal notranslate"><span class="pre">DS_3_3</span></code> dialects).</p></li>
 <li><p><strong>21+ Built-in Task Types</strong>: Native support for Shell, Python, SQL, Hive CLI, Spark, Flink, MapReduce, Kubernetes, HTTP, DataX, MLflow, Switch, Condition, SubWorkflow, and more.</p></li>
 <li><p><strong>Pluggable Resource Backends</strong>: Fetch scripts and SQL files directly from Local disk, GitHub, GitLab, Amazon S3, or Aliyun OSS.</p></li>
 </ul>
 </section>
 <section id="hello-world">
-<h2>Hello World<a class="headerlink" href="#hello-world" title="Link to this heading"></a></h2>
+<h2>Hello World<a class="headerlink" href="#hello-world" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.core.workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">Workflow</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydolphinscheduler.tasks.shell</span><span class="w"> </span><span class="kn">import</span> <span class="n">Shell</span>
 
@@ -131,14 +469,15 @@ It lets you define, schedule, and trigger workflows using clean Python code or d
 <p>Ready to try it? Head over to <a class="reference internal" href="start.html"><span class="doc">Getting Started</span></a> to install PyDolphinScheduler and run your first workflow in minutes.</p>
 </section>
 <section id="version-compatibility">
-<h2>Version Compatibility<a class="headerlink" href="#version-compatibility" title="Link to this heading"></a></h2>
+<h2>Version Compatibility<a class="headerlink" href="#version-compatibility" title="Link to this heading">#</a></h2>
 <p>PyDolphinScheduler has been maintained in its own <a class="reference external" href="https://github.com/apache/dolphinscheduler-sdk-python">dedicated repository</a>
 since November 7, 2022, with an independent release cycle from Apache DolphinScheduler
 (see the <a class="reference external" href="https://lists.apache.org/thread/4z7l5l54c4d81smjlk1n8nq380p9f0oo">separation discussion</a> for background).</p>
-<p>Starting in <cite>4.1+</cite>, PyDolphinScheduler communicates directly with DolphinScheduler’s REST API via
-<code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> and <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>—supporting both <code class="docutils literal notranslate"><span class="pre">v4</span></code> (3.4+/dev <code class="docutils literal notranslate"><span class="pre">workflow-definition</span></code>) and <code class="docutils literal notranslate"><span class="pre">v3</span></code>
-(3.2/3.3 <code class="docutils literal notranslate"><span class="pre">process-definition</span></code>) endpoints—without requiring the legacy Py4J <code class="docutils literal notranslate"><span class="pre">PythonGateway</span></code> service.</p>
-<table class="docutils align-default">
+<p>Starting in <code class="docutils literal notranslate"><span class="pre">4.1+</span></code>, PyDolphinScheduler communicates directly with DolphinScheduler’s REST API via
+<code class="docutils literal notranslate"><span class="pre">DolphinClient</span></code> and <code class="docutils literal notranslate"><span class="pre">ApiDialect</span></code>—supporting DolphinScheduler <code class="docutils literal notranslate"><span class="pre">2.0.0</span></code> through <code class="docutils literal notranslate"><span class="pre">3.4.x</span></code> / <code class="docutils literal notranslate"><span class="pre">dev</span></code>
+(with automatic <code class="docutils literal notranslate"><span class="pre">DS_3_1</span></code>, <code class="docutils literal notranslate"><span class="pre">DS_3_2</span></code>, and <code class="docutils literal notranslate"><span class="pre">DS_3_3</span></code> dialect detection and pre-submit task type
+validation on <code class="docutils literal notranslate"><span class="pre">3.1.0+</span></code>)—without requiring the legacy Py4J <code class="docutils literal notranslate"><span class="pre">PythonGateway</span></code> service.</p>
+<div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>DolphinScheduler Version</p></th>
 <th class="head"><p>PyDolphinScheduler Version</p></th>
@@ -146,9 +485,9 @@ since November 7, 2022, with an independent release cycle from Apache DolphinSch
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>&gt;= 3.2.0</p></td>
+<tr class="row-even"><td><p>&gt;= 2.0.0 (2.0.x – dev)</p></td>
 <td><p>&gt;= 4.1.0</p></td>
-<td><p>Direct REST API (auto <code class="docutils literal notranslate"><span class="pre">v3</span></code> / <code class="docutils literal notranslate"><span class="pre">v4</span></code>)</p></td>
+<td><p>Direct REST API (auto <code class="docutils literal notranslate"><span class="pre">3.1</span></code> / <code class="docutils literal notranslate"><span class="pre">3.2</span></code> / <code class="docutils literal notranslate"><span class="pre">3.3</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>&gt;= 3.1.5, &lt; 3.2.0</p></td>
 <td><p>&gt;= 4.0.4, &lt; 4.1.0</p></td>
@@ -172,64 +511,22 @@ since November 7, 2022, with an independent release cycle from Apache DolphinSch
 </tr>
 </tbody>
 </table>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="start.html">Getting Started</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="start.html#prerequisites">Prerequisites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="start.html#installing-pydolphinscheduler">Installing PyDolphinScheduler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="start.html#starting-dolphinscheduler">Starting DolphinScheduler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="start.html#authentication">Authentication</a></li>
-<li class="toctree-l2"><a class="reference internal" href="start.html#running-your-first-workflow">Running Your First Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="start.html#next-steps">Next Steps</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#three-ways-to-define-workflows">Three Ways to Define Workflows</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#step-1-import-modules">Step 1: Import Modules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#step-2-declare-the-workflow">Step 2: Declare the Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#step-3-declare-tasks">Step 3: Declare Tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#step-4-set-task-dependencies">Step 4: Set Task Dependencies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#step-5-submit-or-run-the-workflow">Step 5: Submit or Run the Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#resulting-dag">Resulting DAG</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#next-steps">Next Steps</a></li>
-</ul>
-</li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="architecture.html#system-overview">System Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture.html#key-components">Key Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="architecture.html#direct-client-usage">Direct Client Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="start.html">Getting Started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html">Tutorial</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="concept.html">Core Concepts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="concept.html#workflows">Workflows</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concept.html#tasks">Tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concept.html#resource-files">Resource Files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concept.html#authentication">Authentication</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core_concepts.html">Core Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concept.html">Core Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html">Parameters &amp; Variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters &amp; Variables</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="parameters.html#local-task-parameters">Local Task Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parameters.html#built-in-date-time-variables">Built-in Date &amp; Time Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="parameters.html#workflow-global-parameters">Workflow Global Parameters</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="yaml_workflow.html">YAML Workflows</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="yaml_workflow.html#running-a-yaml-workflow">Running a YAML Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="yaml_workflow.html#yaml-structure">YAML Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="yaml_workflow.html#template-macros">Template Macros</a></li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Task Types</span></p>
-<ul>
 <li class="toctree-l1"><a class="reference internal" href="tasks/index.html">Tasks</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="tasks/func_wrap.html">Python Function Decorator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tasks/shell.html">Shell</a></li>
@@ -254,50 +551,20 @@ since November 7, 2022, with an independent release cycle from Apache DolphinSch
 <li class="toctree-l2"><a class="reference internal" href="tasks/dvc.html">DVC</a></li>
 </ul>
 </li>
-</ul>
-</div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Resource Plugins</span></p>
-<ul>
 <li class="toctree-l1"><a class="reference internal" href="resources_plugin/index.html">Resource Plugins</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="resources_plugin/index.html#supported-backends">Supported Backends</a></li>
 </ul>
 </li>
-</ul>
-</div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">How-To Guides</span></p>
-<ul>
 <li class="toctree-l1"><a class="reference internal" href="howto/index.html">How-To Guides</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="howto/remote-submit.html">Submit Workflows to a Remote Server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="howto/multi-resources.html">Upload and Use Multiple Resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="howto/migration-py4j.html">Migrating from Py4J (4.0.x) to REST API (4.1+)</a></li>
 </ul>
 </li>
-</ul>
-</div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="config.html#configuration-priority">Configuration Priority</a></li>
-<li class="toctree-l2"><a class="reference internal" href="config.html#using-environment-variables">Using Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="config.html#using-a-configuration-file">Using a Configuration File</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="cli.html#common-commands">Common Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cli.html#cli-reference">CLI Reference</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api.html#core">Core</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#client">Client</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#domain-api">Domain API</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#models">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#tasks">Tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#constants">Constants</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#exceptions">Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="config.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html">API Reference</a></li>
 </ul>
 </li>
 </ul>
@@ -305,7 +572,7 @@ since November 7, 2022, with an independent release cycle from Apache DolphinSch
 </section>
 </section>
 <section id="indices-and-tables">
-<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading">#</a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
 <li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
@@ -314,33 +581,121 @@ since November 7, 2022, with an independent release cycle from Apache DolphinSch
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="start.html" class="btn btn-neutral float-right" title="Getting Started" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright 2022-2026, Apache Software Foundation.</p>
-  </div>
-
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
-
-</footer>
-        </div>
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="getting_started.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Getting Started</p>
       </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-</body>
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">PyDolphinScheduler</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-highlights">Key Highlights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hello-world">Hello World</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-compatibility">Version Compatibility</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#indices-and-tables">Indices and tables</a></li>
+</ul>
+
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, Apache Software Foundation.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
 </html>

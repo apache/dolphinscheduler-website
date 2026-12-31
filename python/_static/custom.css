@@ -1,0 +1,227 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+/* ==========================================================================
+   DolphinScheduler Official Brand Palette & Modern Wide-Screen Layout
+   Matches https://dolphinscheduler.apache.org (#0097e0 primary, #031b3e navy)
+   ========================================================================== */
+
+:root {
+  --ds-primary: #0097e0;
+  --ds-primary-hover: #007bb8;
+  --ds-navy: #031b3e;
+  --ds-gradient: linear-gradient(90deg, #437deb 0%, #0097e0 50%, #5ae3f8 100%);
+  --pst-header-height: 3.75rem;
+}
+
+html[data-theme="light"] {
+  --pst-color-primary: #0097e0;
+  --pst-color-primary-highlight: #007bb8;
+  --pst-color-secondary: #0097e0;
+  --pst-color-link: #0082c8;
+  --pst-color-link-hover: #005f94;
+  --pst-color-inline-code: #0369a1;
+  --pst-color-inline-code-links: #0082c8;
+  --pst-color-target: rgba(0, 151, 224, 0.14);
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #38bdf8;
+  --pst-color-primary-highlight: #5ae3f8;
+  --pst-color-secondary: #38bdf8;
+  --pst-color-link: #38bdf8;
+  --pst-color-link-hover: #7dd3fc;
+  --pst-color-inline-code: #7dd3fc;
+  --pst-color-background: #0b1220;
+  --pst-color-on-background: #111a2e;
+  --pst-color-surface: #131e36;
+  --pst-color-border: #1e2d4d;
+  --pst-color-target: rgba(56, 189, 248, 0.18);
+}
+
+/* Top brand accent bar & single-row navbar */
+.bd-header {
+  border-top: 3px solid transparent;
+  border-image: var(--ds-gradient) 1;
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 960px) {
+  .bd-header .navbar-header-items {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  .bd-header .navbar-header-items__center {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .bd-header .navbar-header-items__end {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+}
+
+.navbar-nav .nav-link {
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.navbar-brand {
+  white-space: nowrap;
+}
+
+.navbar-brand img {
+  height: 36px;
+  width: auto;
+}
+
+/* Keep search input natural width & monochrome local icon links aligned with GitHub icon */
+.bd-header .search-button-field {
+  width: auto;
+  min-width: fit-content;
+}
+
+.navbar-icon-links .icon-link-image {
+  height: 1.15rem;
+  width: auto;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.navbar-icon-links a:hover .icon-link-image {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .navbar-icon-links .icon-link-image {
+  filter: brightness(0) invert(0.85);
+}
+
+/* Wide-screen / large-monitor optimization */
+.bd-page-width {
+  max-width: 100rem;
+}
+
+@media (min-width: 1200px) {
+  .bd-main .bd-content .bd-article-container {
+    max-width: 68rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .bd-sidebar-primary {
+    width: 18.5rem;
+  }
+
+  .bd-sidebar-secondary {
+    width: 16.5rem;
+  }
+}
+
+/* Subtle utility links (Collapse Sidebar / Show Source) */
+.sidebar-toggle-primary,
+.sidebar-toggle-secondary,
+.sourcelink a,
+.toc-entry a,
+.bd-sidebar-primary a {
+  text-decoration: none;
+}
+
+/* Typography & headings */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4 {
+  color: var(--ds-navy);
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+
+/* Modern code blocks & copy button */
+div.highlight pre,
+.highlight pre {
+  border-radius: 8px;
+  border: 1px solid var(--pst-color-border);
+}
+
+/* Tables: full-width friendly & modern borders */
+table.docutils {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--pst-color-border);
+}
+
+table.docutils thead th {
+  background-color: rgba(0, 151, 224, 0.08);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] table.docutils thead th {
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+/* Admonitions */
+.admonition {
+  border-radius: 8px;
+}
+
+/* Inline tabs: stack content below tabs with clean spacing */
+.tab-set {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab-set > .tab-content {
+  flex: 0 0 100%;
+  width: 100%;
+  padding-top: 0.75rem;
+  box-shadow: 0 -0.0625rem var(--pst-color-border);
+}
+
+.tab-content > [class^="highlight-"]:first-child .highlight,
+.tab-content > [class^="highlight-"]:first-child .highlight pre {
+  border-top: 1px solid var(--pst-color-border);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.tab-label {
+  font-weight: 500;
+}
+
+.tab-input:checked + .tab-label {
+  color: var(--pst-color-primary);
+  border-bottom-color: var(--pst-color-primary);
+}

@@ -23,7 +23,7 @@ dependencies, task groups, and resource files.
 
 For deeper topics, see:
 
-- :doc:`architecture` — REST API client, authentication, and v3/v4 dialect compatibility.
+- :doc:`architecture` — REST API client, authentication, and multi-version dialect compatibility.
 - :doc:`parameters` — Local parameters, global workflow parameters, and built-in date macros.
 - :doc:`yaml_workflow` — Declarative YAML workflows and template macros.
 

@@ -31,7 +31,7 @@ Workflows, tasks, task relations, parameters, resources, and YAML workflow parsi
 Client
 ------
 
-Unified HTTP transport (``DolphinClient``) and v3/v4 REST API dialect resolution.
+Unified HTTP transport (``DolphinClient``) and DolphinScheduler version dialect resolution (``DS_3_1``, ``DS_3_2``, ``DS_3_3``).
 
 .. automodule:: pydolphinscheduler.client
   :inherited-members:

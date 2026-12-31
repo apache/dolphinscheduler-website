@@ -229,7 +229,7 @@ workflow with its automatically laid-out DAG:
 
 .. literalinclude:: ../../src/pydolphinscheduler/examples/tutorial.py
    :language: text
-   :lines: 24-28
+   :lines: 23-27
 
 Next Steps
 ----------
